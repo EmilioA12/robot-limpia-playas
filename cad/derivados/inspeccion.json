@@ -1,0 +1,11 @@
+{
+  "archivo": "Robot_recolector_ensamble_v1.step",
+  "sha256": "bade62c689bb24e81407232194b11cfc4274a1713708ae1e4ab63f4349e7ede9",
+  "unidad": "mm",
+  "solidos": 65,
+  "extension_x_mm": 280.5819347210503,
+  "extension_y_mm": 230.0,
+  "extension_z_mm": 185.39533458783103,
+  "fecha_revision": "2026-11-27",
+  "nota": "Extensiones del ensamble importado en sus ejes CAD. No son mediciones del prototipo físico. Chasis y portacerdas identificados como representativos en los nombres STEP."
+}

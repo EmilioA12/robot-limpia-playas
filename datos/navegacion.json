@@ -1,0 +1,54 @@
+[
+  [
+    "index",
+    "Inicio"
+  ],
+  [
+    "concepto",
+    "Concepto y requisitos"
+  ],
+  [
+    "arquitectura",
+    "Arquitectura"
+  ],
+  [
+    "mecanica",
+    "Diseño mecánico y CAD"
+  ],
+  [
+    "recoleccion",
+    "Sistema de recolección"
+  ],
+  [
+    "fabricacion",
+    "Fabricación y ensamblaje"
+  ],
+  [
+    "electronica",
+    "Electrónica"
+  ],
+  [
+    "software",
+    "Programación e interfaz"
+  ],
+  [
+    "pruebas",
+    "Integración y pruebas"
+  ],
+  [
+    "conclusiones",
+    "Conclusiones"
+  ],
+  [
+    "evaluacion",
+    "Matriz de evaluación"
+  ],
+  [
+    "bitacora",
+    "Bitácora y pendientes"
+  ],
+  [
+    "publicacion",
+    "Publicar y actualizar"
+  ]
+]

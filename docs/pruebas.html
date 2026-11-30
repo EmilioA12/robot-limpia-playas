@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del proyecto robot limpia playas: diseño, electrónica, programación y evaluación."><title>Integración y pruebas · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside><a class="brand" href="index.html"><span class="brand-icon">≈</span> ROBOT<br><strong>LIMPIA PLAYAS</strong></a><p class="aside-caption">INTEGRACIÓN MECATRÓNICA</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html" aria-current="page">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a><a href="publicacion.html">Publicar y actualizar</a></nav><div class="aside-bottom">v0.1 · En desarrollo<br>Actualizado: 30 noviembre 2026</div></aside><main id="contenido"><header class="topbar"><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a><span class="pill">Borrador técnico</span></header><article><h1 id="integracion-y-pruebas">Integración y pruebas</h1>
+<p><strong>Todavía no hay resultados experimentales registrados.</strong> Los siguientes son protocolos propuestos. Fijar primero requisitos y criterios de aceptación; conservar tanto éxitos como fallas.</p>
+<h2 id="plan-de-validacion">Plan de validación</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Objetivo</th>
+<th>Procedimiento propuesto</th>
+<th>Datos mínimos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P01</td>
+<td>Movilidad en arena</td>
+<td>Recorrer distancia marcada sobre la superficie acordada</td>
+<td>Distancia, tiempo, masa, condición de arena, atascos</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>Recolección</td>
+<td>Distribuir una cantidad conocida de residuos y ejecutar un recorrido</td>
+<td>Tipo, tamaño, colocados, recogidos, pérdidas, arena arrastrada</td>
+</tr>
+<tr>
+<td>P03</td>
+<td>Retención</td>
+<td>Recorrer y girar después de recoger residuos</td>
+<td>Contenido inicial y final, derrames</td>
+</tr>
+<tr>
+<td>P04</td>
+<td>Energía y duración</td>
+<td>Operar con carga representativa y registrar variables</td>
+<td>Tensión, corriente, tiempo, temperatura si se mide</td>
+</tr>
+<tr>
+<td>P05</td>
+<td>Paro</td>
+<td>Activar el paro durante las acciones definidas</td>
+<td>Estado inicial, tiempo/distancia de detención, evidencia</td>
+</tr>
+<tr>
+<td>P06</td>
+<td>Modos e integración</td>
+<td>Ejecutar cada modo exigido y una secuencia completa</td>
+<td>Configuración, entradas, acciones, resultado y versión</td>
+</tr>
+</tbody>
+</table>
+<h2 id="metricas-propuestas">Métricas propuestas</h2>
+<ul>
+<li>Eficiencia de recolección por cantidad = 100 × residuos recuperados / residuos colocados. No calcular si no se colocaron residuos.</li>
+<li>Velocidad media = distancia recorrida / tiempo. Registrar cómo se mide la distancia.</li>
+<li>Retención = 100 × residuos conservados / residuos cargados inicialmente.</li>
+<li>Arena arrastrada: registrar masa separada de arena y de residuos, si se dispone de medios para medirlas.</li>
+</ul>
+<p>No mezclar ensayos con residuos o superficies diferentes sin identificarlo. Definir repeticiones y reportar dispersión cuando existan varias mediciones.</p>
+<h2 id="evidencia-e-integracion">Evidencia e integración</h2>
+<p>Para B25 fotografiar fijaciones, cableado y alimentación en el robot. Para B26 vincular entradas y salidas con acciones observables. Para B27 demostrar cada modo exigido. Para B28 registrar una secuencia completa que incluya desplazamiento, captura y retención según el alcance aprobado.</p>
+<p>Usar <code>plantillas/registro_prueba.md</code> y <code>datos/resultados_pruebas.csv</code>. Cada resultado debe enlazar un archivo real o un video accesible, fecha, operador y revisión del robot y del firmware.</p>
+<h2 id="comparacion-de-versiones-b29">Comparación de versiones — B29</h2>
+<table>
+<thead>
+<tr>
+<th>Variable común</th>
+<th>Versión física 1</th>
+<th>Versión física 2 u otra requerida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identificador y materiales</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>Tiempo y dificultad de fabricación</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>Ensamblaje y ajustes</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>Masa y dimensiones</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>Recolección, movilidad y consumo</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+</tr>
+</tbody>
+</table>
+<p>El número de versiones aún no está confirmado. No declarar un criterio como no aplicable sin resolverlo con el docente.</p></article><footer>Robot limpia playas · Evidencias pendientes de validación · v0.1</footer></main></body></html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del proyecto robot limpia playas: diseño, electrónica, programación y evaluación."><title>Sistema de recolección · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside><a class="brand" href="index.html"><span class="brand-icon">≈</span> ROBOT<br><strong>LIMPIA PLAYAS</strong></a><p class="aside-caption">INTEGRACIÓN MECATRÓNICA</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html" aria-current="page">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a><a href="publicacion.html">Publicar y actualizar</a></nav><div class="aside-bottom">v0.1 · En desarrollo<br>Actualizado: 30 noviembre 2026</div></aside><main id="contenido"><header class="topbar"><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a><span class="pill">Borrador técnico</span></header><article><h1 id="sistema-de-recoleccion">Sistema de recolección</h1>
+<h2 id="lo-que-representa-el-modelo">Lo que representa el modelo</h2>
+<p>El STEP incorpora seis barras de rampa, un eje transversal, bujes, un portacerdas representativo y filas de cerdas. Esta geometría sugiere un mecanismo que combina contacto rotativo con una rampa; la secuencia real aún debe ser explicada y confirmada por el equipo.</p>
+<h2 id="datos-confirmados-por-el-equipo-30112026">Datos confirmados por el equipo — 30/11/2026</h2>
+<ul>
+<li>El eje recolector es accionado por un motorreductor amarillo.</li>
+<li>Las latas se almacenan dentro de la carrocería, en un compartimento específico para ellas.</li>
+<li>No se conocen todavía el fabricante, modelo, tensión, corriente, relación de reducción, velocidad ni par del motor. El color no permite asignar esas especificaciones.</li>
+</ul>
+<p>Esta descripción procede del equipo; no sustituye fotografías ni pruebas del mecanismo.</p>
+<h2 id="hipotesis-de-operacion-por-confirmar">Hipótesis de operación — por confirmar</h2>
+<p>Un eje con cerdas podría empujar los residuos hacia la rampa durante el avance del robot. La separación entre barras podría permitir el paso de parte de la arena. El equipo confirma que el destino de las latas es un compartimento dentro de la carrocería. Falta confirmar cómo pasan de la rampa al compartimento y demostrar la separación de arena y la retención mediante pruebas.</p>
+<h2 id="especificacion-por-completar">Especificación por completar</h2>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Dato requerido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Residuos objetivo</td>
+<td>Latas; material, geometría, masa y rango de tamaños pendientes</td>
+</tr>
+<tr>
+<td>Camino del residuo</td>
+<td>Entrada, elevación, transferencia y almacenamiento</td>
+</tr>
+<tr>
+<td>Eje y cerdas</td>
+<td>Dimensiones, material, rigidez y fijación</td>
+</tr>
+<tr>
+<td>Rampa</td>
+<td>Ángulo, ancho útil, separación y sección de barras</td>
+</tr>
+<tr>
+<td>Accionamiento</td>
+<td>Motorreductor amarillo confirmado; modelo, alimentación, acople, rpm, par y sentido pendientes</td>
+</tr>
+<tr>
+<td>Retención</td>
+<td>Compartimento específico dentro de la carrocería; dimensiones, capacidad y extracción pendientes</td>
+</tr>
+<tr>
+<td>Atascos</td>
+<td>Detección, paro y procedimiento de liberación</td>
+</tr>
+</tbody>
+</table>
+<h2 id="calculos-a-desarrollar-al-tener-datos">Cálculos a desarrollar al tener datos</h2>
+<p>Relacionar velocidad tangencial de las cerdas con radio efectivo y velocidad angular; estimar par necesario a partir de la fuerza de contacto y pérdidas; comprobar flexión del eje y rigidez de barras; contrastar separación de barras con el tamaño mínimo de residuo. Diferenciar estimaciones, fichas técnicas y mediciones.</p>
+<h2 id="evidencia-requerida">Evidencia requerida</h2>
+<p>Video lateral y frontal que siga el trayecto completo del residuo; ensayo con cantidades conocidas; registro de residuos perdidos, atascos y arena recogida. Usar la prueba P02 y conservar también los intentos fallidos.</p></article><footer>Robot limpia playas · Evidencias pendientes de validación · v0.1</footer></main></body></html>

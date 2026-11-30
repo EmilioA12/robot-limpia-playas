@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del proyecto robot limpia playas: diseño, electrónica, programación y evaluación."><title>Fabricación y ensamblaje · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside><a class="brand" href="index.html"><span class="brand-icon">≈</span> ROBOT<br><strong>LIMPIA PLAYAS</strong></a><p class="aside-caption">INTEGRACIÓN MECATRÓNICA</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html" aria-current="page">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a><a href="publicacion.html">Publicar y actualizar</a></nav><div class="aside-bottom">v0.1 · En desarrollo<br>Actualizado: 30 noviembre 2026</div></aside><main id="contenido"><header class="topbar"><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a><span class="pill">Borrador técnico</span></header><article><h1 id="fabricacion-y-ensamblaje">Fabricación y ensamblaje</h1>
+<h2 id="lista-de-materiales-mecanicos">Lista de materiales mecánicos</h2>
+<p>La plantilla <code>datos/bom_mecanica.csv</code> separa descripción, cantidad, material, dimensiones, proveedor, costo y evidencia. Los campos desconocidos quedan vacíos. Los nombres del CAD no se convierten automáticamente en materiales o componentes confirmados.</p>
+<h2 id="versiones">Versiones</h2>
+<table>
+<thead>
+<tr>
+<th>Versión</th>
+<th>Tipo</th>
+<th>Disponible</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAD recibido v1</td>
+<td>Modelo digital</td>
+<td>Ensamble STEP</td>
+<td>Inspeccionado</td>
+</tr>
+<tr>
+<td>Prototipo físico</td>
+<td>Por confirmar</td>
+<td>Sin evidencia recibida</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>Otras versiones exigidas</td>
+<td>Por confirmar con el curso</td>
+<td>Sin definición recibida</td>
+<td>Pendiente</td>
+</tr>
+</tbody>
+</table>
+<p>No confundir versiones del repositorio con versiones fabricadas. Para B09, B11 y B29 se requiere registrar cada versión física solicitada.</p>
+<h2 id="registro-de-fabricacion">Registro de fabricación</h2>
+<p>Por cada pieza: ID, revisión, archivo utilizado, material, máquina, proceso, parámetros, orientación, tiempo, ajustes, autor y fotografía. Usar <code>plantillas/registro_fabricacion.md</code>. Para impresión 3D añadir boquilla, altura de capa, relleno y temperaturas reales; para corte o mecanizado registrar los parámetros correspondientes.</p>
+<h2 id="orden-de-montaje-propuesto">Orden de montaje propuesto</h2>
+<p>Este orden deberá ajustarse y acompañarse con fotografías del montaje real:</p>
+<ol>
+<li>Verificar dimensiones del chasis y puntos de fijación.</li>
+<li>Preparar piezas estructurales y comprobar sus ajustes.</li>
+<li>Montar base y carrocería, registrando tornillería y uniones.</li>
+<li>Instalar rampa, soportes y eje de recolección; verificar giro y holguras sin alimentación.</li>
+<li>Instalar los accionamientos seleccionados y comprobar alineación.</li>
+<li>Fijar electrónica y alimentación; registrar el recorrido del cableado.</li>
+<li>Realizar pruebas por subsistemas antes de la integración completa.</li>
+</ol>
+<h2 id="planos-y-archivos-finales">Planos y archivos finales</h2>
+<p>Pendientes los planos acotados y archivos de fabricación por pieza. No se incluye un STL del ensamble completo como si fuera una pieza lista para imprimir. Cada archivo final deberá identificar su revisión y la versión física en la que se utilizó.</p></article><footer>Robot limpia playas · Evidencias pendientes de validación · v0.1</footer></main></body></html>

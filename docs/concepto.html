@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del proyecto robot limpia playas: diseño, electrónica, programación y evaluación."><title>Concepto y requisitos · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside><a class="brand" href="index.html"><span class="brand-icon">≈</span> ROBOT<br><strong>LIMPIA PLAYAS</strong></a><p class="aside-caption">INTEGRACIÓN MECATRÓNICA</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html" aria-current="page">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a><a href="publicacion.html">Publicar y actualizar</a></nav><div class="aside-bottom">v0.1 · En desarrollo<br>Actualizado: 30 noviembre 2026</div></aside><main id="contenido"><header class="topbar"><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a><span class="pill">Borrador técnico</span></header><article><h1 id="concepto-y-requisitos">Concepto y requisitos</h1>
+<h2 id="necesidad-y-proposito-borrador-para-confirmar">Necesidad y propósito — borrador para confirmar</h2>
+<p>El proyecto busca apoyar la recolección de residuos en una playa mediante un robot móvil con mecanismo recolector. La validación deberá establecer qué residuos puede recoger, en qué condiciones de arena y con qué desempeño. No se ha documentado una caracterización del sitio ni entrevistas con usuarios.</p>
+<p><strong>Objetivo general propuesto:</strong> diseñar, construir e integrar un prototipo capaz de desplazarse sobre la superficie de prueba y recoger los residuos definidos por el equipo, demostrando el funcionamiento con mediciones y evidencia real.</p>
+<p><strong>Objetivos específicos propuestos:</strong> integrar movilidad y recolección; desarrollar alimentación y control; documentar fabricación reproducible; evaluar desplazamiento, recolección, consumo y facilidad de operación.</p>
+<h2 id="requisitos-verificables">Requisitos verificables</h2>
+<p>Los siguientes requisitos son una propuesta de trabajo, no especificaciones aprobadas. Antes de ensayar se deben fijar sus umbrales.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requisito propuesto</th>
+<th>Métrica y verificación</th>
+<th>Valor objetivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R01</td>
+<td>Desplazarse en la superficie acordada</td>
+<td>Distancia, tiempo y atascos; prueba P01</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>Recoger los residuos objetivo</td>
+<td>Unidades recuperadas / unidades colocadas; P02</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>Retener los residuos recogidos</td>
+<td>Unidades conservadas tras recorrido; P03</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>Operar durante el tiempo acordado</td>
+<td>Tiempo, tensión y corriente bajo carga; P04</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>Detener accionamientos mediante el control definido</td>
+<td>Tiempo y distancia de detención; P05</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>R06</td>
+<td>Permitir reproducción del prototipo</td>
+<td>Archivos, BOM, planos y montaje verificados</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>R07</td>
+<td>Ejecutar los modos exigidos en clase</td>
+<td>Ensayo por cada modo; P06</td>
+<td>Modos por confirmar</td>
+</tr>
+</tbody>
+</table>
+<h2 id="restricciones-por-confirmar">Restricciones por confirmar</h2>
+<p>Tipo y tamaño de residuos; arena seca/húmeda y profundidad; dimensiones y masa máximas; presupuesto; tiempo de operación; métodos de fabricación; número y materiales de versiones obligatorias; tarjeta electrónica requerida; fecha de entrega. No se presume operación en agua ni impermeabilidad.</p>
+<h2 id="bocetos">Bocetos</h2>
+<p><strong>Pendiente B02:</strong> incorporar los bocetos originales con fecha, autor y disposición de subsistemas. El render CAD no sustituye automáticamente el boceto solicitado.</p>
+<h2 id="alternativas-y-seleccion">Alternativas y selección</h2>
+<p><strong>Pendiente B03:</strong> reconstruir las alternativas realmente consideradas por el equipo. Si la comparación se realiza ahora, registrarla como revisión posterior al CAD.</p>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Opciones a discutir, no decisiones históricas</th>
+<th>Criterios de selección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Movilidad</td>
+<td>Orugas / ruedas</td>
+<td>Tracción en arena, maniobra, consumo, fabricación</td>
+</tr>
+<tr>
+<td>Recolección</td>
+<td>Eje con cerdas y rampa / banda / pala</td>
+<td>Residuos admitidos, arena arrastrada, atascos, par</td>
+</tr>
+<tr>
+<td>Operación</td>
+<td>Mando directo / teleoperación / autonomía</td>
+<td>Requisitos de clase, complejidad y pruebas</td>
+</tr>
+</tbody>
+</table>
+<p>Registrar la opción elegida, cálculos o pruebas que la justifican, costo, limitaciones y responsable. No asignar puntuaciones sin fundamento.</p></article><footer>Robot limpia playas · Evidencias pendientes de validación · v0.1</footer></main></body></html>

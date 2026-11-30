@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del proyecto robot limpia playas: diseño, electrónica, programación y evaluación."><title>Electrónica · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside><a class="brand" href="index.html"><span class="brand-icon">≈</span> ROBOT<br><strong>LIMPIA PLAYAS</strong></a><p class="aside-caption">INTEGRACIÓN MECATRÓNICA</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html" aria-current="page">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a><a href="publicacion.html">Publicar y actualizar</a></nav><div class="aside-bottom">v0.1 · En desarrollo<br>Actualizado: 30 noviembre 2026</div></aside><main id="contenido"><header class="topbar"><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a><span class="pill">Borrador técnico</span></header><article><h1 id="electronica">Electrónica</h1>
+<p><strong>Estado:</strong> pendiente de componentes y especificaciones del equipo. No hay esquemático, tarjeta ni conexiones aprobadas en esta versión.</p>
+<h2 id="accionamiento-confirmado">Accionamiento confirmado</h2>
+<p>El eje de recolección usa un motorreductor amarillo, según el equipo el 30/11/2026. Su número de parte y datos eléctricos están pendientes. No se asignan valores por apariencia. Se incorporó una entrada provisional a la BOM; no representa una selección eléctrica validada.</p>
+<h2 id="datos-que-necesitamos-primero">Datos que necesitamos primero</h2>
+<p>Microcontrolador y placa exacta; cantidad y modelo de motores; drivers; batería o fuente; reguladores; sensores; interfaz de usuario; conectores y protecciones. Para motores, registrar tensión, corriente, reducción y encoder si existe.</p>
+<h2 id="entregables-b13b18">Entregables B13–B18</h2>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Archivo o evidencia a incorporar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B13</td>
+<td>Diagrama de bloques: alimentación, lógica, entradas y salidas</td>
+</tr>
+<tr>
+<td>B14</td>
+<td>BOM con números de parte, valores, cantidades y adquisición</td>
+</tr>
+<tr>
+<td>B15</td>
+<td>Esquemático completo editable y exportación legible</td>
+</tr>
+<tr>
+<td>B16</td>
+<td>Proyecto editable de tarjeta, disposición y archivos de fabricación</td>
+</tr>
+<tr>
+<td>B17</td>
+<td>Fotos del proceso, soldadura, montaje y correcciones</td>
+</tr>
+<tr>
+<td>B18</td>
+<td>Registro de pruebas eléctricas por bloque con instrumentos y resultados</td>
+</tr>
+</tbody>
+</table>
+<p>La rúbrica incluye el desarrollo y fabricación de una tarjeta. Usar módulos o protoboard no permite marcar automáticamente B16 y B17 como cumplidos; confirmar el alcance exacto exigido por el curso.</p>
+<h2 id="tablas-a-completar">Tablas a completar</h2>
+<table>
+<thead>
+<tr>
+<th>Circuito</th>
+<th>Tensión nominal / rango</th>
+<th>Corriente típica / máxima</th>
+<th>Fuente del dato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lógica</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>Tracción</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>Recolección</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>Sensores e interfaz</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+</tr>
+</tbody>
+</table>
+<p>Registrar el pinout en <code>datos/conexiones.csv</code>: origen, pin, destino, señal, tensión y función. No energizar basándose en una tabla incompleta.</p>
+<h2 id="verificacion-por-bloques-propuesta">Verificación por bloques propuesta</h2>
+<p>Inspección del montaje y continuidad; comprobación de fuentes y reguladores; lectura de entradas; accionamiento individual de salidas; medición de consumo con carga; verificación de paro y fallas previstas. Documentar condiciones, instrumentos, valores esperados y medidos, y correcciones.</p></article><footer>Robot limpia playas · Evidencias pendientes de validación · v0.1</footer></main></body></html>

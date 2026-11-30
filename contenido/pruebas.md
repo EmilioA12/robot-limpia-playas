@@ -1,0 +1,41 @@
+# Integración y pruebas
+
+**Todavía no hay resultados experimentales registrados.** Los siguientes son protocolos propuestos. Fijar primero requisitos y criterios de aceptación; conservar tanto éxitos como fallas.
+
+## Plan de validación
+
+| ID | Objetivo | Procedimiento propuesto | Datos mínimos |
+|---|---|---|---|
+| P01 | Movilidad en arena | Recorrer distancia marcada sobre la superficie acordada | Distancia, tiempo, masa, condición de arena, atascos |
+| P02 | Recolección | Distribuir una cantidad conocida de residuos y ejecutar un recorrido | Tipo, tamaño, colocados, recogidos, pérdidas, arena arrastrada |
+| P03 | Retención | Recorrer y girar después de recoger residuos | Contenido inicial y final, derrames |
+| P04 | Energía y duración | Operar con carga representativa y registrar variables | Tensión, corriente, tiempo, temperatura si se mide |
+| P05 | Paro | Activar el paro durante las acciones definidas | Estado inicial, tiempo/distancia de detención, evidencia |
+| P06 | Modos e integración | Ejecutar cada modo exigido y una secuencia completa | Configuración, entradas, acciones, resultado y versión |
+
+## Métricas propuestas
+
+- Eficiencia de recolección por cantidad = 100 × residuos recuperados / residuos colocados. No calcular si no se colocaron residuos.
+- Velocidad media = distancia recorrida / tiempo. Registrar cómo se mide la distancia.
+- Retención = 100 × residuos conservados / residuos cargados inicialmente.
+- Arena arrastrada: registrar masa separada de arena y de residuos, si se dispone de medios para medirlas.
+
+No mezclar ensayos con residuos o superficies diferentes sin identificarlo. Definir repeticiones y reportar dispersión cuando existan varias mediciones.
+
+## Evidencia e integración
+
+Para B25 fotografiar fijaciones, cableado y alimentación en el robot. Para B26 vincular entradas y salidas con acciones observables. Para B27 demostrar cada modo exigido. Para B28 registrar una secuencia completa que incluya desplazamiento, captura y retención según el alcance aprobado.
+
+Usar `plantillas/registro_prueba.md` y `datos/resultados_pruebas.csv`. Cada resultado debe enlazar un archivo real o un video accesible, fecha, operador y revisión del robot y del firmware.
+
+## Comparación de versiones — B29
+
+| Variable común | Versión física 1 | Versión física 2 u otra requerida |
+|---|---|---|
+| Identificador y materiales | Pendiente | Pendiente |
+| Tiempo y dificultad de fabricación | Pendiente | Pendiente |
+| Ensamblaje y ajustes | Pendiente | Pendiente |
+| Masa y dimensiones | Pendiente | Pendiente |
+| Recolección, movilidad y consumo | Pendiente | Pendiente |
+
+El número de versiones aún no está confirmado. No declarar un criterio como no aplicable sin resolverlo con el docente.

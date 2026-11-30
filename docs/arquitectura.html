@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del proyecto robot limpia playas: diseño, electrónica, programación y evaluación."><title>Arquitectura · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside><a class="brand" href="index.html"><span class="brand-icon">≈</span> ROBOT<br><strong>LIMPIA PLAYAS</strong></a><p class="aside-caption">INTEGRACIÓN MECATRÓNICA</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html" aria-current="page">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a><a href="publicacion.html">Publicar y actualizar</a></nav><div class="aside-bottom">v0.1 · En desarrollo<br>Actualizado: 30 noviembre 2026</div></aside><main id="contenido"><header class="topbar"><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a><span class="pill">Borrador técnico</span></header><article><h1 id="arquitectura-general">Arquitectura general</h1>
+<h2 id="descomposicion-funcional-propuesta">Descomposición funcional propuesta</h2>
+<p>Esta arquitectura es conceptual. La electrónica y las interfaces se actualizarán cuando se confirmen los componentes reales.</p>
+<table>
+<thead>
+<tr>
+<th>Subsistema</th>
+<th>Función</th>
+<th>Entradas</th>
+<th>Salidas e interfaces</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estructura</td>
+<td>Soportar e integrar el robot</td>
+<td>Cargas mecánicas</td>
+<td>Fijaciones y envolvente</td>
+<td>Representado en CAD</td>
+</tr>
+<tr>
+<td>Movilidad</td>
+<td>Desplazar el conjunto</td>
+<td>Energía y orden de movimiento</td>
+<td>Movimiento sobre el terreno</td>
+<td>Orugas representadas; actuadores pendientes</td>
+</tr>
+<tr>
+<td>Recolección</td>
+<td>Introducir residuos al sistema</td>
+<td>Residuos, movimiento y energía</td>
+<td>Material recolectado</td>
+<td>Rampa y eje representados; motorreductor amarillo y compartimento interior para latas confirmados por el equipo; validación pendiente</td>
+</tr>
+<tr>
+<td>Alimentación</td>
+<td>Distribuir energía</td>
+<td>Fuente por definir</td>
+<td>Ramas de potencia y control</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>Control e interfaz</td>
+<td>Interpretar órdenes y coordinar acciones</td>
+<td>Operador y sensores por definir</td>
+<td>Órdenes a accionamientos y estado</td>
+<td>Pendiente</td>
+</tr>
+</tbody>
+</table>
+<h2 id="relaciones-previstas">Relaciones previstas</h2>
+<p>El operador entrega órdenes al control; el control solicita movimiento y recolección; la alimentación suministra energía a ambos accionamientos y a la electrónica. La estructura conecta físicamente estos elementos. La realimentación mediante sensores depende de los componentes que finalmente se seleccionen.</p>
+<p><strong>Pendiente B04:</strong> reemplazar esta descripción por un diagrama del sistema confirmado. <strong>Pendiente B13:</strong> elaborar además un diagrama electrónico con tensiones, señales, protecciones y conexiones reales.</p>
+<h2 id="interfaces-por-cerrar">Interfaces por cerrar</h2>
+<table>
+<thead>
+<tr>
+<th>Interfaz</th>
+<th>Dato que debe fijarse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control → movilidad</td>
+<td>Número de canales, señales, tensión lógica y driver</td>
+</tr>
+<tr>
+<td>Control → recolector</td>
+<td>Motor, señal, regulación y sentido</td>
+</tr>
+<tr>
+<td>Fuente → potencia</td>
+<td>Rango de tensión, corriente continua y de arranque</td>
+</tr>
+<tr>
+<td>Fuente → lógica</td>
+<td>Regulación y referencia eléctrica</td>
+</tr>
+<tr>
+<td>Mecanismo → chasis</td>
+<td>Puntos de fijación, tolerancias, cargas y holguras</td>
+</tr>
+<tr>
+<td>Operador → interfaz</td>
+<td>Medio de control, comandos y comportamiento ante pérdida de enlace</td>
+</tr>
+</tbody>
+</table></article><footer>Robot limpia playas · Evidencias pendientes de validación · v0.1</footer></main></body></html>

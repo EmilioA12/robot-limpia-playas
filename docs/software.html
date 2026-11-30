@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del proyecto robot limpia playas: diseño, electrónica, programación y evaluación."><title>Programación e interfaz · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside><a class="brand" href="index.html"><span class="brand-icon">≈</span> ROBOT<br><strong>LIMPIA PLAYAS</strong></a><p class="aside-caption">INTEGRACIÓN MECATRÓNICA</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html" aria-current="page">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a><a href="publicacion.html">Publicar y actualizar</a></nav><div class="aside-bottom">v0.1 · En desarrollo<br>Actualizado: 30 noviembre 2026</div></aside><main id="contenido"><header class="topbar"><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a><span class="pill">Borrador técnico</span></header><article><h1 id="programacion-e-interfaz">Programación e interfaz</h1>
+<p><strong>Estado:</strong> no se ha recibido código del robot. Este repositorio contiene herramientas para la documentación, pero esas herramientas no constituyen el firmware exigido por B24.</p>
+<h2 id="arquitectura-por-definir">Arquitectura por definir</h2>
+<p>Documentar adquisición de entradas, interpretación de órdenes, control de movilidad, control de recolección, interfaz y manejo de fallas. Indicar qué funciones existen realmente y qué estado o datos intercambian.</p>
+<h2 id="flujo-funcional-propuesto-pendiente-de-implementacion">Flujo funcional propuesto, pendiente de implementación</h2>
+<p>Inicialización → comprobación de condiciones → espera de orden → ejecución del modo seleccionado → actualización de entradas y salidas. La orden de paro o una falla definida debe conducir al estado acordado por el equipo. El diagrama definitivo deberá corresponder al código entregado.</p>
+<h2 id="interfaz-y-operacion">Interfaz y operación</h2>
+<p>Pendientes: tipo de mando, comunicación, controles, modos exigidos, capturas y procedimiento de conexión. El manual final debe incluir encendido, acceso, inicio, maniobras, recolección, paro y apagado. No publicar contraseñas personales; usar parámetros de ejemplo cuando corresponda.</p>
+<h2 id="codigo-y-dependencias-del-robot">Código y dependencias del robot</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plataforma y placa</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>IDE / compilador y versión</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>Bibliotecas, versiones y función</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>Funciones y archivos principales</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>Instrucciones de compilación y carga</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>Firmware de la versión demostrada</td>
+<td>Pendiente</td>
+</tr>
+</tbody>
+</table>
+<h2 id="herramientas-de-esta-documentacion">Herramientas de esta documentación</h2>
+<ul>
+<li>Python 3.11 o posterior y Markdown 3.10: generación de páginas desde <code>contenido/</code>.</li>
+<li>Three.js 0.170.0 y OrbitControls: visor 3D; copias locales con licencia MIT en <code>docs/assets/vendor/</code>.</li>
+<li>CadQuery 2.7.0: inspección del STEP y derivación de la malla en la preparación inicial; consultar la versión registrada en <code>datos/herramientas.json</code>.</li>
+</ul>
+<p>Las dependencias del robot se mantendrán separadas de estas herramientas.</p></article><footer>Robot limpia playas · Evidencias pendientes de validación · v0.1</footer></main></body></html>

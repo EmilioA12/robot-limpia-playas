@@ -18,11 +18,11 @@
 
 ## Siguiente información del equipo
 
-1. Integrantes, institución, grupo y nombre de presentación.
-2. Versiones físicas/materiales y modos de operación exigidos por el docente.
-3. Detalles de transferencia de las latas al compartimento, especificaciones del motor y capacidad/extracción del depósito.
-4. Microcontrolador, motores de tracción, drivers, batería, sensores y mando.
-5. Fotografías reales, diseños editables, archivos de fabricación y código disponibles.
+1. Datos del punto 3: piezas, dimensiones finales, materiales, fabricación y montaje.
+2. Modelos exactos de placa, sensor infrarrojo, motores, drivers y batería.
+3. Sistema de identificación de color y mecanismo de descarga.
+4. Firmware, capturas de la aplicación y pruebas reales.
+5. Confirmar formato de la fecha 12/2/2026 y alcance de B29 con una versión física.
 
 ## 30/11/2026 · Estructura de la página
 
@@ -30,3 +30,13 @@
 - Cada criterio tiene un apartado identificable para incorporar su evidencia.
 - Se incorporaron índice por página, búsqueda y navegación entre capítulos.
 - El archivo STEP adjuntado coincide con el ensamble existente.
+
+## 01/12/2026 · Equipo, concepto y bocetos
+
+- Integrantes: Emilio Acuña, Joel Riovalle y Alonso Cruz; Universidad Iberoamericana.
+- Materia: Integración Mecatrónica. Docentes: Huber Giron y Janet Lopez.
+- Fecha comunicada: 12/2/2026, pendiente de confirmar el formato.
+- Se solicita una versión física con hardware orientado a las tareas TMR; la entrega se controla por Bluetooth con Arduino Bluetooth y mini ESP32.
+- Se documentaron orugas, sensor infrarrojo para objetos y elevación de latas por rampa y cerdas.
+- Se incorporaron los bocetos originales y el reglamento aportados.
+- Clasificación de color, descarga y detección del borde permanecen por especificar.

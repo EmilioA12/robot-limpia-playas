@@ -2,13 +2,13 @@
 
 ## Estado de esta entrega
 
-Se dispone de un ensamble CAD que representa la estructura, movilidad por orugas y un conjunto de recolección. Se han preparado la organización documental y los formatos para registrar evidencias. Esto permite continuar la integración, pero todavía no permite concluir que el robot recoge residuos o funciona en arena.
+Se dispone de un ensamble CAD que representa la estructura, movilidad por orugas y un conjunto de recolección. Se documentaron el equipo, los bocetos originales, el mando Bluetooth, el principio de recolección y los requisitos de referencia del TMR 2026. Esto permite continuar la integración, pero todavía no permite concluir que el robot recoge residuos o funciona en arena.
 
 ## Análisis a completar al terminar pruebas
 
 | Requisito | Evidencia y resultado | Cumplimiento | Limitación o mejora |
 |---|---|---|---|
-| R01–R07 | Pendientes de ejecución | No evaluado | Pendiente |
+| R01–R12 | Pendientes de ejecución | No evaluado | Pendiente |
 
 Las conclusiones finales deberán explicar los problemas observados, su causa cuando se conozca, cambios realizados y comparación antes/después. Separar lo medido de lo estimado y no generalizar un ensayo de laboratorio a cualquier playa.
 

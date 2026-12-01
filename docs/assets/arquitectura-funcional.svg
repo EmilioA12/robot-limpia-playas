@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" role="img" aria-labelledby="title desc">
+<title id="title">Arquitectura funcional de la entrega teleoperada</title><desc id="desc">El operador envía órdenes desde Arduino Bluetooth al mini ESP32. El sensor infrarrojo entrega detecciones al control; la identificación de color está pendiente. Las etapas de potencia por especificar accionan la movilidad por orugas y el recolector. La alimentación y el mecanismo de descarga están por definir.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#537977"/></marker></defs>
+<rect width="1000" height="800" rx="12" fill="#f5f8f8"/>
+<g font-family="system-ui, sans-serif" fill="#233638" text-anchor="middle">
+<text x="500" y="40" font-size="22" font-weight="700">Arquitectura funcional de la entrega</text>
+<text x="500" y="66" font-size="15">Mando remoto confirmado · componentes de detalle por especificar</text>
+<g stroke="#537977" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+<path d="M500 160V235"/><path d="M292 275H360"/><path d="M708 275H640" stroke-dasharray="6 5"/>
+<path d="M500 315V390"/><path d="M500 470V500H265V535"/><path d="M500 500H735V535"/>
+<path d="M735 615V655"/>
+</g>
+<rect x="330" y="90" width="340" height="70" rx="8" fill="#175b59"/>
+<text x="500" y="119" font-size="18" fill="white" font-weight="600">Operador · Arduino Bluetooth</text><text x="500" y="144" font-size="16" fill="white">Aplicación en dispositivo externo</text>
+<text x="555" y="205" font-size="16">Bluetooth</text>
+<rect x="360" y="235" width="280" height="80" rx="8" fill="white" stroke="#88aaa7"/>
+<text x="500" y="266" font-size="20" font-weight="650">Mini ESP32</text><text x="500" y="292" font-size="16">Interpretación de órdenes</text>
+<rect x="32" y="235" width="260" height="80" rx="8" fill="white" stroke="#88aaa7"/>
+<text x="162" y="265" font-size="18" font-weight="600">Sensor infrarrojo</text><text x="162" y="292" font-size="16">Detección de objetos</text>
+<rect x="708" y="235" width="260" height="80" rx="8" fill="#fbf7ed" stroke="#a38c54" stroke-dasharray="6 5"/>
+<text x="838" y="265" font-size="18" font-weight="600">Identificación de color</text><text x="838" y="292" font-size="16">Hardware pendiente</text>
+<rect x="325" y="390" width="350" height="80" rx="8" fill="#fbf7ed" stroke="#a38c54" stroke-dasharray="6 5"/>
+<text x="500" y="421" font-size="19" font-weight="600">Etapas de accionamiento</text><text x="500" y="449" font-size="16">Drivers y conexiones pendientes</text>
+<rect x="100" y="535" width="330" height="80" rx="8" fill="white" stroke="#88aaa7"/>
+<text x="265" y="565" font-size="19" font-weight="600">Movilidad por orugas</text><text x="265" y="591" font-size="16">Motores de tracción por especificar</text>
+<rect x="570" y="535" width="330" height="80" rx="8" fill="white" stroke="#88aaa7"/>
+<text x="735" y="563" font-size="19" font-weight="600">Recolección de latas</text><text x="735" y="590" font-size="16">Motorreductor · eje · cerdas · rampa</text>
+<rect x="570" y="655" width="330" height="70" rx="8" fill="white" stroke="#88aaa7"/>
+<text x="735" y="683" font-size="18" font-weight="600">Compartimento interior</text><text x="735" y="708" font-size="16">Mecanismo de descarga pendiente</text>
+<text x="265" y="672" font-size="17" font-weight="600">Alimentación pendiente</text><text x="265" y="698" font-size="15">Debe abastecer control y actuadores.</text>
+<text x="500" y="767" font-size="15">Relaciones funcionales; no representa un pinout ni demuestra pruebas de funcionamiento.</text>
+</g></svg>

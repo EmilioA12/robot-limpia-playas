@@ -1,93 +1,122 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del robot limpia playas: diseño mecánico, electrónica, programación, integración y evidencias de evaluación."><meta name="theme-color" content="#175b59"><title>Arquitectura · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html" aria-current="page">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>En desarrollo · noviembre 2026</div></aside>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html" aria-current="page">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 1 diciembre 2026</div></aside>
 <div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Arquitectura</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a href="#B04">B04</a></div><article><h1 id="arquitectura-general">Arquitectura general</h1>
-<h2 id="descomposicion-funcional-propuesta">Descomposición funcional propuesta</h2>
-<p>Esta arquitectura es conceptual. La electrónica y las interfaces se actualizarán cuando se confirmen los componentes reales.</p>
+<h2 id="organizacion-funcional">Organización funcional</h2>
+<p>La arquitectura reúne las decisiones comunicadas por el equipo para una versión física teleoperada. El mando llega desde Arduino Bluetooth a la placa mini ESP32. Las etapas de potencia, alimentación y detalles de conexión se completarán al recibir las especificaciones electrónicas.</p>
+<p><img alt="Diagrama funcional del robot teleoperado, con módulos confirmados y módulos pendientes" src="assets/arquitectura-funcional.svg" /></p>
+<p>El diagrama representa relaciones funcionales, no un esquemático eléctrico ni conexiones de pines. Las funciones de color y descarga aparecen como pendientes de definición.</p>
+<h2 id="subsistemas-e-interfaces">Subsistemas e interfaces</h2>
 <table>
 <thead>
 <tr>
 <th>Subsistema</th>
 <th>Función</th>
-<th>Entradas</th>
-<th>Salidas e interfaces</th>
-<th>Estado</th>
+<th>Relación con el resto del robot</th>
+<th>Estado documental</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Estructura</td>
-<td>Soportar e integrar el robot</td>
-<td>Cargas mecánicas</td>
-<td>Fijaciones y envolvente</td>
-<td>Representado en CAD</td>
+<td>Operador e interfaz</td>
+<td>Enviar órdenes desde Arduino Bluetooth</td>
+<td>Enlace Bluetooth con mini ESP32</td>
+<td>Aplicación indicada; versión y comandos pendientes</td>
+</tr>
+<tr>
+<td>Procesamiento</td>
+<td>Interpretar órdenes y coordinar las acciones</td>
+<td>Mini ESP32 conectado a percepción y etapas de accionamiento</td>
+<td>Familia de placa indicada; modelo, protocolo y firmware pendientes</td>
 </tr>
 <tr>
 <td>Movilidad</td>
-<td>Desplazar el conjunto</td>
-<td>Energía y orden de movimiento</td>
-<td>Movimiento sobre el terreno</td>
-<td>Orugas representadas; actuadores pendientes</td>
+<td>Desplazar el robot en arena</td>
+<td>Accionamientos de tracción y orugas</td>
+<td>Orugas seleccionadas; motores y drivers pendientes</td>
+</tr>
+<tr>
+<td>Detección de obstáculos</td>
+<td>Detectar objetos</td>
+<td>Sensor infrarrojo hacia el sistema de control</td>
+<td>Modelo, ubicación y comportamiento de evasión pendientes</td>
 </tr>
 <tr>
 <td>Recolección</td>
-<td>Introducir residuos al sistema</td>
-<td>Residuos, movimiento y energía</td>
-<td>Material recolectado</td>
-<td>Rampa y eje representados; motorreductor amarillo y compartimento interior para latas confirmados por el equipo; validación pendiente</td>
+<td>Elevar las latas mediante cerdas y rampa</td>
+<td>Motorreductor amarillo, eje transversal y rampa</td>
+<td>Principio confirmado; especificaciones y pruebas pendientes</td>
+</tr>
+<tr>
+<td>Almacenamiento</td>
+<td>Retener las latas durante el transporte</td>
+<td>Compartimento interior de la carrocería</td>
+<td>Ubicación confirmada; capacidad pendiente</td>
+</tr>
+<tr>
+<td>Clasificación de color</td>
+<td>Distinguir las dos clases de latas</td>
+<td>Percepción y decisión de destino</td>
+<td>Función requerida; hardware pendiente</td>
+</tr>
+<tr>
+<td>Descarga</td>
+<td>Entregar las latas al depósito rojo o verde</td>
+<td>Compartimento y mecanismo de entrega</td>
+<td>Función requerida; mecanismo pendiente</td>
 </tr>
 <tr>
 <td>Alimentación</td>
-<td>Distribuir energía</td>
-<td>Fuente por definir</td>
-<td>Ramas de potencia y control</td>
-<td>Pendiente</td>
+<td>Suministrar energía a lógica y actuadores</td>
+<td>Fuente, regulación y distribución</td>
+<td>Componentes pendientes</td>
 </tr>
 <tr>
-<td>Control e interfaz</td>
-<td>Interpretar órdenes y coordinar acciones</td>
-<td>Operador y sensores por definir</td>
-<td>Órdenes a accionamientos y estado</td>
-<td>Pendiente</td>
+<td>Estructura</td>
+<td>Soportar y unir los subsistemas</td>
+<td>Base, carrocería, chasis, soportes y fijaciones</td>
+<td>CAD y bocetos disponibles; montaje final pendiente</td>
 </tr>
 </tbody>
 </table>
-<h2 id="relaciones-previstas">Relaciones previstas</h2>
-<p>El operador entrega órdenes al control; el control solicita movimiento y recolección; la alimentación suministra energía a ambos accionamientos y a la electrónica. La estructura conecta físicamente estos elementos. La realimentación mediante sensores depende de los componentes que finalmente se seleccionen.</p>
-<p><strong>Pendiente B04:</strong> reemplazar esta descripción por un diagrama del sistema confirmado. <strong>Pendiente B13:</strong> elaborar además un diagrama electrónico con tensiones, señales, protecciones y conexiones reales.</p>
-<h2 id="interfaces-por-cerrar">Interfaces por cerrar</h2>
+<h2 id="flujo-de-material">Flujo de material</h2>
+<p>La secuencia prevista es: las cerdas en rotación elevan la lata por la rampa; la lata entra al compartimento interior; el robot la transporta; finalmente se entrega al depósito externo correspondiente. La posición donde se identificará el color y el modo de separar y descargar las latas están por definir.</p>
+<h2 id="alcance-del-control">Alcance del control</h2>
+<p>En la entrega académica se utiliza mando remoto por Bluetooth. Falta precisar si el sensor infrarrojo generará una señal para el operador, un paro automático o una maniobra de evasión programada. La autonomía exigida por la competencia se conserva como referencia de desarrollo posterior, sin atribuirla al firmware de esta entrega.</p>
+<h2 id="interfaces-por-completar">Interfaces por completar</h2>
 <table>
 <thead>
 <tr>
 <th>Interfaz</th>
-<th>Dato que debe fijarse</th>
+<th>Información pendiente</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Control → movilidad</td>
-<td>Número de canales, señales, tensión lógica y driver</td>
+<td>Aplicación y mini ESP32</td>
+<td>Enlace de la aplicación, modelo exacto de placa, tipo de Bluetooth, emparejamiento y comandos</td>
 </tr>
 <tr>
-<td>Control → recolector</td>
-<td>Motor, señal, regulación y sentido</td>
+<td>Mini ESP32 y motores</td>
+<td>Drivers, número de canales, señales, tensiones lógicas y pinout</td>
 </tr>
 <tr>
-<td>Fuente → potencia</td>
-<td>Rango de tensión, corriente continua y de arranque</td>
+<td>Sensor infrarrojo y control</td>
+<td>Modelo, alimentación, señal, alcance y lógica de respuesta</td>
 </tr>
 <tr>
-<td>Fuente → lógica</td>
-<td>Regulación y referencia eléctrica</td>
+<td>Identificación de color y decisión</td>
+<td>Sensor o sistema elegido, posición y calibración</td>
 </tr>
 <tr>
-<td>Mecanismo → chasis</td>
-<td>Puntos de fijación, tolerancias, cargas y holguras</td>
+<td>Alimentación y cargas</td>
+<td>Batería, regulación, corrientes, protecciones y distribución</td>
 </tr>
 <tr>
-<td>Operador → interfaz</td>
-<td>Medio de control, comandos y comportamiento ante pérdida de enlace</td>
+<td>Compartimento y descarga</td>
+<td>Accionamiento, geometría y procedimiento de vaciado</td>
 </tr>
 </tbody>
-</table><section class="evidence-section"><h2 id="evidencias">Evidencias para la evaluación</h2><p>Espacios para documentar cada requisito con los archivos y resultados del robot.</p><section class="evidence-item" id="B04"><div class="evidence-heading"><span class="criterion-id">B04</span><h3>Arquitectura general</h3><span class="pending">Por completar</span></div><p>Diagrama confirmado del robot que relacione estructura, movilidad, recolección, energía y control.</p><p class="evidence-placeholder">Evidencia pendiente de incorporar.</p></section></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="concepto.html"><small>Anterior</small><span>Concepto y requisitos</span></a><a href="mecanica.html"><small>Siguiente</small><span>Diseño mecánico y CAD</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#descomposicion-funcional-propuesta">Descomposición funcional propuesta</a><a href="#relaciones-previstas">Relaciones previstas</a><a href="#interfaces-por-cerrar">Interfaces por cerrar</a><a href="#evidencias">Evidencias por criterio</a></nav></div></div>
+</table>
+<p><strong>B04:</strong> arquitectura funcional documentada con los datos disponibles. <strong>B13:</strong> el diagrama electrónico con alimentación y conexiones reales se completará cuando se reciban los componentes.</p><section class="evidence-section"><h2 id="evidencias">Evidencias para la evaluación</h2><p>Espacios para documentar cada requisito con los archivos y resultados del robot.</p><section class="evidence-item" id="B04"><div class="evidence-heading"><span class="criterion-id">B04</span><h3>Arquitectura general</h3><span class="pending">Arquitectura funcional documentada</span></div><p>Diagrama confirmado del robot que relacione estructura, movilidad, recolección, energía y control.</p><p class="available">Diagrama y relaciones funcionales disponibles; modelos electrónicos e interfaces de detalle pendientes. <a href="arquitectura.html#organizacion-funcional">Consultar documentación</a></p></section></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="concepto.html"><small>Anterior</small><span>Concepto y requisitos</span></a><a href="mecanica.html"><small>Siguiente</small><span>Diseño mecánico y CAD</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#organizacion-funcional">Organización funcional</a><a href="#subsistemas-e-interfaces">Subsistemas e interfaces</a><a href="#flujo-de-material">Flujo de material</a><a href="#alcance-del-control">Alcance del control</a><a href="#interfaces-por-completar">Interfaces por completar</a><a href="#evidencias">Evidencias por criterio</a></nav></div></div>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. recolección, electrónica, B16" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

@@ -1,59 +1,78 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del robot limpia playas: diseño mecánico, electrónica, programación, integración y evidencias de evaluación."><meta name="theme-color" content="#175b59"><title>Sistema de recolección · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html" aria-current="page">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>En desarrollo · noviembre 2026</div></aside>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html" aria-current="page">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 1 diciembre 2026</div></aside>
 <div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Sistema de recolección</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><article><h1 id="sistema-de-recoleccion">Sistema de recolección</h1>
-<h2 id="lo-que-representa-el-modelo">Lo que representa el modelo</h2>
-<p>El STEP incorpora seis barras de rampa, un eje transversal, bujes, un portacerdas representativo y filas de cerdas. Esta geometría sugiere un mecanismo que combina contacto rotativo con una rampa; la secuencia real aún debe ser explicada y confirmada por el equipo.</p>
-<h2 id="datos-confirmados-por-el-equipo-30112026">Datos confirmados por el equipo — 30/11/2026</h2>
-<ul>
-<li>El eje recolector es accionado por un motorreductor amarillo.</li>
-<li>Las latas se almacenan dentro de la carrocería, en un compartimento específico para ellas.</li>
-<li>No se conocen todavía el fabricante, modelo, tensión, corriente, relación de reducción, velocidad ni par del motor. El color no permite asignar esas especificaciones.</li>
-</ul>
-<p>Esta descripción procede del equipo; no sustituye fotografías ni pruebas del mecanismo.</p>
-<h2 id="hipotesis-de-operacion-por-confirmar">Hipótesis de operación — por confirmar</h2>
-<p>Un eje con cerdas podría empujar los residuos hacia la rampa durante el avance del robot. La separación entre barras podría permitir el paso de parte de la arena. El equipo confirma que el destino de las latas es un compartimento dentro de la carrocería. Falta confirmar cómo pasan de la rampa al compartimento y demostrar la separación de arena y la retención mediante pruebas.</p>
-<h2 id="especificacion-por-completar">Especificación por completar</h2>
+<h2 id="principio-de-funcionamiento">Principio de funcionamiento</h2>
+<p>El equipo confirma que el robot utiliza una <strong>rampa frontal y un eje con cerdas</strong>. Al girar, las cerdas elevan las latas por la rampa. Un <strong>motorreductor amarillo</strong> acciona el eje; la marca, relación de reducción y características eléctricas y mecánicas están pendientes.</p>
+<p>Las latas se almacenan en un compartimento dentro de la carrocería. Aún debe detallarse la transición desde el extremo de la rampa hasta el compartimento y verificarse el trayecto completo mediante video.</p>
+<h2 id="geometria-disponible">Geometría disponible</h2>
+<p>El STEP incorpora seis barras de rampa, eje transversal, bujes, portacerdas y filas de cerdas. Los <a href="concepto.html#bocetos-originales">bocetos originales</a> muestran la disposición frontal del mecanismo. El diseño final de piezas, fijaciones y materiales se documentará en <a href="mecanica.html">Mecánica</a> y <a href="fabricacion.html">Fabricación</a>.</p>
+<h2 id="residuos-y-destino">Residuos y destino</h2>
 <table>
 <thead>
 <tr>
-<th>Parámetro</th>
-<th>Dato requerido</th>
+<th>Lata</th>
+<th>Representación</th>
+<th>Depósito externo objetivo</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Residuos objetivo</td>
-<td>Latas; material, geometría, masa y rango de tamaños pendientes</td>
+<td>Negra mate</td>
+<td>Residuo inorgánico</td>
+<td>Rojo</td>
 </tr>
 <tr>
-<td>Camino del residuo</td>
-<td>Entrada, elevación, transferencia y almacenamiento</td>
+<td>Negra mate con franja amarilla en el 25 % inferior</td>
+<td>Residuo orgánico simulado</td>
+<td>Verde</td>
 </tr>
+</tbody>
+</table>
+<p>La clasificación se inspira en el <a href="assets/reglamento-tmr-2026.pdf">reglamento TMR 2026</a>, p. 2. El depósito rojo o verde del escenario no es el compartimento interior del robot. El método para detectar color, separar las latas dentro del robot y descargarlas en su destino está pendiente de especificar.</p>
+<h2 id="parametros-por-completar">Parámetros por completar</h2>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Información requerida</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Eje y cerdas</td>
-<td>Dimensiones, material, rigidez y fijación</td>
+<td>Dimensiones finales, material, rigidez y fijación</td>
 </tr>
 <tr>
 <td>Rampa</td>
 <td>Ángulo, ancho útil, separación y sección de barras</td>
 </tr>
 <tr>
-<td>Accionamiento</td>
-<td>Motorreductor amarillo confirmado; modelo, alimentación, acople, rpm, par y sentido pendientes</td>
+<td>Motorreductor</td>
+<td>Modelo, tensión, corriente, rpm, par, reducción y sentido de giro</td>
 </tr>
 <tr>
-<td>Retención</td>
-<td>Compartimento específico dentro de la carrocería; dimensiones, capacidad y extracción pendientes</td>
+<td>Transmisión</td>
+<td>Acople del motor y apoyos del eje</td>
+</tr>
+<tr>
+<td>Compartimento</td>
+<td>Capacidad, dimensiones, retención y extracción</td>
+</tr>
+<tr>
+<td>Identificación de color</td>
+<td>Sensor o sistema elegido, posición, iluminación y calibración</td>
+</tr>
+<tr>
+<td>Descarga</td>
+<td>Mecanismo y procedimiento para entregar cada clase de lata</td>
 </tr>
 <tr>
 <td>Atascos</td>
-<td>Detección, paro y procedimiento de liberación</td>
+<td>Detección y respuesta del operador o del programa</td>
 </tr>
 </tbody>
 </table>
-<h2 id="calculos-a-desarrollar-al-tener-datos">Cálculos a desarrollar al tener datos</h2>
-<p>Relacionar velocidad tangencial de las cerdas con radio efectivo y velocidad angular; estimar par necesario a partir de la fuerza de contacto y pérdidas; comprobar flexión del eje y rigidez de barras; contrastar separación de barras con el tamaño mínimo de residuo. Diferenciar estimaciones, fichas técnicas y mediciones.</p>
-<h2 id="evidencia-requerida">Evidencia requerida</h2>
-<p>Video lateral y frontal que siga el trayecto completo del residuo; ensayo con cantidades conocidas; registro de residuos perdidos, atascos y arena recogida. Usar la prueba P02 y conservar también los intentos fallidos.</p></article><nav class="pager" aria-label="Páginas del proyecto"><a href="mecanica.html"><small>Anterior</small><span>Diseño mecánico y CAD</span></a><a href="fabricacion.html"><small>Siguiente</small><span>Fabricación y ensamblaje</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#lo-que-representa-el-modelo">Lo que representa el modelo</a><a href="#datos-confirmados-por-el-equipo-30112026">Datos confirmados por el equipo — 30/11/2026</a><a href="#hipotesis-de-operacion-por-confirmar">Hipótesis de operación — por confirmar</a><a href="#especificacion-por-completar">Especificación por completar</a><a href="#calculos-a-desarrollar-al-tener-datos">Cálculos a desarrollar al tener datos</a><a href="#evidencia-requerida">Evidencia requerida</a></nav></div></div>
+<h2 id="validacion-prevista">Validación prevista</h2>
+<p>Registrar en video frontal y lateral el recorrido de la lata desde las cerdas hasta el compartimento. Contabilizar latas colocadas y recuperadas, pérdidas, atascos y arena recogida. Para la clasificación y descarga, probar ambas clases de latas y registrar el destino efectivo de cada una. No se han recibido resultados de estos ensayos.</p></article><nav class="pager" aria-label="Páginas del proyecto"><a href="mecanica.html"><small>Anterior</small><span>Diseño mecánico y CAD</span></a><a href="fabricacion.html"><small>Siguiente</small><span>Fabricación y ensamblaje</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#principio-de-funcionamiento">Principio de funcionamiento</a><a href="#geometria-disponible">Geometría disponible</a><a href="#residuos-y-destino">Residuos y destino</a><a href="#parametros-por-completar">Parámetros por completar</a><a href="#validacion-prevista">Validación prevista</a></nav></div></div>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. recolección, electrónica, B16" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

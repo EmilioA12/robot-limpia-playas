@@ -8,7 +8,11 @@
 
 ## Acerca del proyecto
 
-El robot combina una plataforma móvil sobre orugas, una carrocería, una rampa y un eje recolector. El equipo ha confirmado que un **motorreductor amarillo acciona el eje** y que las **latas se almacenan en un compartimento interior**. Las especificaciones de electrónica y la explicación definitiva del trayecto de recolección se incorporarán conforme se confirmen.
+El equipo desarrolla una **versión física teleoperada por Bluetooth**, desde la aplicación **Arduino Bluetooth** hacia una placa descrita como **mini ESP32**. El diseño utiliza orugas para desplazarse en arena, un sensor infrarrojo previsto para detectar obstáculos y una rampa con eje de cerdas que eleva las latas al girar.
+
+La preparación del hardware toma como referencia la categoría Robots Limpiadores de Playa del TMR 2026: recoger latas negras mate y distinguirlas de las negras con franja amarilla, para entregarlas en los depósitos rojo y verde. El método de detección de color y el mecanismo de descarga están por especificar. El compartimento interior del robot sirve como almacenamiento durante el transporte.
+
+**Alcance académico:** demostrar el prototipo bajo control remoto. **Referencia de competencia:** completar la tarea de forma autónoma, sin comunicación con teléfonos u otros dispositivos externos durante la prueba. La teleoperación de esta entrega no demuestra todavía ese requisito de participación.
 
 <div class="notice"><strong>Documentación en desarrollo.</strong> La estructura contempla los 31 criterios de la evaluación. Los espacios pendientes indican qué información o evidencia falta; no representan resultados ni criterios acreditados.</div>
 
@@ -28,12 +32,19 @@ El robot combina una plataforma móvil sobre orugas, una carrocería, una rampa 
 | Información | Dato |
 |---|---|
 | Proyecto | Robot limpia playas |
-| Asignatura | Integración Mecatrónica; denominación oficial por confirmar |
-| Integrantes | Por completar |
-| Institución y grupo | Por completar |
-| Docente | Por completar |
+| Integrantes | Emilio Acuña, Joel Riovalle y Alonso Cruz |
+| Institución | Universidad Iberoamericana |
+| Asignatura | Integración Mecatrónica |
+| Docentes | Huber Giron y Janet Lopez |
+| Grupo | Pendiente de indicar |
+| Fecha de entrega comunicada | 12/2/2026; formato de día y mes por confirmar |
+| Versión solicitada | Una versión física con hardware orientado a las tareas de la competencia |
+| Operación de esta entrega | Control remoto por Bluetooth con Arduino Bluetooth y mini ESP32 |
 
 ## Referencias del proyecto
+
+- [Reglamento de Robots Limpiadores de Playa, TMR 2026](assets/reglamento-tmr-2026.pdf). Documento aportado por el equipo.
+- [Bocetos originales del equipo](assets/bocetos-originales.jpg), incorporados el 1 de diciembre de 2026.
 
 - [Criterios oficiales de evaluación](https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html). Rúbrica resumida, versión 1.0.0; consultada el 30 de noviembre de 2026.
 - [Página de referencia: documentación CNC](https://hubergiron.github.io/cnc/diseno-mecanico-cnc/). Referencia de organización y navegación.

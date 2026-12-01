@@ -4,11 +4,11 @@
     "criterio": "Problema, objetivos y requisitos",
     "peso": 3,
     "seccion": "concepto",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Definición documentada; metas pendientes",
+    "evidencia": "Problema, objetivos, alcance remoto y requisitos TMR documentados. Faltan umbrales de desempeño y restricciones finales.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "",
+    "enlace_evidencia": "concepto.html#requisitos-y-verificacion",
     "documentar": "Contexto de la playa o superficie de prueba; objetivos acordados; límites de tamaño, costo y operación; metas medibles."
   },
   {
@@ -16,11 +16,11 @@
     "criterio": "Bocetos de la solución",
     "peso": 3,
     "seccion": "concepto",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Bocetos disponibles",
+    "evidencia": "Lámina original aportada por el equipo e incorporada el 01/12/2026; autor individual y fecha de elaboración por confirmar.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "",
+    "enlace_evidencia": "concepto.html#bocetos-originales",
     "documentar": "Bocetos del robot con ubicación de orugas, rampa, eje y depósito; autor y fecha."
   },
   {
@@ -28,11 +28,11 @@
     "criterio": "Alternativas y selección",
     "peso": 3,
     "seccion": "concepto",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Justificación parcial",
+    "evidencia": "Se documentaron las razones de las soluciones elegidas. Falta comparar las alternativas realmente consideradas.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "",
+    "enlace_evidencia": "concepto.html#seleccion-de-la-solucion",
     "documentar": "Opciones que el equipo realmente evaluó; razones de elección y limitaciones del mecanismo seleccionado."
   },
   {
@@ -40,11 +40,11 @@
     "criterio": "Arquitectura general",
     "peso": 3,
     "seccion": "arquitectura",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Arquitectura funcional documentada",
+    "evidencia": "Diagrama y relaciones funcionales disponibles; modelos electrónicos e interfaces de detalle pendientes.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "",
+    "enlace_evidencia": "arquitectura.html#organizacion-funcional",
     "documentar": "Diagrama confirmado del robot que relacione estructura, movilidad, recolección, energía y control."
   },
   {
@@ -341,7 +341,7 @@
     "peso": 3,
     "seccion": "pruebas",
     "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "evidencia": "El equipo indica una versión física; aplicación de la comparación pendiente de aclarar con docentes.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "",

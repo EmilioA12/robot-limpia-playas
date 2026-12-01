@@ -9,10 +9,9 @@ La [lista de materiales mecánicos](assets/bom_mecanica.csv) separa descripción
 | Versión | Tipo | Disponible | Estado |
 |---|---|---|---|
 | CAD recibido v1 | Modelo digital | Ensamble STEP | Inspeccionado |
-| Prototipo físico | Por confirmar | Sin evidencia recibida | Pendiente |
-| Otras versiones exigidas | Por confirmar con el curso | Sin definición recibida | Pendiente |
+| Prototipo físico de la entrega | Una versión solicitada, según el equipo | Bocetos y CAD disponibles; fotos físicas pendientes | Fabricación por documentar |
 
-No confundir versiones del repositorio con versiones fabricadas. Para B09, B11 y B29 se requiere registrar cada versión física solicitada.
+No confundir versiones del repositorio con versiones fabricadas. El equipo indica una versión física solicitada. B09 y B11 requieren sus registros y fotos; B29 se conserva pendiente de aclarar frente a la rúbrica, sin inventar una segunda versión.
 
 ## Registro de fabricación
 

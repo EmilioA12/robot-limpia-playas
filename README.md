@@ -6,6 +6,12 @@ Base documental v0.1 para un proyecto de Integración Mecatrónica, alineada con
 
 ![Vista del CAD recibido](docs/assets/modelo-cad.png)
 
+## Datos del equipo y alcance · 01/12/2026
+
+Emilio Acuña, Joel Riovalle y Alonso Cruz. Universidad Iberoamericana, Integración Mecatrónica. Docentes: Huber Giron y Janet Lopez.
+
+Una versión física, teleoperada desde Arduino Bluetooth mediante mini ESP32, con orugas, detección infrarroja de objetos y recolección mediante rampa y eje con cerdas. Clasificación de color y descarga pendientes de especificar. El reglamento TMR exige autonomía para competir; la entrega académica utiliza control remoto. Bocetos y reglamento disponibles en la página.
+
 ## Datos confirmados el 30/11/2026
 
 Repositorio elegido: `EmilioA12/robot-limpia-playas` . El eje recolector utiliza un motorreductor amarillo, aún sin especificaciones. Las latas se almacenan en un compartimento específico dentro de la carrocería. Pendientes las dimensiones, capacidad y evidencia de funcionamiento.

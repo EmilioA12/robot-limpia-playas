@@ -11,7 +11,7 @@
 | P03 | Retención | Recorrer y girar después de recoger residuos | Contenido inicial y final, derrames |
 | P04 | Energía y duración | Operar con carga representativa y registrar variables | Tensión, corriente, tiempo, temperatura si se mide |
 | P05 | Paro | Activar el paro durante las acciones definidas | Estado inicial, tiempo/distancia de detención, evidencia |
-| P06 | Modos e integración | Ejecutar cada modo exigido y una secuencia completa | Configuración, entradas, acciones, resultado y versión |
+| P06 | Modos e integración | Ejecutar el modo remoto por Bluetooth y una secuencia completa | Configuración, entradas, acciones, resultado y versión |
 
 ## Métricas propuestas
 
@@ -38,4 +38,17 @@ Usar el [formato de registro de prueba](assets/registro_prueba.md) y la [tabla d
 | Masa y dimensiones | Pendiente | Pendiente |
 | Recolección, movilidad y consumo | Pendiente | Pendiente |
 
-El número de versiones aún no está confirmado. No declarar un criterio como no aplicable sin resolverlo con el docente.
+El equipo confirma que se solicita una versión física. La rúbrica contiene B29, comparación de versiones: se documentarán las iteraciones reales si existen y se aclarará su aplicación con los docentes; no se inventará otra versión.
+
+## Ensayos derivados del alcance y del reglamento
+
+Los siguientes ensayos complementan P01–P06. Son un plan, no resultados obtenidos.
+
+| ID | Función | Datos a registrar |
+|---|---|---|
+| P07 | Detección y evasión de objetos | Distancia, iluminación, señal infrarroja, intervención del operador o del programa y contacto con obstáculo |
+| P08 | Clasificación | Tipo de lata, orientación, iluminación, clase detectada y aciertos; sensor pendiente |
+| P09 | Descarga | Tipo de lata, depósito de destino, mecanismo empleado y permanencia tras la entrega |
+| P10 | Borde del escenario | Detección de la transición arena/lona y respuesta; hardware pendiente |
+
+Como referencia TMR, considerar 30 s de actividad sin atascarse, rondas de hasta 5 min, latas vacías de 355 ml y arena irregular. Las dimensiones máximas iniciales de 50 × 50 × 50 cm deben comprobarse en el prototipo físico completo. Registrar qué condiciones de competencia se reprodujeron realmente.

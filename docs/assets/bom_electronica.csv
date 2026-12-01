@@ -1,2 +1,4 @@
 ﻿id,componente,numero_parte,valor,cantidad,tension,corriente,proveedor,costo_unitario_mxn,fuente,estado
 EL-REC-01,Motorreductor amarillo del eje recolector,,,1,,,,,"Descripción del equipo, 2026-11-30",Confirmado por descripción; número de parte y especificaciones pendientes
+EL-CTL-01,Placa mini ESP32,,,1,,,,,"Descripción del equipo, 2026-12-01",Selección indicada; modelo exacto y especificaciones pendientes
+EL-SEN-01,Sensor infrarrojo para detección de objetos,,,1,,,,,"Descripción del equipo, 2026-12-01",Selección indicada; modelo exacto y especificaciones pendientes

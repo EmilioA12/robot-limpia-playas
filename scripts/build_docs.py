@@ -1,42 +1,69 @@
-"""Construye documentación estática; ejecutar desde cualquier directorio."""
+"""Genera la página de documentación a partir de contenido y datos del proyecto."""
 from pathlib import Path
-import json, html, shutil, csv
+from html.parser import HTMLParser
+import json, html, shutil, csv, re
 import markdown
-ROOT = Path(__file__).resolve().parents[1]
-pages=json.loads((ROOT/'datos/navegacion.json').read_text(encoding='utf-8'))
-criteria=json.loads((ROOT/'datos/criterios.json').read_text(encoding='utf-8'))
-assert len(criteria)==31 and len({x['id'] for x in criteria})==31
-weights=sum(x['peso'] for x in criteria)
-text='''# Matriz de evaluación
+ROOT=Path(__file__).resolve().parents[1]
+pages=json.loads((ROOT/'datos/navegacion.json').read_text())
+criteria=json.loads((ROOT/'datos/criterios.json').read_text())
+assert len(criteria)==31 and len({c['id'] for c in criteria})==31
+weights=sum(c['peso'] for c in criteria)
+esc=html.escape
+matrix='''# Matriz de evaluación
 
-Se han organizado los **31 criterios obligatorios** de la rúbrica resumida v1.0.0. Esta tabla es un seguimiento documental, no una calificación otorgada. Ningún criterio se declara cumplido en esta entrega inicial.
+Los **31 criterios** de la rúbrica cuentan con un apartado en esta página. La estructura está preparada para completar la entrega; el cumplimiento de cada criterio depende de incorporar y verificar su evidencia.
 
-Los pesos suman **%s puntos**. La puntuación ponderada solo debe calcularse con criterios totalmente verificados: 100 × suma de pesos cumplidos / suma de pesos obligatorios. Un borrador, una plantilla o un render no acreditan por sí mismos el criterio.
+<div class="notice"><strong>Estado documental: en desarrollo.</strong> El CAD está disponible. Las fotografías, planos, electrónica, código y resultados pendientes se incorporarán conforme avance el proyecto. No se asigna una calificación a este borrador.</div>
 
-[Descargar matriz CSV](assets/matriz_evaluacion.csv) · [Rúbrica oficial](https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html)
+[Consultar rúbrica oficial](https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html) · [Descargar matriz](assets/matriz_evaluacion.csv)
 
-| ID | Criterio | Peso | Documentación | Estado / evidencia |
-|---|---|---|---|---|
-''' % weights
-for c in criteria:
- text+=f"| {c['id']} | {c['criterio']} | {c['peso']} | [Abrir]({c['seccion']}.html) | {c['estado']}. {c['evidencia']} |\n"
-text+='''
-## Cómo actualizar
-
-Editar `datos/criterios.json`, identificando responsable, versión física y enlace de evidencia. Reconstruir la documentación para actualizar el CSV y esta página. Mantener el estado pendiente mientras falte cualquier elemento exigido por el criterio.
-
-Antes de la entrega, contrastar cada fila con el texto completo de la rúbrica oficial. Confirmar específicamente las versiones físicas, la tarjeta fabricada y los modos de operación requeridos.
 '''
-(ROOT/'contenido/evaluacion.md').write_text(text,encoding='utf-8')
+groups=[('Concepto y definición',1,4),('Mecánica y fabricación',5,12),('Electrónica',13,18),('Programación e interfaz',19,24),('Integración y pruebas',25,29),('Conclusiones y entrega',30,31)]
+for title,start,end in groups:
+ matrix+=f'## {title}\n\n| Criterio | Apartado | Peso | Evidencia |\n|---|---|---|---|\n'
+ for c in criteria[start-1:end]:
+  state='CAD disponible; documentación por completar' if c['id'] in ['B05','B07'] else 'Por incorporar'
+  matrix+=f"| {c['id']} | [{c['criterio']}]({c['seccion']}.html#{c['id']}) | {c['peso']} | {state} |\n"
+ matrix+='\n'
+matrix+=f'Los pesos de la rúbrica suman **{weights} puntos**. La existencia de un apartado no acredita el criterio: se debe revisar la evidencia completa de la versión presentada.\n'
+(ROOT/'contenido/evaluacion.md').write_text(matrix)
 with (ROOT/'datos/matriz_evaluacion.csv').open('w',newline='',encoding='utf-8-sig') as f:
- w=csv.DictWriter(f,fieldnames=criteria[0].keys());w.writeheader();w.writerows(criteria)
-assets=ROOT/'docs/assets'; assets.mkdir(parents=True,exist_ok=True)
-for src,name in [('cad/original/Robot_recolector_ensamble_v1.step','Robot_recolector_ensamble_v1.step'),('cad/derivados/modelo.json','modelo.json'),('cad/derivados/inspeccion.json','inspeccion.json'),('datos/matriz_evaluacion.csv','matriz_evaluacion.csv')]:shutil.copyfile(ROOT/src,assets/name)
-for slug,title in pages:
- body=markdown.markdown((ROOT/'contenido'/f'{slug}.md').read_text(encoding='utf-8'),extensions=['tables','fenced_code','toc'])
- nav=''.join(f'<a href="{s}.html"'+(' aria-current="page"' if s==slug else '')+f'>{html.escape(t)}</a>' for s,t in pages)
+ w=csv.DictWriter(f,fieldnames=criteria[0].keys(),lineterminator="\n");w.writeheader();w.writerows(criteria)
+assets=ROOT/'docs/assets';assets.mkdir(parents=True,exist_ok=True)
+for src,name in [('cad/original/Robot_recolector_ensamble_v1.step','Robot_recolector_ensamble_v1.step'),('cad/derivados/modelo.json','modelo.json'),('cad/derivados/inspeccion.json','inspeccion.json'),('datos/matriz_evaluacion.csv','matriz_evaluacion.csv'),('datos/bom_mecanica.csv','bom_mecanica.csv'),('datos/bom_electronica.csv','bom_electronica.csv'),('datos/conexiones.csv','conexiones.csv'),('datos/resultados_pruebas.csv','resultados_pruebas.csv'),('plantillas/registro_prueba.md','registro_prueba.md')]:shutil.copyfile(ROOT/src,assets/name)
+class PlainText(HTMLParser):
+ def __init__(self): super().__init__();self.parts=[]
+ def handle_data(self,data): self.parts.append(data)
+search=[]
+for i,(slug,title) in enumerate(pages):
+ md=markdown.Markdown(extensions=['tables','fenced_code','toc'])
+ body=md.convert((ROOT/'contenido'/f'{slug}.md').read_text())
+ relevant=[c for c in criteria if c['seccion']==slug]
+ chips=''
+ if relevant:
+  chips='<div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span>'+''.join(f'<a href="#{c["id"]}">{c["id"]}</a>' for c in relevant)+'</div>'
+  body+='<section class="evidence-section"><h2 id="evidencias">Evidencias para la evaluación</h2><p>Espacios para documentar cada requisito con los archivos y resultados del robot.</p>'
+  for c in relevant:
+   body+=f'<section class="evidence-item" id="{c["id"]}"><div class="evidence-heading"><span class="criterion-id">{c["id"]}</span><h3>{esc(c["criterio"])}</h3><span class="pending">Por completar</span></div><p>{esc(c["documentar"])}</p>'
+   if c['id'] in ['B05','B07']:body+='<p class="available">Disponible: <a href="assets/Robot_recolector_ensamble_v1.step">ensamble STEP</a> y <a href="mecanica.html#ensamble-recibido">visor 3D</a>. Faltan los demás elementos indicados.</p>'
+   else:body+='<p class="evidence-placeholder">Evidencia pendiente de incorporar.</p>'
+   body+='</section>'
+  body+='</section>'
+ nav=''.join(f'<a href="{s}.html"'+(' aria-current="page"' if s==slug else '')+f'>{esc(t)}</a>' for s,t in pages)
+ toc=''.join(f'<a href="#{esc(t["id"])}">{esc(t["name"])}</a>' for t in md.toc_tokens[0].get('children',[]) if t['level']==2) if md.toc_tokens else ''
+ if relevant:toc+='<a href="#evidencias">Evidencias por criterio</a>'
+ pager='<nav class="pager" aria-label="Páginas del proyecto">'
+ for j,label in [(i-1,'Anterior'),(i+1,'Siguiente')]:
+  if 0<=j<len(pages):pager+=f'<a href="{pages[j][0]}.html"><small>{label}</small><span>{esc(pages[j][1])}</span></a>'
+ pager+='</nav>'
  output=f'''<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del proyecto robot limpia playas: diseño, electrónica, programación y evaluación."><title>{html.escape(title)} · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a><aside><a class="brand" href="index.html"><span class="brand-icon">≈</span> ROBOT<br><strong>LIMPIA PLAYAS</strong></a><p class="aside-caption">INTEGRACIÓN MECATRÓNICA</p><nav aria-label="Documentación">{nav}</nav><div class="aside-bottom">v0.1 · En desarrollo<br>Actualizado: 30 noviembre 2026</div></aside><main id="contenido"><header class="topbar"><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a><span class="pill">Borrador técnico</span></header><article>{body}</article><footer>Robot limpia playas · Evidencias pendientes de validación · v0.1</footer></main></body></html>'''
- (ROOT/'docs'/f'{slug}.html').write_text(output,encoding='utf-8')
-print(f'Generadas {len(pages)} páginas. {len(criteria)} criterios; suma de pesos {weights}.')
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del robot limpia playas: diseño mecánico, electrónica, programación, integración y evidencias de evaluación."><meta name="theme-color" content="#175b59"><title>{esc(title)} · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación">{nav}</nav><div class="aside-bottom">Documentación del proyecto<br>En desarrollo · noviembre 2026</div></aside>
+<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>{esc(title)}</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div>{chips}<article>{body}</article>{pager}<footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong>{toc}</nav></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. recolección, electrónica, B16" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>'''
+ (ROOT/'docs'/f'{slug}.html').write_text(output)
+ plain=PlainText();plain.feed(body);search.append({'title':title,'url':f'{slug}.html','text':' '.join(plain.parts)})
+ for c in relevant:search.append({'title':c['id']+' · '+c['criterio'],'url':f'{slug}.html#{c["id"]}','text':c['documentar']})
+(assets/'search-index.json').write_text(json.dumps(search,ensure_ascii=False,separators=(',',':')))
+(ROOT/'docs/.nojekyll').touch()
+print(f'Generadas {len(pages)} páginas y {len(criteria)} apartados de evidencia. Pesos: {weights}.')

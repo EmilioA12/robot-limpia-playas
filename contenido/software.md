@@ -1,6 +1,6 @@
 # Programación e interfaz
 
-**Estado:** no se ha recibido código del robot. Este repositorio contiene herramientas para la documentación, pero esas herramientas no constituyen el firmware exigido por B24.
+**Estado:** no se ha recibido código del robot. Las especificaciones de la placa, la interfaz y el firmware se incorporarán cuando el equipo las proporcione.
 
 ## Arquitectura por definir
 
@@ -24,11 +24,3 @@ Pendientes: tipo de mando, comunicación, controles, modos exigidos, capturas y 
 | Funciones y archivos principales | Pendiente |
 | Instrucciones de compilación y carga | Pendiente |
 | Firmware de la versión demostrada | Pendiente |
-
-## Herramientas de esta documentación
-
-- Python 3.11 o posterior y Markdown 3.10: generación de páginas desde `contenido/`.
-- Three.js 0.170.0 y OrbitControls: visor 3D; copias locales con licencia MIT en `docs/assets/vendor/`.
-- CadQuery 2.7.0: inspección del STEP y derivación de la malla en la preparación inicial; consultar la versión registrada en `datos/herramientas.json`.
-
-Las dependencias del robot se mantendrán separadas de estas herramientas.

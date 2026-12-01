@@ -1,97 +1,63 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del proyecto robot limpia playas: diseño, electrónica, programación y evaluación."><title>Inicio · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a><aside><a class="brand" href="index.html"><span class="brand-icon">≈</span> ROBOT<br><strong>LIMPIA PLAYAS</strong></a><p class="aside-caption">INTEGRACIÓN MECATRÓNICA</p><nav aria-label="Documentación"><a href="index.html" aria-current="page">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a><a href="publicacion.html">Publicar y actualizar</a></nav><div class="aside-bottom">v0.1 · En desarrollo<br>Actualizado: 30 noviembre 2026</div></aside><main id="contenido"><header class="topbar"><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a><span class="pill">Borrador técnico</span></header><article><h1 id="robot-limpia-playas">Robot limpia playas</h1>
-<p><strong>Proyecto de Integración Mecatrónica · Documentación inicial v0.1 · actualizada el 30 de noviembre de 2026</strong></p>
-<p>Desarrollo de un robot destinado a recolectar residuos en superficies de playa. Esta primera entrega organiza la documentación, incorpora el ensamble CAD recibido y establece cómo registrar el diseño, la fabricación y las pruebas.</p>
-<blockquote>
-<p><strong>Estado: en desarrollo.</strong> La capacidad de desplazamiento en arena, la recolección y el funcionamiento electrónico todavía no están demostrados en esta documentación. No se declara operación autónoma.</p>
-</blockquote>
-<p><img alt="Vista geométrica del ensamble STEP; no es fotografía del prototipo" src="assets/modelo-cad.png" /></p>
-<p><em>Vista generada a partir del STEP recibido. Colores de presentación; no representan materiales confirmados.</em></p>
-<h2 id="estado-de-la-documentacion">Estado de la documentación</h2>
-<table>
-<thead>
-<tr>
-<th>Elemento</th>
-<th>Disponible</th>
-<th>Pendiente</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Definición</td>
-<td>Propósito general y borrador de requisitos</td>
-<td>Alcance, métricas y restricciones del curso</td>
-</tr>
-<tr>
-<td>Mecánica</td>
-<td>Ensamble STEP, inspección geométrica y visor</td>
-<td>Planos, piezas finales y validación física</td>
-</tr>
-<tr>
-<td>Recolección</td>
-<td>CAD; motorreductor amarillo y compartimento interior para latas confirmados por el equipo</td>
-<td>Especificaciones, transferencia y pruebas</td>
-</tr>
-<tr>
-<td>Electrónica</td>
-<td>Estructura de documentación</td>
-<td>Componentes, circuitos, tarjeta y pruebas</td>
-</tr>
-<tr>
-<td>Software</td>
-<td>Esquema documental</td>
-<td>Plataforma, código, interfaz y dependencias</td>
-</tr>
-<tr>
-<td>Validación</td>
-<td>Protocolos y formatos</td>
-<td>Mediciones, fotografías y videos reales</td>
-</tr>
-</tbody>
-</table>
-<h2 id="recorrido-recomendado">Recorrido recomendado</h2>
-<ol>
-<li>Revisar el <a href="concepto.html">concepto y los requisitos</a>.</li>
-<li>Explorar el <a href="mecanica.html">ensamble 3D</a> y confirmar el <a href="recoleccion.html">método de recolección</a>.</li>
-<li>Completar <a href="electronica.html">electrónica</a> y <a href="software.html">programación</a>.</li>
-<li>Registrar <a href="pruebas.html">pruebas</a> y vincularlas en la <a href="evaluacion.html">matriz de evaluación</a>.</li>
-</ol>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del robot limpia playas: diseño mecánico, electrónica, programación, integración y evidencias de evaluación."><meta name="theme-color" content="#175b59"><title>Inicio · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html" aria-current="page">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>En desarrollo · noviembre 2026</div></aside>
+<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Inicio</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><article><h1 id="robot-limpia-playas">Robot limpia playas</h1>
+<p class="lead">Diseño e integración de un robot sobre orugas para recolectar latas y almacenarlas en un compartimento dentro de la carrocería.</p>
+
+<div class="hero-actions"><a class="button" href="mecanica.html">Explorar el diseño 3D</a><a class="button secondary" href="evaluacion.html">Consultar los 31 criterios</a></div>
+
+<figure class="cover"><img src="assets/modelo-cad.png" alt="Vista del ensamble CAD del robot con orugas, carrocería y mecanismo recolector"><figcaption>Ensamble CAD del proyecto. Representación digital; no es una fotografía del prototipo.</figcaption></figure>
+
+<h2 id="acerca-del-proyecto">Acerca del proyecto</h2>
+<p>El robot combina una plataforma móvil sobre orugas, una carrocería, una rampa y un eje recolector. El equipo ha confirmado que un <strong>motorreductor amarillo acciona el eje</strong> y que las <strong>latas se almacenan en un compartimento interior</strong>. Las especificaciones de electrónica y la explicación definitiva del trayecto de recolección se incorporarán conforme se confirmen.</p>
+<div class="notice"><strong>Documentación en desarrollo.</strong> La estructura contempla los 31 criterios de la evaluación. Los espacios pendientes indican qué información o evidencia falta; no representan resultados ni criterios acreditados.</div>
+
+<h2 id="contenido-del-proyecto">Contenido del proyecto</h2>
+<div class="chapter-grid">
+<a href="concepto.html"><span>Concepto y definición</span><p>Problema, objetivos, requisitos, bocetos y elección de la solución.</p></a>
+<a href="mecanica.html"><span>Mecánica y fabricación</span><p>Ensamble 3D, dimensiones, materiales, planos y construcción.</p></a>
+<a href="electronica.html"><span>Electrónica</span><p>Alimentación, componentes, circuitos, tarjeta y verificaciones.</p></a>
+<a href="software.html"><span>Programación e interfaz</span><p>Arquitectura, lógica, operación y código del robot.</p></a>
+<a href="pruebas.html"><span>Integración y pruebas</span><p>Montaje, ensayos, mediciones y comparación de versiones.</p></a>
+<a href="conclusiones.html"><span>Conclusiones y entrega</span><p>Resultados, limitaciones y coherencia de las evidencias.</p></a>
+</div>
+
 <h2 id="equipo">Equipo</h2>
 <table>
 <thead>
 <tr>
-<th>Campo</th>
 <th>Información</th>
+<th>Dato</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Integrantes</td>
-<td>Pendiente</td>
-</tr>
-<tr>
-<td>Institución y grupo</td>
-<td>Pendiente de confirmar</td>
+<td>Proyecto</td>
+<td>Robot limpia playas</td>
 </tr>
 <tr>
 <td>Asignatura</td>
 <td>Integración Mecatrónica; denominación oficial por confirmar</td>
 </tr>
 <tr>
-<td>Docente</td>
-<td>Pendiente de confirmar</td>
+<td>Integrantes</td>
+<td>Por completar</td>
 </tr>
 <tr>
-<td>Repositorio elegido</td>
-<td><a href="https://github.com/EmilioA12/robot-limpia-playas">EmilioA12/robot-limpia-playas</a></td>
+<td>Institución y grupo</td>
+<td>Por completar</td>
+</tr>
+<tr>
+<td>Docente</td>
+<td>Por completar</td>
 </tr>
 </tbody>
 </table>
-<h2 id="fuentes-y-autoria">Fuentes y autoría</h2>
+<h2 id="referencias-del-proyecto">Referencias del proyecto</h2>
 <ul>
-<li><a href="https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html">Rúbrica resumida del curso</a>, versión consultada 1.0.0, el 27/11/2026.</li>
-<li><a href="https://hubergiron.github.io/cnc/diseno-mecanico-cnc/">Ejemplo de documentación CNC</a>. Referencia de organización: subsistemas, imágenes, descargas y visor; no se trasladan sus componentes al robot.</li>
-<li>Modelo aportado por el equipo: <code>Robot_recolector_ensamble_v1(1).step</code>. Conservado sin cambiar su geometría.</li>
+<li><a href="https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html">Criterios oficiales de evaluación</a>. Rúbrica resumida, versión 1.0.0; consultada el 30 de noviembre de 2026.</li>
+<li><a href="https://hubergiron.github.io/cnc/diseno-mecanico-cnc/">Página de referencia: documentación CNC</a>. Referencia de organización y navegación.</li>
+<li>Ensamble aportado por el equipo: <code>Robot_recolector_ensamble_v1(3).step</code>. Coincide con el modelo ya incorporado; geometría sin modificaciones.</li>
 </ul>
-<p>Se utilizó asistencia de IA para organizar y redactar este borrador, inspeccionar el CAD y preparar la página. El equipo debe revisar las afirmaciones técnicas y aportar evidencias de su trabajo. No se han generado resultados experimentales ni fotografías ficticias.</p></article><footer>Robot limpia playas · Evidencias pendientes de validación · v0.1</footer></main></body></html>
+<p>La documentación se prepara con asistencia de IA para organización, redacción y presentación del CAD. Las decisiones de ingeniería y las evidencias experimentales deben ser revisadas y aportadas por el equipo.</p></article><nav class="pager" aria-label="Páginas del proyecto"><a href="concepto.html"><small>Siguiente</small><span>Concepto y requisitos</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#acerca-del-proyecto">Acerca del proyecto</a><a href="#contenido-del-proyecto">Contenido del proyecto</a><a href="#equipo">Equipo</a><a href="#referencias-del-proyecto">Referencias del proyecto</a></nav></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. recolección, electrónica, B16" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

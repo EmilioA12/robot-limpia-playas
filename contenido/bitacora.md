@@ -24,8 +24,9 @@
 4. Microcontrolador, motores de tracción, drivers, batería, sensores y mando.
 5. Fotografías reales, diseños editables, archivos de fabricación y código disponibles.
 
-## Forma de trabajar
+## 30/11/2026 · Estructura de la página
 
-Actualizar primero el contenido fuente; guardar cada evidencia con fecha y versión; enlazarla en el criterio correspondiente; reconstruir la página; revisar y crear un commit. Cambiar el estado a validado solo después de verificar la evidencia completa y su correspondencia con el robot presentado.
-
-El repositorio elegido es `EmilioA12/robot-limpia-playas`. El contenido editable y los archivos del sitio se mantienen en este mismo repositorio.
+- Se contrastaron los 31 criterios con la rúbrica vigente.
+- Cada criterio tiene un apartado identificable para incorporar su evidencia.
+- Se incorporaron índice por página, búsqueda y navegación entre capítulos.
+- El archivo STEP adjuntado coincide con el ensamble existente.

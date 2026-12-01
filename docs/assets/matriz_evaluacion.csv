@@ -1,32 +1,32 @@
-﻿id,criterio,peso,seccion,estado,evidencia,responsable,version_fisica,enlace_evidencia
-B01,"Problema, objetivos y requisitos",3,concepto,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B02,Bocetos de la solución,3,concepto,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B03,Alternativas y selección,3,concepto,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B04,Arquitectura general,3,arquitectura,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B05,Arquitectura y dimensiones mecánicas,3,mecanica,Pendiente de validación,CAD parcial disponible,,,
-B06,Lista de materiales mecánicos,4,fabricacion,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B07,Archivos editables y de fabricación,4,mecanica,Pendiente de validación,CAD parcial disponible,,,
-B08,Planos de fabricación,4,mecanica,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B09,Registro de fabricación por versión,3,fabricacion,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B10,Secuencia de construcción y ensamblaje,3,fabricacion,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B11,Evidencia de las versiones ensambladas,4,fabricacion,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B12,Pruebas mecánicas,3,pruebas,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B13,Diagrama de bloques electrónico,3,electronica,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B14,Lista de materiales electrónicos,3,electronica,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B15,Esquemático completo y editable,4,electronica,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B16,Diseño de tarjeta y archivos de fabricación,4,electronica,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B17,Manufactura y montaje electrónico,3,electronica,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B18,Pruebas electrónicas por bloques,3,electronica,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B19,Arquitectura del software,3,software,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B20,Diagrama de flujo,3,software,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B21,Interfaz y procedimiento de operación,3,software,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B22,Librerías y dependencias,3,software,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B23,Organización en funciones,4,software,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B24,Código fuente final descargable,4,software,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B25,Integración física de subsistemas,3,pruebas,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B26,Integración entre electrónica y software,3,pruebas,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B27,Pruebas de los modos de operación requeridos,4,pruebas,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B28,Prueba funcional completa,3,pruebas,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B29,Comparación de las versiones fabricadas,3,pruebas,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B30,Conclusiones técnicas,2,conclusiones,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
-B31,Evidencias y archivos coherentes con la entrega,2,conclusiones,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,
+﻿id,criterio,peso,seccion,estado,evidencia,responsable,version_fisica,enlace_evidencia,documentar
+B01,"Problema, objetivos y requisitos",3,concepto,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Contexto de la playa o superficie de prueba; objetivos acordados; límites de tamaño, costo y operación; metas medibles."
+B02,Bocetos de la solución,3,concepto,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Bocetos del robot con ubicación de orugas, rampa, eje y depósito; autor y fecha."
+B03,Alternativas y selección,3,concepto,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,Opciones que el equipo realmente evaluó; razones de elección y limitaciones del mecanismo seleccionado.
+B04,Arquitectura general,3,arquitectura,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Diagrama confirmado del robot que relacione estructura, movilidad, recolección, energía y control."
+B05,Arquitectura y dimensiones mecánicas,3,mecanica,Pendiente de validación,CAD parcial disponible,,,,"Cotas del robot y de sus mecanismos; detalles de fijación, acople del motor y holguras."
+B06,Lista de materiales mecánicos,4,fabricacion,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Inventario de piezas del robot con cantidades, dimensiones, materiales, proveedor y costo cuando se conozcan."
+B07,Archivos editables y de fabricación,4,mecanica,Pendiente de validación,CAD parcial disponible,,,,Proyecto CAD nativo y archivos que se utilizaron para fabricar cada versión del robot; el STEP ya está disponible.
+B08,Planos de fabricación,4,mecanica,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Planos acotados de carrocería, base, rampa, eje y soportes, con materiales y tolerancias necesarias."
+B09,Registro de fabricación por versión,3,fabricacion,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Ficha de cada fabricación: revisión, máquina, material, parámetros, tiempo y correcciones."
+B10,Secuencia de construcción y ensamblaje,3,fabricacion,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Fotografías o diagramas de cada etapa de montaje, con uniones y orden de instalación."
+B11,Evidencia de las versiones ensambladas,4,fabricacion,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Fotografías de cada prototipo terminado, identificado por versión y con sus componentes señalados."
+B12,Pruebas mecánicas,3,pruebas,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Registro de desplazamiento, giro del eje, paso de latas y retención; ajustes y resultados reales."
+B13,Diagrama de bloques electrónico,3,electronica,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Diagrama del circuito del robot con fuentes, voltajes, control, entradas, drivers y motores."
+B14,Lista de materiales electrónicos,3,electronica,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Lista del microcontrolador, motores, drivers, fuente, sensores y conectores; modelo y cantidades confirmadas."
+B15,Esquemático completo y editable,4,electronica,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,Circuito completo de la versión física: archivo editable y exportación legible de todas las conexiones.
+B16,Diseño de tarjeta y archivos de fabricación,4,electronica,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,Diseño editable de la tarjeta desarrollada y sus archivos de fabricación; vistas de pistas y componentes.
+B17,Manufactura y montaje electrónico,3,electronica,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Fotografías de fabricación y soldadura, montaje de componentes y correcciones de la tarjeta."
+B18,Pruebas electrónicas por bloques,3,electronica,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Mediciones de alimentación y pruebas de entradas y salidas por separado, antes de integrar el robot."
+B19,Arquitectura del software,3,software,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Módulos reales del programa y datos que intercambian para operar movilidad, recolección e interfaz."
+B20,Diagrama de flujo,3,software,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Flujo correspondiente al firmware: inicio, órdenes, decisiones, accionamientos, paro y fallas."
+B21,Interfaz y procedimiento de operación,3,software,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Capturas del mando o interfaz y manual de encendido, conexión, maniobras, recolección y apagado."
+B22,Librerías y dependencias,3,software,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Plataforma, herramientas y bibliotecas del robot con versión, propósito e instalación."
+B23,Organización en funciones,4,software,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Funciones reales del código con entradas, salidas, propósito y ubicación en los archivos."
+B24,Código fuente final descargable,4,software,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Firmware final descargable, versión de placa, instrucciones de compilación y carga, y revisión demostrada."
+B25,Integración física de subsistemas,3,pruebas,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Fotos del montaje de batería, tarjeta, drivers y cableado en la carrocería, con identificación de conexiones."
+B26,Integración entre electrónica y software,3,pruebas,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,Pruebas que vinculen cada comando o entrada con la salida eléctrica y la acción del robot.
+B27,Pruebas de los modos de operación requeridos,4,pruebas,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Demostración de todos los modos exigidos por el curso, con configuración, secuencia y resultado."
+B28,Prueba funcional completa,3,pruebas,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Video y datos de una secuencia completa: recorrido, recolección y almacenamiento de latas."
+B29,Comparación de las versiones fabricadas,3,pruebas,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,Comparación de las versiones solicitadas usando las mismas condiciones y medidas de desempeño.
+B30,Conclusiones técnicas,2,conclusiones,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Conclusiones basadas en los ensayos: metas alcanzadas, problemas, cambios y limitaciones."
+B31,Evidencias y archivos coherentes con la entrega,2,conclusiones,Pendiente de validación,Borrador o plantilla; evidencia completa pendiente,,,,"Índice final que relacione fotografías, videos, resultados, CAD, electrónica y firmware con la versión entregada."

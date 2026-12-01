@@ -1,47 +1,42 @@
 # Robot limpia playas
 
-**Proyecto de Integración Mecatrónica · Documentación inicial v0.1 · actualizada el 30 de noviembre de 2026**
+<p class="lead">Diseño e integración de un robot sobre orugas para recolectar latas y almacenarlas en un compartimento dentro de la carrocería.</p>
 
-Desarrollo de un robot destinado a recolectar residuos en superficies de playa. Esta primera entrega organiza la documentación, incorpora el ensamble CAD recibido y establece cómo registrar el diseño, la fabricación y las pruebas.
+<div class="hero-actions"><a class="button" href="mecanica.html">Explorar el diseño 3D</a><a class="button secondary" href="evaluacion.html">Consultar los 31 criterios</a></div>
 
-> **Estado: en desarrollo.** La capacidad de desplazamiento en arena, la recolección y el funcionamiento electrónico todavía no están demostrados en esta documentación. No se declara operación autónoma.
+<figure class="cover"><img src="assets/modelo-cad.png" alt="Vista del ensamble CAD del robot con orugas, carrocería y mecanismo recolector"><figcaption>Ensamble CAD del proyecto. Representación digital; no es una fotografía del prototipo.</figcaption></figure>
 
-![Vista geométrica del ensamble STEP; no es fotografía del prototipo](assets/modelo-cad.png)
+## Acerca del proyecto
 
-*Vista generada a partir del STEP recibido. Colores de presentación; no representan materiales confirmados.*
+El robot combina una plataforma móvil sobre orugas, una carrocería, una rampa y un eje recolector. El equipo ha confirmado que un **motorreductor amarillo acciona el eje** y que las **latas se almacenan en un compartimento interior**. Las especificaciones de electrónica y la explicación definitiva del trayecto de recolección se incorporarán conforme se confirmen.
 
-## Estado de la documentación
+<div class="notice"><strong>Documentación en desarrollo.</strong> La estructura contempla los 31 criterios de la evaluación. Los espacios pendientes indican qué información o evidencia falta; no representan resultados ni criterios acreditados.</div>
 
-| Elemento | Disponible | Pendiente |
-|---|---|---|
-| Definición | Propósito general y borrador de requisitos | Alcance, métricas y restricciones del curso |
-| Mecánica | Ensamble STEP, inspección geométrica y visor | Planos, piezas finales y validación física |
-| Recolección | CAD; motorreductor amarillo y compartimento interior para latas confirmados por el equipo | Especificaciones, transferencia y pruebas |
-| Electrónica | Estructura de documentación | Componentes, circuitos, tarjeta y pruebas |
-| Software | Esquema documental | Plataforma, código, interfaz y dependencias |
-| Validación | Protocolos y formatos | Mediciones, fotografías y videos reales |
+## Contenido del proyecto
 
-## Recorrido recomendado
-
-1. Revisar el [concepto y los requisitos](concepto.html).
-2. Explorar el [ensamble 3D](mecanica.html) y confirmar el [método de recolección](recoleccion.html).
-3. Completar [electrónica](electronica.html) y [programación](software.html).
-4. Registrar [pruebas](pruebas.html) y vincularlas en la [matriz de evaluación](evaluacion.html).
+<div class="chapter-grid">
+<a href="concepto.html"><span>Concepto y definición</span><p>Problema, objetivos, requisitos, bocetos y elección de la solución.</p></a>
+<a href="mecanica.html"><span>Mecánica y fabricación</span><p>Ensamble 3D, dimensiones, materiales, planos y construcción.</p></a>
+<a href="electronica.html"><span>Electrónica</span><p>Alimentación, componentes, circuitos, tarjeta y verificaciones.</p></a>
+<a href="software.html"><span>Programación e interfaz</span><p>Arquitectura, lógica, operación y código del robot.</p></a>
+<a href="pruebas.html"><span>Integración y pruebas</span><p>Montaje, ensayos, mediciones y comparación de versiones.</p></a>
+<a href="conclusiones.html"><span>Conclusiones y entrega</span><p>Resultados, limitaciones y coherencia de las evidencias.</p></a>
+</div>
 
 ## Equipo
 
-| Campo | Información |
+| Información | Dato |
 |---|---|
-| Integrantes | Pendiente |
-| Institución y grupo | Pendiente de confirmar |
+| Proyecto | Robot limpia playas |
 | Asignatura | Integración Mecatrónica; denominación oficial por confirmar |
-| Docente | Pendiente de confirmar |
-| Repositorio elegido | [EmilioA12/robot-limpia-playas](https://github.com/EmilioA12/robot-limpia-playas) |
+| Integrantes | Por completar |
+| Institución y grupo | Por completar |
+| Docente | Por completar |
 
-## Fuentes y autoría
+## Referencias del proyecto
 
-- [Rúbrica resumida del curso](https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html), versión consultada 1.0.0, el 27/11/2026.
-- [Ejemplo de documentación CNC](https://hubergiron.github.io/cnc/diseno-mecanico-cnc/). Referencia de organización: subsistemas, imágenes, descargas y visor; no se trasladan sus componentes al robot.
-- Modelo aportado por el equipo: `Robot_recolector_ensamble_v1(1).step`. Conservado sin cambiar su geometría.
+- [Criterios oficiales de evaluación](https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html). Rúbrica resumida, versión 1.0.0; consultada el 30 de noviembre de 2026.
+- [Página de referencia: documentación CNC](https://hubergiron.github.io/cnc/diseno-mecanico-cnc/). Referencia de organización y navegación.
+- Ensamble aportado por el equipo: `Robot_recolector_ensamble_v1(3).step`. Coincide con el modelo ya incorporado; geometría sin modificaciones.
 
-Se utilizó asistencia de IA para organizar y redactar este borrador, inspeccionar el CAD y preparar la página. El equipo debe revisar las afirmaciones técnicas y aportar evidencias de su trabajo. No se han generado resultados experimentales ni fotografías ficticias.
+La documentación se prepara con asistencia de IA para organización, redacción y presentación del CAD. Las decisiones de ingeniería y las evidencias experimentales deben ser revisadas y aportadas por el equipo.

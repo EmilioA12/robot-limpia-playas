@@ -2,7 +2,7 @@
 
 ## Lista de materiales mecánicos
 
-La plantilla `datos/bom_mecanica.csv` separa descripción, cantidad, material, dimensiones, proveedor, costo y evidencia. Los campos desconocidos quedan vacíos. Los nombres del CAD no se convierten automáticamente en materiales o componentes confirmados.
+La [lista de materiales mecánicos](assets/bom_mecanica.csv) separa descripción, cantidad, material, dimensiones, proveedor, costo y evidencia. Los campos desconocidos quedan vacíos. Los nombres del CAD no se convierten automáticamente en materiales o componentes confirmados.
 
 ## Versiones
 

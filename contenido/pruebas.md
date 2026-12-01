@@ -26,7 +26,7 @@ No mezclar ensayos con residuos o superficies diferentes sin identificarlo. Defi
 
 Para B25 fotografiar fijaciones, cableado y alimentación en el robot. Para B26 vincular entradas y salidas con acciones observables. Para B27 demostrar cada modo exigido. Para B28 registrar una secuencia completa que incluya desplazamiento, captura y retención según el alcance aprobado.
 
-Usar `plantillas/registro_prueba.md` y `datos/resultados_pruebas.csv`. Cada resultado debe enlazar un archivo real o un video accesible, fecha, operador y revisión del robot y del firmware.
+Usar el [formato de registro de prueba](assets/registro_prueba.md) y la [tabla de resultados](assets/resultados_pruebas.csv). Cada resultado debe enlazar un archivo real o un video accesible, fecha, operador y revisión del robot y del firmware.
 
 ## Comparación de versiones — B29
 

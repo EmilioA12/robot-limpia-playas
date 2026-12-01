@@ -8,7 +8,7 @@ Los nombres describen la intención del modelo; no certifican materiales, piezas
 
 <div class="viewer"><iframe src="assets/visor.html" title="Visor 3D del ensamble del robot" loading="lazy"></iframe></div>
 
-Arrastra para girar; usa la rueda para acercar; clic derecho para desplazar. El visor utiliza una malla derivada del STEP y requiere abrir la página mediante HTTP. Incluye un botón para restablecer la vista.
+Arrastra para girar; usa la rueda para acercar; clic derecho para desplazar. El visor muestra la geometría del STEP. En pantallas táctiles, arrastra para girar y usa dos dedos para acercar. Puedes restablecer la vista con el botón del visor.
 
 ## Inspección geométrica
 
@@ -19,7 +19,7 @@ Arrastra para girar; usa la rueda para acercar; clic derecho para desplazar. El 
 | Extensión en eje Y del CAD | 230.00 mm |
 | Extensión en eje Z del CAD | 185.40 mm |
 | Sólidos importados | 65 |
-| Archivo fuente | Robot_recolector_ensamble_v1(1).step |
+| Archivo fuente | Robot_recolector_ensamble_v1(3).step |
 
 Las extensiones son la caja envolvente del ensamble completo en sus coordenadas originales. No se asignan todavía a largo, ancho y altura funcionales. Los 65 sólidos no equivalen a 65 piezas de fabricación ni a cantidades definitivas de la BOM.
 

@@ -8,7 +8,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Contexto de la playa o superficie de prueba; objetivos acordados; límites de tamaño, costo y operación; metas medibles."
   },
   {
     "id": "B02",
@@ -19,7 +20,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Bocetos del robot con ubicación de orugas, rampa, eje y depósito; autor y fecha."
   },
   {
     "id": "B03",
@@ -30,7 +32,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Opciones que el equipo realmente evaluó; razones de elección y limitaciones del mecanismo seleccionado."
   },
   {
     "id": "B04",
@@ -41,7 +44,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Diagrama confirmado del robot que relacione estructura, movilidad, recolección, energía y control."
   },
   {
     "id": "B05",
@@ -52,7 +56,8 @@
     "evidencia": "CAD parcial disponible",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Cotas del robot y de sus mecanismos; detalles de fijación, acople del motor y holguras."
   },
   {
     "id": "B06",
@@ -63,7 +68,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Inventario de piezas del robot con cantidades, dimensiones, materiales, proveedor y costo cuando se conozcan."
   },
   {
     "id": "B07",
@@ -74,7 +80,8 @@
     "evidencia": "CAD parcial disponible",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Proyecto CAD nativo y archivos que se utilizaron para fabricar cada versión del robot; el STEP ya está disponible."
   },
   {
     "id": "B08",
@@ -85,7 +92,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Planos acotados de carrocería, base, rampa, eje y soportes, con materiales y tolerancias necesarias."
   },
   {
     "id": "B09",
@@ -96,7 +104,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Ficha de cada fabricación: revisión, máquina, material, parámetros, tiempo y correcciones."
   },
   {
     "id": "B10",
@@ -107,7 +116,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Fotografías o diagramas de cada etapa de montaje, con uniones y orden de instalación."
   },
   {
     "id": "B11",
@@ -118,7 +128,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Fotografías de cada prototipo terminado, identificado por versión y con sus componentes señalados."
   },
   {
     "id": "B12",
@@ -129,7 +140,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Registro de desplazamiento, giro del eje, paso de latas y retención; ajustes y resultados reales."
   },
   {
     "id": "B13",
@@ -140,7 +152,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Diagrama del circuito del robot con fuentes, voltajes, control, entradas, drivers y motores."
   },
   {
     "id": "B14",
@@ -151,7 +164,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Lista del microcontrolador, motores, drivers, fuente, sensores y conectores; modelo y cantidades confirmadas."
   },
   {
     "id": "B15",
@@ -162,7 +176,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Circuito completo de la versión física: archivo editable y exportación legible de todas las conexiones."
   },
   {
     "id": "B16",
@@ -173,7 +188,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Diseño editable de la tarjeta desarrollada y sus archivos de fabricación; vistas de pistas y componentes."
   },
   {
     "id": "B17",
@@ -184,7 +200,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Fotografías de fabricación y soldadura, montaje de componentes y correcciones de la tarjeta."
   },
   {
     "id": "B18",
@@ -195,7 +212,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Mediciones de alimentación y pruebas de entradas y salidas por separado, antes de integrar el robot."
   },
   {
     "id": "B19",
@@ -206,7 +224,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Módulos reales del programa y datos que intercambian para operar movilidad, recolección e interfaz."
   },
   {
     "id": "B20",
@@ -217,7 +236,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Flujo correspondiente al firmware: inicio, órdenes, decisiones, accionamientos, paro y fallas."
   },
   {
     "id": "B21",
@@ -228,7 +248,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Capturas del mando o interfaz y manual de encendido, conexión, maniobras, recolección y apagado."
   },
   {
     "id": "B22",
@@ -239,7 +260,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Plataforma, herramientas y bibliotecas del robot con versión, propósito e instalación."
   },
   {
     "id": "B23",
@@ -250,7 +272,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Funciones reales del código con entradas, salidas, propósito y ubicación en los archivos."
   },
   {
     "id": "B24",
@@ -261,7 +284,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Firmware final descargable, versión de placa, instrucciones de compilación y carga, y revisión demostrada."
   },
   {
     "id": "B25",
@@ -272,7 +296,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Fotos del montaje de batería, tarjeta, drivers y cableado en la carrocería, con identificación de conexiones."
   },
   {
     "id": "B26",
@@ -283,7 +308,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Pruebas que vinculen cada comando o entrada con la salida eléctrica y la acción del robot."
   },
   {
     "id": "B27",
@@ -294,7 +320,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Demostración de todos los modos exigidos por el curso, con configuración, secuencia y resultado."
   },
   {
     "id": "B28",
@@ -305,7 +332,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Video y datos de una secuencia completa: recorrido, recolección y almacenamiento de latas."
   },
   {
     "id": "B29",
@@ -316,7 +344,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Comparación de las versiones solicitadas usando las mismas condiciones y medidas de desempeño."
   },
   {
     "id": "B30",
@@ -327,7 +356,8 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Conclusiones basadas en los ensayos: metas alcanzadas, problemas, cambios y limitaciones."
   },
   {
     "id": "B31",
@@ -338,6 +368,7 @@
     "evidencia": "Borrador o plantilla; evidencia completa pendiente",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": ""
+    "enlace_evidencia": "",
+    "documentar": "Índice final que relacione fotografías, videos, resultados, CAD, electrónica y firmware con la versión entregada."
   }
 ]

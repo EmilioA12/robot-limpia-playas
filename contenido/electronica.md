@@ -32,8 +32,10 @@ La rúbrica incluye el desarrollo y fabricación de una tarjeta. Usar módulos o
 | Recolección | Pendiente | Pendiente | Pendiente |
 | Sensores e interfaz | Pendiente | Pendiente | Pendiente |
 
-Registrar el pinout en `datos/conexiones.csv`: origen, pin, destino, señal, tensión y función. No energizar basándose en una tabla incompleta.
+Registrar el pinout en la [tabla de conexiones](assets/conexiones.csv): origen, pin, destino, señal, tensión y función. No energizar basándose en una tabla incompleta.
 
 ## Verificación por bloques propuesta
 
 Inspección del montaje y continuidad; comprobación de fuentes y reguladores; lectura de entradas; accionamiento individual de salidas; medición de consumo con carga; verificación de paro y fallas previstas. Documentar condiciones, instrumentos, valores esperados y medidos, y correcciones.
+
+[Descargar lista de materiales electrónicos](assets/bom_electronica.csv).

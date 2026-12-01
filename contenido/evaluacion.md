@@ -1,47 +1,70 @@
 # Matriz de evaluación
 
-Se han organizado los **31 criterios obligatorios** de la rúbrica resumida v1.0.0. Esta tabla es un seguimiento documental, no una calificación otorgada. Ningún criterio se declara cumplido en esta entrega inicial.
+Los **31 criterios** de la rúbrica cuentan con un apartado en esta página. La estructura está preparada para completar la entrega; el cumplimiento de cada criterio depende de incorporar y verificar su evidencia.
 
-Los pesos suman **100 puntos**. La puntuación ponderada solo debe calcularse con criterios totalmente verificados: 100 × suma de pesos cumplidos / suma de pesos obligatorios. Un borrador, una plantilla o un render no acreditan por sí mismos el criterio.
+<div class="notice"><strong>Estado documental: en desarrollo.</strong> El CAD está disponible. Las fotografías, planos, electrónica, código y resultados pendientes se incorporarán conforme avance el proyecto. No se asigna una calificación a este borrador.</div>
 
-[Descargar matriz CSV](assets/matriz_evaluacion.csv) · [Rúbrica oficial](https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html)
+[Consultar rúbrica oficial](https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html) · [Descargar matriz](assets/matriz_evaluacion.csv)
 
-| ID | Criterio | Peso | Documentación | Estado / evidencia |
-|---|---|---|---|---|
-| B01 | Problema, objetivos y requisitos | 3 | [Abrir](concepto.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B02 | Bocetos de la solución | 3 | [Abrir](concepto.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B03 | Alternativas y selección | 3 | [Abrir](concepto.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B04 | Arquitectura general | 3 | [Abrir](arquitectura.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B05 | Arquitectura y dimensiones mecánicas | 3 | [Abrir](mecanica.html) | Pendiente de validación. CAD parcial disponible |
-| B06 | Lista de materiales mecánicos | 4 | [Abrir](fabricacion.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B07 | Archivos editables y de fabricación | 4 | [Abrir](mecanica.html) | Pendiente de validación. CAD parcial disponible |
-| B08 | Planos de fabricación | 4 | [Abrir](mecanica.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B09 | Registro de fabricación por versión | 3 | [Abrir](fabricacion.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B10 | Secuencia de construcción y ensamblaje | 3 | [Abrir](fabricacion.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B11 | Evidencia de las versiones ensambladas | 4 | [Abrir](fabricacion.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B12 | Pruebas mecánicas | 3 | [Abrir](pruebas.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B13 | Diagrama de bloques electrónico | 3 | [Abrir](electronica.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B14 | Lista de materiales electrónicos | 3 | [Abrir](electronica.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B15 | Esquemático completo y editable | 4 | [Abrir](electronica.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B16 | Diseño de tarjeta y archivos de fabricación | 4 | [Abrir](electronica.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B17 | Manufactura y montaje electrónico | 3 | [Abrir](electronica.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B18 | Pruebas electrónicas por bloques | 3 | [Abrir](electronica.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B19 | Arquitectura del software | 3 | [Abrir](software.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B20 | Diagrama de flujo | 3 | [Abrir](software.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B21 | Interfaz y procedimiento de operación | 3 | [Abrir](software.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B22 | Librerías y dependencias | 3 | [Abrir](software.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B23 | Organización en funciones | 4 | [Abrir](software.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B24 | Código fuente final descargable | 4 | [Abrir](software.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B25 | Integración física de subsistemas | 3 | [Abrir](pruebas.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B26 | Integración entre electrónica y software | 3 | [Abrir](pruebas.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B27 | Pruebas de los modos de operación requeridos | 4 | [Abrir](pruebas.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B28 | Prueba funcional completa | 3 | [Abrir](pruebas.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B29 | Comparación de las versiones fabricadas | 3 | [Abrir](pruebas.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B30 | Conclusiones técnicas | 2 | [Abrir](conclusiones.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
-| B31 | Evidencias y archivos coherentes con la entrega | 2 | [Abrir](conclusiones.html) | Pendiente de validación. Borrador o plantilla; evidencia completa pendiente |
+## Concepto y definición
 
-## Cómo actualizar
+| Criterio | Apartado | Peso | Evidencia |
+|---|---|---|---|
+| B01 | [Problema, objetivos y requisitos](concepto.html#B01) | 3 | Por incorporar |
+| B02 | [Bocetos de la solución](concepto.html#B02) | 3 | Por incorporar |
+| B03 | [Alternativas y selección](concepto.html#B03) | 3 | Por incorporar |
+| B04 | [Arquitectura general](arquitectura.html#B04) | 3 | Por incorporar |
 
-Editar `datos/criterios.json`, identificando responsable, versión física y enlace de evidencia. Reconstruir la documentación para actualizar el CSV y esta página. Mantener el estado pendiente mientras falte cualquier elemento exigido por el criterio.
+## Mecánica y fabricación
 
-Antes de la entrega, contrastar cada fila con el texto completo de la rúbrica oficial. Confirmar específicamente las versiones físicas, la tarjeta fabricada y los modos de operación requeridos.
+| Criterio | Apartado | Peso | Evidencia |
+|---|---|---|---|
+| B05 | [Arquitectura y dimensiones mecánicas](mecanica.html#B05) | 3 | CAD disponible; documentación por completar |
+| B06 | [Lista de materiales mecánicos](fabricacion.html#B06) | 4 | Por incorporar |
+| B07 | [Archivos editables y de fabricación](mecanica.html#B07) | 4 | CAD disponible; documentación por completar |
+| B08 | [Planos de fabricación](mecanica.html#B08) | 4 | Por incorporar |
+| B09 | [Registro de fabricación por versión](fabricacion.html#B09) | 3 | Por incorporar |
+| B10 | [Secuencia de construcción y ensamblaje](fabricacion.html#B10) | 3 | Por incorporar |
+| B11 | [Evidencia de las versiones ensambladas](fabricacion.html#B11) | 4 | Por incorporar |
+| B12 | [Pruebas mecánicas](pruebas.html#B12) | 3 | Por incorporar |
+
+## Electrónica
+
+| Criterio | Apartado | Peso | Evidencia |
+|---|---|---|---|
+| B13 | [Diagrama de bloques electrónico](electronica.html#B13) | 3 | Por incorporar |
+| B14 | [Lista de materiales electrónicos](electronica.html#B14) | 3 | Por incorporar |
+| B15 | [Esquemático completo y editable](electronica.html#B15) | 4 | Por incorporar |
+| B16 | [Diseño de tarjeta y archivos de fabricación](electronica.html#B16) | 4 | Por incorporar |
+| B17 | [Manufactura y montaje electrónico](electronica.html#B17) | 3 | Por incorporar |
+| B18 | [Pruebas electrónicas por bloques](electronica.html#B18) | 3 | Por incorporar |
+
+## Programación e interfaz
+
+| Criterio | Apartado | Peso | Evidencia |
+|---|---|---|---|
+| B19 | [Arquitectura del software](software.html#B19) | 3 | Por incorporar |
+| B20 | [Diagrama de flujo](software.html#B20) | 3 | Por incorporar |
+| B21 | [Interfaz y procedimiento de operación](software.html#B21) | 3 | Por incorporar |
+| B22 | [Librerías y dependencias](software.html#B22) | 3 | Por incorporar |
+| B23 | [Organización en funciones](software.html#B23) | 4 | Por incorporar |
+| B24 | [Código fuente final descargable](software.html#B24) | 4 | Por incorporar |
+
+## Integración y pruebas
+
+| Criterio | Apartado | Peso | Evidencia |
+|---|---|---|---|
+| B25 | [Integración física de subsistemas](pruebas.html#B25) | 3 | Por incorporar |
+| B26 | [Integración entre electrónica y software](pruebas.html#B26) | 3 | Por incorporar |
+| B27 | [Pruebas de los modos de operación requeridos](pruebas.html#B27) | 4 | Por incorporar |
+| B28 | [Prueba funcional completa](pruebas.html#B28) | 3 | Por incorporar |
+| B29 | [Comparación de las versiones fabricadas](pruebas.html#B29) | 3 | Por incorporar |
+
+## Conclusiones y entrega
+
+| Criterio | Apartado | Peso | Evidencia |
+|---|---|---|---|
+| B30 | [Conclusiones técnicas](conclusiones.html#B30) | 2 | Por incorporar |
+| B31 | [Evidencias y archivos coherentes con la entrega](conclusiones.html#B31) | 2 | Por incorporar |
+
+Los pesos de la rúbrica suman **100 puntos**. La existencia de un apartado no acredita el criterio: se debe revisar la evidencia completa de la versión presentada.

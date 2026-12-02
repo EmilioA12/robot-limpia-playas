@@ -4,371 +4,371 @@
     "criterio": "Problema, objetivos y requisitos",
     "peso": 3,
     "seccion": "concepto",
-    "estado": "Definición documentada; metas pendientes",
+    "estado": "Documentamos la definición; aún debemos fijar metas",
     "evidencia": "Problema, objetivos, alcance remoto y requisitos TMR documentados. Faltan umbrales de desempeño y restricciones finales.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "concepto.html#requisitos-y-verificacion",
-    "documentar": "Contexto de la playa o superficie de prueba; objetivos acordados; límites de tamaño, costo y operación; metas medibles."
+    "documentar": "Debemos describir la playa o superficie de prueba, nuestros objetivos acordados, los límites de tamaño, costo y operación, y metas medibles."
   },
   {
     "id": "B02",
     "criterio": "Bocetos de la solución",
     "peso": 3,
     "seccion": "concepto",
-    "estado": "Bocetos disponibles",
-    "evidencia": "Lámina original aportada por el equipo e incorporada el 01/12/2026; autor individual y fecha de elaboración por confirmar.",
+    "estado": "Ya incorporamos nuestros bocetos",
+    "evidencia": "Incorporamos nuestra lámina original el 01/12/2026; aún debemos confirmar el autor individual y la fecha de elaboración.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "concepto.html#bocetos-originales",
-    "documentar": "Bocetos del robot con ubicación de orugas, rampa, eje y depósito; autor y fecha."
+    "documentar": "Debemos incorporar nuestros bocetos con la ubicación de las orugas, la rampa, el eje y el depósito, además del autor y la fecha."
   },
   {
     "id": "B03",
     "criterio": "Alternativas y selección",
     "peso": 3,
     "seccion": "concepto",
-    "estado": "Alternativas documentadas; comparación cualitativa",
-    "evidencia": "Se documentaron ruedas grandes y anchas con garra frente a orugas con rampa y cerdas; faltan ensayos comparativos.",
+    "estado": "Documentamos nuestras alternativas; comparación cualitativa",
+    "evidencia": "Documentamos nuestra alternativa de ruedas grandes y anchas con garra frente a la solución de orugas, rampa y cerdas; aún debemos realizar ensayos comparativos.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "concepto.html#alternativas-y-seleccion",
-    "documentar": "Opciones que el equipo realmente evaluó; razones de elección y limitaciones del mecanismo seleccionado."
+    "documentar": "Debemos describir las opciones que evaluamos, las razones de nuestra elección y las limitaciones del mecanismo seleccionado."
   },
   {
     "id": "B04",
     "criterio": "Arquitectura general",
     "peso": 3,
     "seccion": "arquitectura",
-    "estado": "Arquitectura funcional documentada",
-    "evidencia": "Diagrama y relaciones funcionales disponibles; modelos electrónicos e interfaces de detalle pendientes.",
+    "estado": "Documentamos nuestra arquitectura funcional",
+    "evidencia": "Ya presentamos el diagrama y las relaciones funcionales; aún debemos precisar los modelos electrónicos y las interfaces.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "arquitectura.html#organizacion-funcional",
-    "documentar": "Diagrama confirmado del robot que relacione estructura, movilidad, recolección, energía y control."
+    "documentar": "Debemos presentar un diagrama de nuestro robot que relacione la estructura, la movilidad, la recolección, la energía y el control."
   },
   {
     "id": "B05",
     "criterio": "Arquitectura y dimensiones mecánicas",
     "peso": 3,
     "seccion": "mecanica",
-    "estado": "Geometría y ficha de chasis disponibles",
-    "evidencia": "Medidas de cuatro piezas verificadas en CAD y datos del chasis aportados; fijaciones y prototipo físico pendientes.",
+    "estado": "Ya tenemos la geometría y la ficha del chasis",
+    "evidencia": "Verificamos en CAD las medidas de cuatro piezas e incorporamos los datos del chasis; aún debemos documentar las fijaciones y el prototipo físico.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "mecanica.html#piezas-y-dimensiones-del-cad",
-    "documentar": "Cotas del robot y de sus mecanismos; detalles de fijación, acople del motor y holguras."
+    "documentar": "Debemos indicar las cotas del robot y sus mecanismos, y los detalles de fijación, acople del motor y holguras."
   },
   {
     "id": "B06",
     "criterio": "Lista de materiales mecánicos",
     "peso": 4,
     "seccion": "fabricacion",
-    "estado": "BOM mecánica parcial",
-    "evidencia": "Inventario inicial con piezas y fuentes; cantidades comerciales, materiales individuales, proveedor y costos por completar.",
+    "estado": "Completamos parcialmente nuestra BOM mecánica",
+    "evidencia": "Preparamos un inventario inicial de piezas y fuentes; aún debemos completar cantidades comerciales, materiales individuales, proveedor y costos.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "fabricacion.html#registro-por-pieza",
-    "documentar": "Inventario de piezas del robot con cantidades, dimensiones, materiales, proveedor y costo cuando se conozcan."
+    "documentar": "Debemos inventariar las piezas de nuestro robot con cantidades, dimensiones, materiales, proveedor y costo cuando los conozcamos."
   },
   {
     "id": "B07",
     "criterio": "Archivos editables y de fabricación",
     "peso": 4,
     "seccion": "mecanica",
-    "estado": "Cuatro pares STEP/STL disponibles",
-    "evidencia": "Archivos recibidos y publicados; falta confirmar correspondencia con la fabricación y actualizar el ensamble final.",
+    "estado": "Ya incorporamos cuatro pares STEP/STL",
+    "evidencia": "Publicamos los archivos que recibimos; aún debemos confirmar su correspondencia con la fabricación y actualizar nuestro ensamble final.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "mecanica.html#catalogo-de-piezas",
-    "documentar": "Proyecto CAD nativo y archivos que se utilizaron para fabricar cada versión del robot; el STEP ya está disponible."
+    "documentar": "Debemos incluir el proyecto CAD nativo y los archivos que utilizamos para fabricar cada versión; ya contamos con el STEP."
   },
   {
     "id": "B08",
     "criterio": "Planos de fabricación",
     "peso": 4,
     "seccion": "mecanica",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Aún debemos validar este criterio",
+    "evidencia": "Aún debemos incorporar y verificar la evidencia completa para este criterio.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "",
-    "documentar": "Planos acotados de carrocería, base, rampa, eje y soportes, con materiales y tolerancias necesarias."
+    "documentar": "Debemos preparar planos acotados de la carrocería, la base, la rampa, el eje y los soportes, con los materiales y tolerancias necesarios."
   },
   {
     "id": "B09",
     "criterio": "Registro de fabricación por versión",
     "peso": 3,
     "seccion": "fabricacion",
-    "estado": "Proceso y material parcialmente documentados",
-    "evidencia": "Estructura PLA e impresión 3D reportadas; parámetros y fotos por pieza pendientes.",
+    "estado": "Documentamos parcialmente nuestro proceso y material",
+    "evidencia": "Reportamos que fabricamos la estructura en PLA mediante impresión 3D; aún debemos registrar los parámetros y fotografiar cada pieza.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "fabricacion.html#parametros-de-impresion-por-completar",
-    "documentar": "Ficha de cada fabricación: revisión, máquina, material, parámetros, tiempo y correcciones."
+    "documentar": "Debemos registrar cada fabricación con su revisión, máquina, material, parámetros, tiempo y correcciones."
   },
   {
     "id": "B10",
     "criterio": "Secuencia de construcción y ensamblaje",
     "peso": 3,
     "seccion": "fabricacion",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Aún debemos validar este criterio",
+    "evidencia": "Aún debemos incorporar y verificar la evidencia completa para este criterio.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "",
-    "documentar": "Fotografías o diagramas de cada etapa de montaje, con uniones y orden de instalación."
+    "documentar": "Debemos mostrar con fotografías o diagramas cada etapa de nuestro montaje, sus uniones y el orden de instalación."
   },
   {
     "id": "B11",
     "criterio": "Evidencia de las versiones ensambladas",
     "peso": 4,
     "seccion": "fabricacion",
-    "estado": "Fotografías físicas pendientes",
-    "evidencia": "Vistas CAD disponibles; no se han recibido fotos de las piezas ni del robot terminado.",
+    "estado": "Aún debemos incorporar fotografías físicas",
+    "evidencia": "Ya incorporamos vistas CAD; aún debemos fotografiar las piezas y el robot terminado.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "fabricacion.html#fotografias-de-las-piezas-impresas",
-    "documentar": "Fotografías de cada prototipo terminado, identificado por versión y con sus componentes señalados."
+    "documentar": "Debemos fotografiar cada prototipo terminado, identificar su versión y señalar sus componentes."
   },
   {
     "id": "B12",
     "criterio": "Pruebas mecánicas",
     "peso": 3,
     "seccion": "pruebas",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Aún debemos validar este criterio",
+    "evidencia": "Aún debemos incorporar y verificar la evidencia completa para este criterio.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "",
-    "documentar": "Registro de desplazamiento, giro del eje, paso de latas y retención; ajustes y resultados reales."
+    "documentar": "Debemos registrar el desplazamiento, el giro del eje, el paso y la retención de las latas, así como los ajustes y resultados reales."
   },
   {
     "id": "B13",
     "criterio": "Diagrama de bloques electrónico",
     "peso": 3,
     "seccion": "electronica",
-    "estado": "Componentes confirmados; diagrama funcional final pendiente",
-    "evidencia": "El equipo confirma dos SuperMini ESP32-S3, motores de tracción, motorreductor recolector, dos TB6612FNG y sensores E18-D80NK y TCS230. El V8 no se considera esquema final.",
+    "estado": "Confirmamos los componentes; aún debemos completar el diagrama funcional",
+    "evidencia": "Confirmamos dos SuperMini ESP32-S3, motores de tracción, un motorreductor recolector, dos TB6612FNG y sensores E18-D80NK y TCS230. No usamos el V8 como esquema final.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "electronica.html#documentacion-recibida-y-version",
-    "documentar": "Preparar un diagrama de bloques del hardware confirmado que muestre control, alimentación, sensores, drivers y motores."
+    "documentar": "Debemos preparar un diagrama de bloques de nuestro hardware que muestre control, alimentación, sensores, drivers y motores."
   },
   {
     "id": "B14",
     "criterio": "Lista de materiales electrónicos",
     "peso": 3,
     "seccion": "electronica",
-    "estado": "Componentes principales listados; detalles de motores y pasivos pendientes",
-    "evidencia": "El equipo confirma dos SuperMini ESP32-S3, tres motores, dos TB6612FNG, E18-D80NK, TCS230, batería Gens Ace 3S y un XL4015. Faltan referencias exactas de motores y verificación de pasivos.",
+    "estado": "Listamos los componentes principales; aún debemos completar detalles de motores y pasivos",
+    "evidencia": "Confirmamos dos SuperMini ESP32-S3, tres motores, dos TB6612FNG, E18-D80NK, TCS230, batería Gens Ace 3S y un XL4015. Aún debemos confirmar las referencias exactas de los motores y verificar los pasivos.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "electronica.html#documentacion-recibida-y-version",
-    "documentar": "Completar la lista con modelos exactos de motores, cantidades y referencias de pasivos, además de tensiones y corrientes medidas."
+    "documentar": "Debemos completar la lista con los modelos exactos de motores, cantidades y referencias de pasivos, además de medir las tensiones y corrientes."
   },
   {
     "id": "B15",
     "criterio": "Esquemático completo y editable",
     "peso": 4,
     "seccion": "electronica",
-    "estado": "Esquemático final pendiente",
-    "evidencia": "El PDF V8 se conserva como referencia no validada para las conexiones; falta un esquemático editable que corresponda al hardware instalado.",
+    "estado": "Aún debemos completar el esquemático final",
+    "evidencia": "Conservamos el PDF V8 como referencia no validada para las conexiones; aún debemos preparar un esquemático editable de nuestro hardware instalado.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "electronica.html#documentacion-recibida-y-version",
-    "documentar": "Entregar el esquemático editable y legible correspondiente a la versión física final, con componentes y conexiones comprobados."
+    "documentar": "Debemos entregar un esquemático editable y legible de nuestra versión física final, con los componentes y conexiones comprobados."
   },
   {
     "id": "B16",
     "criterio": "Diseño de tarjeta y archivos de fabricación",
     "peso": 4,
     "seccion": "electronica",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Aún debemos validar este criterio",
+    "evidencia": "Aún debemos incorporar y verificar la evidencia completa para este criterio.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "",
-    "documentar": "Diseño editable de la tarjeta desarrollada y sus archivos de fabricación; vistas de pistas y componentes."
+    "documentar": "Debemos incluir el diseño editable de la tarjeta que desarrollemos, sus archivos de fabricación y vistas de las pistas y componentes."
   },
   {
     "id": "B17",
     "criterio": "Manufactura y montaje electrónico",
     "peso": 3,
     "seccion": "electronica",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Aún debemos validar este criterio",
+    "evidencia": "Aún debemos incorporar y verificar la evidencia completa para este criterio.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "",
-    "documentar": "Fotografías de fabricación y soldadura, montaje de componentes y correcciones de la tarjeta."
+    "documentar": "Debemos fotografiar la fabricación y soldadura, el montaje de los componentes y las correcciones de la tarjeta."
   },
   {
     "id": "B18",
     "criterio": "Pruebas electrónicas por bloques",
     "peso": 3,
     "seccion": "electronica",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Aún debemos validar este criterio",
+    "evidencia": "Aún debemos incorporar y verificar la evidencia completa para este criterio.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "",
-    "documentar": "Mediciones de alimentación y pruebas de entradas y salidas por separado, antes de integrar el robot."
+    "documentar": "Debemos medir la alimentación y probar por separado las entradas y salidas antes de integrar el robot."
   },
   {
     "id": "B19",
     "criterio": "Arquitectura del software",
     "peso": 3,
     "seccion": "software",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Aún debemos validar este criterio",
+    "evidencia": "Aún debemos incorporar y verificar la evidencia completa para este criterio.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "",
-    "documentar": "Módulos reales del programa y datos que intercambian para operar movilidad, recolección e interfaz."
+    "documentar": "Debemos describir los módulos reales de nuestro programa y los datos que intercambian para operar la movilidad, la recolección y la interfaz."
   },
   {
     "id": "B20",
     "criterio": "Diagrama de flujo",
     "peso": 3,
     "seccion": "software",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Aún debemos validar este criterio",
+    "evidencia": "Aún debemos incorporar y verificar la evidencia completa para este criterio.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "",
-    "documentar": "Flujo correspondiente al firmware: inicio, órdenes, decisiones, accionamientos, paro y fallas."
+    "documentar": "Debemos diagramar el flujo de nuestro firmware: inicio, órdenes, decisiones, accionamientos, paro y fallas."
   },
   {
     "id": "B21",
     "criterio": "Interfaz y procedimiento de operación",
     "peso": 3,
     "seccion": "software",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Aún debemos validar este criterio",
+    "evidencia": "Aún debemos incorporar y verificar la evidencia completa para este criterio.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "",
-    "documentar": "Capturas del mando o interfaz y manual de encendido, conexión, maniobras, recolección y apagado."
+    "documentar": "Debemos incluir capturas de nuestro mando o interfaz y preparar un manual de encendido, conexión, maniobras, recolección y apagado."
   },
   {
     "id": "B22",
     "criterio": "Librerías y dependencias",
     "peso": 3,
     "seccion": "software",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Aún debemos validar este criterio",
+    "evidencia": "Aún debemos incorporar y verificar la evidencia completa para este criterio.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "",
-    "documentar": "Plataforma, herramientas y bibliotecas del robot con versión, propósito e instalación."
+    "documentar": "Debemos registrar la plataforma, las herramientas y las bibliotecas que utilizamos, con su versión, propósito e instalación."
   },
   {
     "id": "B23",
     "criterio": "Organización en funciones",
     "peso": 4,
     "seccion": "software",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Aún debemos validar este criterio",
+    "evidencia": "Aún debemos incorporar y verificar la evidencia completa para este criterio.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "",
-    "documentar": "Funciones reales del código con entradas, salidas, propósito y ubicación en los archivos."
+    "documentar": "Debemos describir las funciones reales de nuestro código, sus entradas, salidas, propósito y ubicación en los archivos."
   },
   {
     "id": "B24",
     "criterio": "Código fuente final descargable",
     "peso": 4,
     "seccion": "software",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Aún debemos validar este criterio",
+    "evidencia": "Aún debemos incorporar y verificar la evidencia completa para este criterio.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "",
-    "documentar": "Firmware final descargable, versión de placa, instrucciones de compilación y carga, y revisión demostrada."
+    "documentar": "Debemos entregar nuestro firmware final, indicar la versión de placa y explicar cómo compilarlo y cargarlo, junto con la revisión que demostramos."
   },
   {
     "id": "B25",
     "criterio": "Integración física de subsistemas",
     "peso": 3,
     "seccion": "pruebas",
-    "estado": "Fotos parciales disponibles; integración completa pendiente",
-    "evidencia": "Hay fotos del prototipo y cableado en la tolva; falta identificar conexiones y documentar la batería instalada.",
+    "estado": "Ya tenemos algunas fotos; aún debemos completar la integración",
+    "evidencia": "Ya contamos con fotos del prototipo y del cableado en la tolva; aún debemos identificar las conexiones y documentar la batería instalada.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "pruebas.html#fotografias-del-reporte",
-    "documentar": "Fotos del montaje de batería, tarjeta, drivers y cableado en la carrocería, con identificación de conexiones."
+    "documentar": "Debemos fotografiar el montaje de la batería, la tarjeta, los drivers y el cableado en la carrocería, e identificar las conexiones."
   },
   {
     "id": "B26",
     "criterio": "Integración entre electrónica y software",
     "peso": 3,
     "seccion": "pruebas",
-    "estado": "Pruebas parciales reportadas; integración completa pendiente",
-    "evidencia": "El reporte comunica control direccional en banco y captura de una lata; faltan los videos originales, código y evidencia de las demás acciones.",
+    "estado": "Reportamos pruebas parciales; aún debemos completar la integración",
+    "evidencia": "En nuestro reporte comunicamos el control direccional en banco y la captura de una lata; aún debemos incorporar los videos originales, el código y evidencia de las demás acciones.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "pruebas.html#resultados-reportados",
-    "documentar": "Pruebas que vinculen cada comando o entrada con la salida eléctrica y la acción del robot."
+    "documentar": "Debemos probar y vincular cada comando o entrada con la salida eléctrica y la acción de nuestro robot."
   },
   {
     "id": "B27",
     "criterio": "Pruebas de los modos de operación requeridos",
     "peso": 4,
     "seccion": "pruebas",
-    "estado": "Control remoto reportado; modos adicionales pendientes",
-    "evidencia": "Se reporta el mando direccional por aplicación; no se recibieron los videos ni pruebas de los demás modos.",
+    "estado": "Reportamos el control remoto; aún debemos probar otros modos",
+    "evidencia": "Reportamos el mando direccional desde la aplicación; aún debemos incorporar los videos y las pruebas de los demás modos.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "pruebas.html#resultados-reportados",
-    "documentar": "Demostración de todos los modos exigidos por el curso, con configuración, secuencia y resultado."
+    "documentar": "Debemos demostrar todos los modos que exige el curso e indicar su configuración, secuencia y resultado."
   },
   {
     "id": "B28",
     "criterio": "Prueba funcional completa",
     "peso": 3,
     "seccion": "pruebas",
-    "estado": "Captura aislada reportada; prueba funcional completa pendiente",
-    "evidencia": "Se reporta captura de una lata hacia la tolva; falta un video continuo que muestre recorrido, captura y almacenamiento.",
+    "estado": "Reportamos una captura aislada; aún debemos completar la prueba funcional",
+    "evidencia": "Reportamos la captura de una lata hacia la tolva; aún debemos grabar un video continuo del recorrido, la captura y el almacenamiento.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "pruebas.html#resultados-reportados",
-    "documentar": "Video y datos de una secuencia completa: recorrido, recolección y almacenamiento de latas."
+    "documentar": "Debemos grabar un video y registrar los datos de una secuencia completa de recorrido, recolección y almacenamiento de latas."
   },
   {
     "id": "B29",
     "criterio": "Comparación de las versiones fabricadas",
     "peso": 3,
     "seccion": "pruebas",
-    "estado": "Pendiente de validación",
-    "evidencia": "El equipo indica una versión física; aplicación de la comparación pendiente de aclarar con docentes.",
+    "estado": "Aún debemos validar este criterio",
+    "evidencia": "Indicamos que construiremos una versión física; aún debemos aclarar con los docentes cómo aplicar la comparación.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "",
-    "documentar": "Comparación de las versiones solicitadas usando las mismas condiciones y medidas de desempeño."
+    "documentar": "Debemos comparar las versiones solicitadas bajo las mismas condiciones y con las mismas medidas de desempeño."
   },
   {
     "id": "B30",
     "criterio": "Conclusiones técnicas",
     "peso": 2,
     "seccion": "conclusiones",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Aún debemos validar este criterio",
+    "evidencia": "Aún debemos incorporar y verificar la evidencia completa para este criterio.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "",
-    "documentar": "Conclusiones basadas en los ensayos: metas alcanzadas, problemas, cambios y limitaciones."
+    "documentar": "Debemos redactar nuestras conclusiones con base en los ensayos: metas alcanzadas, problemas, cambios y limitaciones."
   },
   {
     "id": "B31",
     "criterio": "Evidencias y archivos coherentes con la entrega",
     "peso": 2,
     "seccion": "conclusiones",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Aún debemos validar este criterio",
+    "evidencia": "Aún debemos incorporar y verificar la evidencia completa para este criterio.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "",
-    "documentar": "Índice final que relacione fotografías, videos, resultados, CAD, electrónica y firmware con la versión entregada."
+    "documentar": "Debemos preparar un índice final que relacione nuestras fotografías, videos, resultados, CAD, electrónica y firmware con la versión que entreguemos."
   }
 ]

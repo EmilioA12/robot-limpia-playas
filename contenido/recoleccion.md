@@ -2,19 +2,19 @@
 
 ## Funcionamiento del mecanismo
 
-La recolección utiliza una **rampa de barras separadas** y un **eje situado sobre ella**. El motorreductor amarillo hace girar el eje de manera que las cerdas se muevan **hacia la parte alta de la rampa en la zona de contacto con la lata**. Las cerdas pasan entre los espacios de las barras, empujan y elevan la lata hasta el compartimento interior del robot.
+Para recolectar, utilizamos una **rampa de barras separadas** y colocamos un **eje sobre ella**. Con el motorreductor amarillo hacemos girar el eje para que las cerdas se muevan **hacia la parte alta de la rampa en la zona de contacto con la lata**. Así pasamos las cerdas entre los espacios de las barras, empujamos y elevamos la lata hasta el compartimento interior.
 
-El equipo describe cada elemento recolector como la **unión de dos cerdas de una escoba convencional**. Falta registrar su longitud final, cuántos conjuntos se instalaron, cómo se unieron y cómo se sujetaron al eje. El motorreductor se reporta como amarillo y de 12 V; su modelo, velocidad y par siguen pendientes.
+Formamos cada elemento recolector con la **unión de dos cerdas de una escoba convencional**. Aún debemos registrar su longitud final, cuántos conjuntos instalamos, cómo los unimos y sujetamos al eje. Utilizamos un motorreductor amarillo de 12 V; todavía debemos confirmar su modelo, velocidad y par.
 
-<figure class="cover"><img src="assets/evidencias/prueba-recoleccion-lata.jpg" alt="Robot con una lata colocada sobre la rampa y frente al compartimento" loading="lazy"><figcaption>Fotografía incluida en el reporte del 2 de diciembre de 2026, asociada al ensayo de captura de una lata. El resultado informado fue el traslado de una lata hacia la tolva; no demuestra por sí sola el ciclo completo de desplazamiento, almacenamiento y descarga.</figcaption></figure>
+<figure class="cover"><img src="assets/evidencias/prueba-recoleccion-lata.jpg" alt="Robot con una lata colocada sobre la rampa y frente al compartimento" loading="lazy"><figcaption>Incluimos esta fotografía en nuestro reporte del 2 de diciembre de 2026 para documentar el ensayo de captura de una lata. Reportamos que trasladamos una lata hacia la tolva; la imagen no demuestra por sí sola el ciclo completo de desplazamiento, almacenamiento y descarga.</figcaption></figure>
 
-## Por qué se eligió una rampa de barras
+## Por qué elegimos una rampa de barras
 
-La rampa se diseñó abierta para **limitar la superficie sólida que se enfrenta a la arena**. Frente a una placa continua, los espacios entre barras ofrecen pasos por los que puede desplazarse parte del material cuando el robot encuentra una irregularidad o un montículo. La intención del equipo es reducir el efecto de pala: evitar que una superficie frontal amplia acumule o empuje toda la arena que encuentra.
+Diseñamos la rampa abierta para **limitar la superficie sólida que se enfrenta a la arena**. Frente a una placa continua, los espacios entre barras ofrecen pasos por los que puede desplazarse parte del material cuando encontramos una irregularidad o un montículo. Buscamos reducir el efecto de pala y evitar que una superficie frontal amplia acumule o empuje toda la arena que encuentra.
 
-Al limitar ese bloqueo se busca reducir la resistencia al avance y las fuerzas que podrían levantar el frente, favorecer un vuelco o detener el robot. Las barras conservan puntos de apoyo para la lata y, a la vez, **dejan pasar las cerdas**, de modo que estas pueden impulsarla a lo largo de la rampa. La geometría resuelve así dos necesidades: interacción con el terreno y paso del elemento recolector.
+Al limitar ese bloqueo buscamos reducir la resistencia al avance y las fuerzas que podrían levantar el frente, provocar un vuelco o detener el robot. Con las barras mantenemos puntos de apoyo para la lata y, a la vez, **dejamos pasar las cerdas** para impulsarla a lo largo de la rampa. Con esta geometría resolvemos dos necesidades: interactuar con el terreno y dejar pasar el elemento recolector.
 
-Este es el **criterio de diseño**, todavía pendiente de validación experimental. Una menor superficie de contacto no garantiza por sí sola menor resistencia: también influyen la profundidad de entrada, la compactación de la arena, la velocidad, la rigidez de las barras y la posición del centro de masa. La separación debe permitir el paso de arena y cerdas sin que la lata caiga o se encaje entre las barras.
+Este es nuestro **criterio de diseño**, que todavía debemos validar experimentalmente. Una menor superficie de contacto no garantiza por sí sola menor resistencia: también influyen la profundidad de entrada, la compactación de la arena, la velocidad, la rigidez de las barras y la posición del centro de masa. Debemos comprobar que la separación permita el paso de arena y cerdas sin que la lata caiga o se encaje entre las barras.
 
 ## Geometría y disposición
 
@@ -23,26 +23,26 @@ Este es el **criterio de diseño**, todavía pendiente de validación experiment
 | Rampa | Seis barras; inclinación CAD de 35°; ancho de barra 10 mm y separación libre de 25 mm en la zona abierta |
 | Dimensiones globales de la rampa | 116.26 × 190 × 70 mm, según STEP |
 | Eje individual | Longitud de 200 mm; cuerpo principal Ø12 mm |
-| Posición del eje | Sobre la rampa, según la explicación del equipo |
+| Posición del eje | Lo colocamos sobre la rampa |
 | Cerdas | Unión de dos cerdas de escoba regular; dimensiones y fijación pendientes |
 | Movimiento útil | Paso de las cerdas entre las barras, con empuje hacia arriba de la rampa |
 | Almacenamiento | Compartimento interior con capacidad reportada de dos latas ajustadas |
 | Sensor de color | TCS230 reportado, colocado encima del compartimento; calibración pendiente |
 
-Las dimensiones del CAD se detallan en [Diseño mecánico](mecanica.html#piezas-y-dimensiones-del-cad). La disposición final de cerdas y holguras debe comprobarse con fotografías y pruebas del mecanismo armado.
+Detallamos las dimensiones del CAD en [Diseño mecánico](mecanica.html#piezas-y-dimensiones-del-cad). Debemos comprobar con fotografías y pruebas del mecanismo armado la disposición final de las cerdas y sus holguras.
 
 ## Almacenamiento e identificación de color
 
-Después de subir la rampa, las latas se alojan dentro de la carrocería. El equipo reporta que **caben dos latas ajustadas**. Esta capacidad se registra como observación del equipo; faltan fotografías y un ensayo que verifique entrada, retención y salida sin atascos.
+Después de subir la rampa, almacenamos las latas dentro de la carrocería. Reportamos que **caben dos latas ajustadas**. Aún debemos fotografiar y ensayar la entrada, retención y salida para comprobar que no se atasquen.
 
-El equipo reporta un **sensor de color TCS230 sobre el compartimento** para identificar la apariencia de la lata y determinar el depósito al que debe dirigirse el robot. Falta especificar cómo se presenta cada lata ante el sensor, cómo se evita que una lata oculte a la otra y cómo se observa la franja amarilla cuando cambia la orientación. La clasificación aún requiere calibración y pruebas.
+Colocamos un **sensor de color TCS230 sobre el compartimento** para identificar la apariencia de la lata y determinar a qué depósito debemos dirigirla. Aún debemos definir cómo presentaremos cada lata ante el sensor, cómo evitaremos que una lata oculte a la otra y cómo detectaremos la franja amarilla cuando cambie la orientación. También debemos calibrar y probar la clasificación.
 
 | Apariencia | Residuo representado | Destino previsto |
 |---|---|---|
 | Negro mate | Inorgánico | Depósito rojo del escenario |
 | Negro mate con franja amarilla en el 25 % inferior | Orgánico simulado | Depósito verde del escenario |
 
-La operación académica será remota por Bluetooth. Aún se debe documentar cómo se comunica la clasificación al operador o cómo interviene en el programa. **El mecanismo de descarga al depósito externo no se ha descrito todavía.** El compartimento de transporte dentro del robot y los aros rojo y verde del escenario son elementos distintos.
+Operaremos el robot a distancia por Bluetooth durante la entrega académica. Aún debemos documentar cómo comunicaremos la clasificación al operador o cómo la incorporaremos al programa. **Todavía no hemos definido el mecanismo para descargar las latas en los depósitos externos.** El compartimento de transporte dentro del robot y los aros rojo y verde del escenario son elementos distintos.
 
 ## Fabricación y ajustes por documentar
 
@@ -55,6 +55,6 @@ La operación académica será remota por Bluetooth. Aún se debe documentar có
 
 ## Pruebas previstas
 
-Registrar el paso completo de una lata y después de dos latas, con vista lateral y frontal. Probar el avance frente a montículos de arena, documentando si las barras dejan pasar material, si se flexionan, si aparece un bloqueo y si se levanta el frente. Medir latas recuperadas, atascos, pérdidas y arena transportada.
+Registraremos el paso completo de una lata y después de dos, con vistas laterales y frontales. Probaremos el avance frente a montículos de arena y documentaremos si las barras dejan pasar material, se flexionan, aparece un bloqueo o se levanta el frente. Mediremos las latas recuperadas, los atascos, las pérdidas y la arena transportada.
 
-Para el sensor de color, ensayar ambas clases de lata en diferentes orientaciones y condiciones de iluminación, con una y dos latas en el compartimento. Los resultados se registrarán en [Integración y pruebas](pruebas.html).
+Para probar el sensor de color, ensayaremos ambas clases de lata en diferentes orientaciones y condiciones de iluminación, con una y dos latas en el compartimento. Registraremos los resultados en [Integración y pruebas](pruebas.html).

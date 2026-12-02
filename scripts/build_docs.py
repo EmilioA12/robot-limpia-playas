@@ -11,9 +11,9 @@ weights=sum(c['peso'] for c in criteria)
 esc=html.escape
 matrix='''# Matriz de evaluación
 
-Los **31 criterios** de la rúbrica cuentan con un apartado en esta página. La estructura está preparada para completar la entrega; el cumplimiento de cada criterio depende de incorporar y verificar su evidencia.
+Organizamos esta página para cubrir los **31 criterios** de la rúbrica. La estructura nos ayuda a completar la entrega; para acreditar cada criterio debemos incorporar y verificar su evidencia.
 
-<div class="notice"><strong>Estado documental: en desarrollo.</strong> El CAD y los bocetos originales están disponibles. Las fotografías, planos, electrónica, código y resultados pendientes se incorporarán conforme avance el proyecto. No se asigna una calificación a este borrador.</div>
+<div class="notice"><strong>Estado documental: en desarrollo.</strong> Ya contamos con el CAD y los bocetos originales. Conforme avancemos, incorporaremos las fotografías, los planos, la electrónica, el código y los resultados que aún nos faltan. No asignamos una calificación a este borrador.</div>
 
 [Consultar rúbrica oficial](https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html) · [Descargar matriz](assets/matriz_evaluacion.csv)
 
@@ -25,7 +25,7 @@ for title,start,end in groups:
   state=c['estado']
   matrix+=f"| {c['id']} | [{c['criterio']}]({c['seccion']}.html#{c['id']}) | {c['peso']} | {state} |\n"
  matrix+='\n'
-matrix+=f'Los pesos de la rúbrica suman **{weights} puntos**. La existencia de un apartado no acredita el criterio: se debe revisar la evidencia completa de la versión presentada.\n'
+matrix+=f'Los pesos de la rúbrica suman **{weights} puntos**. Aunque ya incluimos un apartado para cada criterio, debemos revisar y completar la evidencia de la versión que presentemos.\n'
 (ROOT/'contenido/evaluacion.md').write_text(matrix)
 with (ROOT/'datos/matriz_evaluacion.csv').open('w',newline='',encoding='utf-8-sig') as f:
  w=csv.DictWriter(f,fieldnames=criteria[0].keys(),lineterminator="\n");w.writeheader();w.writerows(criteria)
@@ -56,8 +56,8 @@ for i,(slug,title) in enumerate(pages):
    body+=f'<section class="evidence-item" id="{c["id"]}"><div class="evidence-heading"><span class="criterion-id">{c["id"]}</span><h3>{esc(c["criterio"])}</h3><span class="pending">{esc(c["estado"])}</span></div><p>{esc(c["documentar"])}</p>'
    if c.get('enlace_evidencia'):
     body+=f'<p class="available">{esc(c["evidencia"])} <a href="{esc(c["enlace_evidencia"],quote=True)}">Consultar documentación</a></p>'
-   elif c['id'] in ['B05','B07']:body+='<p class="available">Disponible: <a href="assets/Robot_recolector_ensamble_v1.step">ensamble STEP</a> y <a href="mecanica.html#ensamble-recibido">visor 3D</a>. Faltan los demás elementos indicados.</p>'
-   else:body+='<p class="evidence-placeholder">Evidencia pendiente de incorporar.</p>'
+   elif c['id'] in ['B05','B07']:body+='<p class="available">Ya contamos con el <a href="assets/Robot_recolector_ensamble_v1.step">ensamble STEP</a> y el <a href="mecanica.html#ensamble-recibido">visor 3D</a>. Aún debemos incorporar los demás elementos indicados.</p>'
+   else:body+='<p class="evidence-placeholder">Aún debemos incorporar esta evidencia.</p>'
    body+='</section>'
   body+='</section>'
  nav=''.join(f'<a href="{s}.html"'+(' aria-current="page"' if s==slug else '')+f'>{esc(t)}</a>' for s,t in pages)
@@ -70,7 +70,7 @@ for i,(slug,title) in enumerate(pages):
  output=f'''<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del robot limpia playas: diseño mecánico, electrónica, programación, integración y evidencias de evaluación."><meta name="theme-color" content="#175b59"><title>{esc(title)} · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
 <body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación">{nav}</nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 2 diciembre 2026</div></aside>
-<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>{esc(title)}</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div>{chips}<article>{body}</article>{pager}<footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong>{toc}</nav></div></div>
+<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>{esc(title)}</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div>{chips}<article>{body}</article>{pager}<footer>Robot limpia playas · Documentación en desarrollo<br>Incorporamos los resultados y las evidencias conforme avanzamos en el proyecto.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong>{toc}</nav></div></div>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. recolección, electrónica, B16" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>'''
  (ROOT/'docs'/f'{slug}.html').write_text(output)
  plain=PlainText();plain.feed(body);search.append({'title':title,'url':f'{slug}.html','text':' '.join(plain.parts)})

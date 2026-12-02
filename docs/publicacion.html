@@ -3,27 +3,27 @@
 <body><a class="skip" href="#contenido">Saltar al contenido</a><aside><a class="brand" href="index.html"><span class="brand-icon">≈</span> ROBOT<br><strong>LIMPIA PLAYAS</strong></a><p class="aside-caption">INTEGRACIÓN MECATRÓNICA</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a><a href="publicacion.html" aria-current="page">Publicar y actualizar</a></nav><div class="aside-bottom">v0.1 · En desarrollo<br>Actualizado: 30 noviembre 2026</div></aside><main id="contenido"><header class="topbar"><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a><span class="pill">Borrador técnico</span></header><article><h1 id="publicar-y-actualizar">Publicar y actualizar</h1>
 <h2 id="repositorio-y-pagina">Repositorio y página</h2>
 <ul>
-<li><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio del proyecto</a>.</li>
+<li>Publicamos el <a href="https://github.com/EmilioA12/robot-limpia-playas">repositorio del proyecto</a>.</li>
 <li><a href="https://emilioa12.github.io/robot-limpia-playas/">Documentación web</a>.</li>
 <li>Fuentes editables: <code>contenido/</code> y <code>datos/</code>.</li>
 <li>Salida del sitio: <code>docs/</code>, en la rama <code>main</code>.</li>
 </ul>
 <h2 id="configuracion-de-github-pages">Configuración de GitHub Pages</h2>
-<p>En <strong>Settings → Pages</strong>, elegir <strong>Deploy from a branch</strong>, rama <strong>main</strong>, carpeta <strong>/docs</strong> y guardar. Esta configuración se realiza una sola vez; los siguientes cambios en esa carpeta se publican automáticamente. El archivo <code>.nojekyll</code> conserva el sitio estático sin procesamiento adicional.</p>
-<p>Antes de compartir el enlace, comprobar que la ejecución de <strong>pages build and deployment</strong> ha terminado correctamente en <strong>Actions</strong>. Un commit subido no confirma por sí solo la publicación. Después comprobar la portada, navegación, visor y descargas.</p>
+<p>En <strong>Settings → Pages</strong>, elegimos <strong>Deploy from a branch</strong>, la rama <strong>main</strong> y la carpeta <strong>/docs</strong>, y guardamos los cambios. Configuramos esto una sola vez; GitHub publica automáticamente las siguientes modificaciones que hagamos en esa carpeta. Con el archivo <code>.nojekyll</code> evitamos procesamiento adicional del sitio estático.</p>
+<p>Antes de compartir el enlace, comprobamos que la ejecución de <strong>pages build and deployment</strong> haya terminado correctamente en <strong>Actions</strong>. Un commit subido no confirma por sí solo la publicación. Después revisamos la portada, la navegación, el visor y las descargas.</p>
 <h2 id="vista-local">Vista local</h2>
-<p>Desde la carpeta raíz ejecutar:</p>
+<p>Desde la carpeta raíz ejecutamos:</p>
 <pre><code class="language-bash">python -m http.server 8000 --directory docs
 </code></pre>
-<p>Abrir <code>http://localhost:8000</code>. Abrir HTML directamente como archivo puede bloquear la carga del modelo; usar el servidor local.</p>
+<p>Abrimos <code>http://localhost:8000</code>. Evitamos abrir el HTML directamente como archivo porque puede bloquear la carga del modelo; usamos el servidor local.</p>
 <h2 id="editar-documentacion">Editar documentación</h2>
-<p>Los textos editables están en <code>contenido/*.md</code>; las tablas de registro están en <code>datos/</code>. No editar solo el HTML generado porque se reemplaza al reconstruir.</p>
+<p>Editamos los textos en <code>contenido/*.md</code> y las tablas de registro en <code>datos/</code>. No modificamos únicamente el HTML generado porque lo reemplazamos al reconstruir.</p>
 <pre><code class="language-bash">python -m pip install -r requirements-docs.txt
 python scripts/build_docs.py
 python scripts/check_links.py
 </code></pre>
-<p>Subir tanto los fuentes como la carpeta <code>docs/</code> actualizada. Las rutas relativas permiten cambiar el nombre del repositorio sin reescribir los enlaces del sitio.</p>
+<p>Subimos tanto las fuentes como la carpeta <code>docs/</code> actualizada. Gracias a las rutas relativas podemos cambiar el nombre del repositorio sin reescribir los enlaces del sitio.</p>
 <h2 id="evidencias">Evidencias</h2>
-<p>Guardar originales en <code>evidencias/</code> y preparar las copias destinadas al sitio dentro de <code>docs/assets/evidencias/</code>. Enlazarlas desde el contenido. Para videos grandes usar un alojamiento accesible y registrar su URL, fecha y versión del robot. No registrar archivos inexistentes como evidencia completa.</p>
+<p>Guardamos los originales en <code>evidencias/</code> y preparamos las copias destinadas al sitio dentro de <code>docs/assets/evidencias/</code>. Las enlazamos desde el contenido. Para videos grandes usamos un alojamiento accesible y registramos su URL, fecha y versión del robot. No marcamos como completa evidencia que todavía no existe.</p>
 <h2 id="licencias">Licencias</h2>
-<p>La licencia del trabajo original del equipo queda pendiente de su decisión. La presencia en GitHub no otorga por sí sola una licencia de reutilización. Three.js se distribuye con su aviso MIT en <code>docs/assets/vendor/LICENSE-three.txt</code>. Las fuentes docentes se citan como referencias.</p></article><footer>Robot limpia playas · Evidencias pendientes de validación · v0.1</footer></main></body></html>
+<p>Todavía debemos decidir la licencia de nuestro trabajo original. Aunque publicamos el proyecto en GitHub, no otorgamos por ello una licencia de reutilización. Three.js se distribuye con su aviso MIT en <code>docs/assets/vendor/LICENSE-three.txt</code>. Citamos las fuentes docentes como referencias.</p></article><footer>Robot limpia playas · Evidencias pendientes de validación · v0.1</footer></main></body></html>

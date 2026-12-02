@@ -2,30 +2,30 @@
 
 ## Repositorio y página
 
-- [Repositorio del proyecto](https://github.com/EmilioA12/robot-limpia-playas).
-- [Documentación web](https://emilioa12.github.io/robot-limpia-playas/).
-- Fuentes editables: `contenido/` y `datos/`.
-- Salida del sitio: `docs/`, en la rama `main`.
+- Publicamos el [repositorio del proyecto](https://github.com/EmilioA12/robot-limpia-playas).
+- Consultamos la [documentación web](https://emilioa12.github.io/robot-limpia-playas/).
+- Editamos las fuentes en `contenido/` y `datos/`.
+- Generamos el sitio en `docs/`, dentro de la rama `main`.
 
 ## Configuración de GitHub Pages
 
-En **Settings → Pages**, elegir **Deploy from a branch**, rama **main**, carpeta **/docs** y guardar. Esta configuración se realiza una sola vez; los siguientes cambios en esa carpeta se publican automáticamente. El archivo `.nojekyll` conserva el sitio estático sin procesamiento adicional.
+En **Settings → Pages**, elegimos **Deploy from a branch**, la rama **main** y la carpeta **/docs**, y guardamos los cambios. Configuramos esto una sola vez; GitHub publica automáticamente las siguientes modificaciones que hagamos en esa carpeta. Con el archivo `.nojekyll` evitamos procesamiento adicional del sitio estático.
 
-Antes de compartir el enlace, comprobar que la ejecución de **pages build and deployment** ha terminado correctamente en **Actions**. Un commit subido no confirma por sí solo la publicación. Después comprobar la portada, navegación, visor y descargas.
+Antes de compartir el enlace, comprobamos que la ejecución de **pages build and deployment** haya terminado correctamente en **Actions**. Un commit subido no confirma por sí solo la publicación. Después revisamos la portada, la navegación, el visor y las descargas.
 
 ## Vista local
 
-Desde la carpeta raíz ejecutar:
+Desde la carpeta raíz ejecutamos:
 
 ```bash
 python -m http.server 8000 --directory docs
 ```
 
-Abrir `http://localhost:8000`. Abrir HTML directamente como archivo puede bloquear la carga del modelo; usar el servidor local.
+Abrimos `http://localhost:8000`. Evitamos abrir el HTML directamente como archivo porque puede bloquear la carga del modelo; usamos el servidor local.
 
 ## Editar documentación
 
-Los textos editables están en `contenido/*.md`; las tablas de registro están en `datos/`. No editar solo el HTML generado porque se reemplaza al reconstruir.
+Editamos los textos en `contenido/*.md` y las tablas de registro en `datos/`. No modificamos únicamente el HTML generado porque lo reemplazamos al reconstruir.
 
 ```bash
 python -m pip install -r requirements-docs.txt
@@ -33,12 +33,12 @@ python scripts/build_docs.py
 python scripts/check_links.py
 ```
 
-Subir tanto los fuentes como la carpeta `docs/` actualizada. Las rutas relativas permiten cambiar el nombre del repositorio sin reescribir los enlaces del sitio.
+Subimos tanto las fuentes como la carpeta `docs/` actualizada. Gracias a las rutas relativas podemos cambiar el nombre del repositorio sin reescribir los enlaces del sitio.
 
 ## Evidencias
 
-Guardar originales en `evidencias/` y preparar las copias destinadas al sitio dentro de `docs/assets/evidencias/`. Enlazarlas desde el contenido. Para videos grandes usar un alojamiento accesible y registrar su URL, fecha y versión del robot. No registrar archivos inexistentes como evidencia completa.
+Guardamos los originales en `evidencias/` y preparamos las copias destinadas al sitio dentro de `docs/assets/evidencias/`. Las enlazamos desde el contenido. Para videos grandes usamos un alojamiento accesible y registramos su URL, fecha y versión del robot. No marcamos como completa evidencia que todavía no existe.
 
 ## Licencias
 
-La licencia del trabajo original del equipo queda pendiente de su decisión. La presencia en GitHub no otorga por sí sola una licencia de reutilización. Three.js se distribuye con su aviso MIT en `docs/assets/vendor/LICENSE-three.txt`. Las fuentes docentes se citan como referencias.
+Todavía debemos decidir la licencia de nuestro trabajo original. Aunque publicamos el proyecto en GitHub, no otorgamos por ello una licencia de reutilización. Three.js se distribuye con su aviso MIT en `docs/assets/vendor/LICENSE-three.txt`. Citamos las fuentes docentes como referencias.

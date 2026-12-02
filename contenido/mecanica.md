@@ -2,19 +2,19 @@
 
 ## Estructura del robot
 
-El equipo reporta una **estructura fabricada mediante impresión 3D en PLA**. En el conjunto también se utiliza un chasis de orugas con panel de aluminio de 2 mm, según la ficha del producto. Se distinguen así las piezas propias impresas del conjunto de movilidad. Los materiales individuales de la rampa y el eje se confirmarán en el registro de fabricación.
+Fabricamos nuestra **estructura mediante impresión 3D en PLA**. También utilizamos un chasis de orugas con panel de aluminio de 2 mm, según la ficha del producto. Distinguimos así las piezas impresas por nosotros del conjunto de movilidad. Aún debemos confirmar en el registro de fabricación los materiales individuales de la rampa y el eje.
 
-El robot integra una rampa de seis barras, un eje con cerdas de escoba y un compartimento interior. El equipo indica que este compartimento admite **dos latas ajustadas** y que el sensor de color se sitúa encima de él. Las tolerancias reales y la retención se verificarán en el prototipo.
+Integramos una rampa de seis barras, un eje con cerdas de escoba y un compartimento interior. Reportamos que este compartimento admite **dos latas ajustadas** y colocamos el sensor de color encima. Debemos verificar en el prototipo las tolerancias reales y la retención.
 
 ## Fotografías del prototipo
 
-<figure class="cover"><img src="assets/evidencias/ensamble-en-laboratorio.jpg" alt="Prototipo con carrocería, orugas y rampa recolectora en el laboratorio" loading="lazy"><figcaption>Prototipo integrado fotografiado en laboratorio. La imagen documenta la disposición general; no sustituye las cotas CAD ni una prueba de movilidad.</figcaption></figure>
+<figure class="cover"><img src="assets/evidencias/ensamble-en-laboratorio.jpg" alt="Prototipo con carrocería, orugas y rampa recolectora en el laboratorio" loading="lazy"><figcaption>Fotografiamos nuestro prototipo integrado en el laboratorio. La imagen documenta la disposición general; no sustituye las cotas CAD ni una prueba de movilidad.</figcaption></figure>
 
-<figure class="cover"><img src="assets/evidencias/foto-montaje-compartimento.jpeg" alt="Vista interior del compartimento, cableado y motorreductor amarillo" loading="lazy"><figcaption>Fotografía del montaje recibida el 2 de diciembre de 2026. Se aprecia el compartimento, las orugas, cableado y motorreductor amarillo; no se infieren conexiones ni referencias electrónicas a partir de la imagen.</figcaption></figure>
+<figure class="cover"><img src="assets/evidencias/foto-montaje-compartimento.jpeg" alt="Vista interior del compartimento, cableado y motorreductor amarillo" loading="lazy"><figcaption>Tomamos esta fotografía de nuestro montaje el 2 de diciembre de 2026. Se aprecian el compartimento, las orugas, el cableado y el motorreductor amarillo; no inferimos conexiones ni referencias electrónicas a partir de la imagen.</figcaption></figure>
 
 ## Piezas y dimensiones del CAD
 
-Las medidas siguientes se obtuvieron al importar los archivos STEP entregados el 2 de diciembre de 2026. Se expresan en milímetros y corresponden a la caja envolvente de cada pieza en sus ejes originales; no son mediciones de las piezas impresas.
+Obtuvimos las medidas siguientes al importar los archivos STEP que recibimos el 2 de diciembre de 2026. Las expresamos en milímetros y corresponden a la caja envolvente de cada pieza en sus ejes originales; no son mediciones de las piezas impresas.
 
 | Pieza | Extensión X × Y × Z (mm) | Detalles comprobados en CAD |
 |---|---|---|
@@ -23,13 +23,13 @@ Las medidas siguientes se obtuvieron al importar los archivos STEP entregados el
 | Rampa de barras | 116.26 × 190 × 70 | Seis barras; planos inclinados 35° respecto a horizontal |
 | Eje recolector | 200 × 12 × 12 | Cuerpo cilíndrico principal Ø12 mm y 172 mm de longitud; extremo de apoyo Ø6 mm |
 
-En la zona separada de la rampa, cada barra mide **10 mm de ancho** y el espacio libre entre barras contiguas es de **25 mm**, con paso entre centros de **35 mm**. El ancho total de 190 mm incluye la estructura de unión. La inclinación de 35° se comprobó en las caras planas de las barras, no se dedujo únicamente del nombre del archivo.
+Medimos **10 mm de ancho** por barra y **25 mm** de espacio libre entre barras contiguas, con un paso entre centros de **35 mm**. El ancho total de 190 mm incluye la estructura de unión. Comprobamos la inclinación de 35° en las caras planas de las barras; no la dedujimos únicamente del nombre del archivo.
 
-Los cuatro pares STEP/STL tienen cajas envolventes coincidentes con diferencia menor de 0.01 mm. STEP declara milímetros; STL no almacena unidades, por lo que se debe abrir como milímetros para mantener la escala correspondiente. Esta comprobación de dimensiones no certifica identidad topológica ni el estado físico de impresión.
+Comprobamos que las cajas envolventes de los cuatro pares STEP/STL coinciden con una diferencia menor de 0.01 mm. STEP declara milímetros; STL no almacena unidades, por lo que debemos abrirlo en milímetros para conservar la escala correspondiente. Esta comprobación de dimensiones no certifica identidad topológica ni el estado físico de impresión.
 
 ## Catálogo de piezas
 
-Las imágenes son **vistas geométricas generadas desde los STEP**, identificadas por pieza. Las fotografías reales de las piezas impresas se incorporarán cuando el equipo las entregue.
+Incluimos **vistas geométricas generadas desde los STEP** e identificadas por pieza. Aún debemos incorporar fotografías reales de cada pieza impresa.
 
 ### Carrocería
 
@@ -57,16 +57,16 @@ Las imágenes son **vistas geométricas generadas desde los STEP**, identificada
 
 ## Chasis comercial de orugas
 
-Datos de producto proporcionados por el equipo; aún faltan marca, modelo, enlace de adquisición y medición directa del conjunto comprado.
+Registramos los datos de producto que recibimos; aún debemos confirmar la marca, el modelo, el enlace de adquisición y las medidas directas del conjunto que compramos.
 
-| Parámetro de producto | Valor comunicado |
+| Parámetro de producto | Valor que registramos |
 |---|---|
 | Dimensiones del producto, largo × ancho × alto | 7.6 × 6.42 × 2.36 pulgadas; aproximadamente 193.04 × 163.07 × 59.94 mm |
 | Peso del producto | 0.47 kg |
 | Material del panel | Aluminio de 2 mm |
 | Tratamiento superficial | «Oxidación de chorro de arena», según la descripción proporcionada |
 
-Estas dimensiones se registran como **medidas globales del producto**. No se presentan como cotas del panel de aluminio aislado ni como tamaño del robot completo. El peso de 0.47 kg corresponde al producto descrito, no al robot terminado.
+Registramos estas dimensiones como **medidas globales del producto**. No las presentamos como cotas del panel de aluminio aislado ni como tamaño del robot completo. El peso de 0.47 kg corresponde al producto descrito, no al robot terminado.
 
 | Característica | Rueda de conducción | Rueda de rodamiento |
 |---|---|---|
@@ -77,24 +77,24 @@ Estas dimensiones se registran como **medidas globales del producto**. No se pre
 | Diámetro interior / acoplamiento indicado | Opciones 4 / 5 / 6 mm; opción instalada pendiente | No indicado |
 | Tipo | Con conectores | No indicado |
 
-Las designaciones M3/M4 y las medidas de las ruedas se transcriben de la información del equipo. No se infiere el diámetro de un taladro de paso ni se selecciona una variante de acoplamiento sin revisar la pieza real.
+Transcribimos las designaciones M3/M4 y las medidas de las ruedas a partir de la información que recibimos. No inferimos el diámetro de un taladro de paso ni seleccionamos una variante de acoplamiento sin revisar la pieza real.
 
 ## Ensamble general de referencia
 
 <div class="viewer"><iframe src="assets/visor.html" title="Visor 3D del ensamble de referencia del robot" loading="lazy"></iframe></div>
 
-Arrastra para girar; usa la rueda para acercar; clic derecho para desplazar. En dispositivos táctiles, arrastra para girar y usa dos dedos para acercar.
+Para explorar el modelo, podemos arrastrar para girar, usar la rueda para acercar y hacer clic derecho para desplazar. En dispositivos táctiles, podemos arrastrar para girar y usar dos dedos para acercar.
 
-El ensamble adjuntado como `Robot_recolector_ensamble_v1(5).step` coincide byte a byte con el ensamble recibido anteriormente. Contiene 65 sólidos y una caja envolvente de **280.58 × 230.00 × 185.40 mm** en sus ejes CAD.
+Comprobamos que el ensamble que adjuntamos como `Robot_recolector_ensamble_v1(5).step` coincide byte a byte con el que recibimos anteriormente. Contiene 65 sólidos y una caja envolvente de **280.58 × 230.00 × 185.40 mm** en sus ejes CAD.
 
-**Diferencia entre revisiones:** el ensamble general conserva un eje representativo identificado como `D6_L230`, mientras que el STEP individual nuevo define un eje de **200 mm de longitud** con cuerpo principal de **Ø12 mm**. Se publican ambas fuentes sin modificar su geometría. El visor sigue mostrando el ensamble de referencia; no se presenta como ensamblaje final actualizado con la nueva pieza.
+**Diferencia entre revisiones:** en el ensamble general conservamos un eje representativo identificado como `D6_L230`, mientras que el nuevo STEP individual define un eje de **200 mm de longitud** con cuerpo principal de **Ø12 mm**. Publicamos ambas fuentes sin modificar su geometría. El visor sigue mostrando el ensamble de referencia; aún no lo presentamos como ensamblaje final actualizado con la nueva pieza.
 
 ## Descargas y trazabilidad
 
 - [Ensamble STEP de referencia](assets/Robot_recolector_ensamble_v1.step).
-- [Reporte fotográfico y de pruebas recibido](assets/evidencias/Integracion_y_Pruebas_Robot_Limpiaplayas.pdf). Algunas etiquetas de componentes y materiales del documento corresponden a una configuración anterior; las discrepancias se aclaran en [Electrónica](electronica.html) y [Pruebas](pruebas.html).
+- [Reporte fotográfico y de pruebas que recibimos](assets/evidencias/Integracion_y_Pruebas_Robot_Limpiaplayas.pdf). Algunas etiquetas de componentes y materiales corresponden a una configuración anterior; explicamos las diferencias en [Electrónica](electronica.html) y [Pruebas](pruebas.html).
 - [Inspección de las cuatro piezas, dimensiones y huellas SHA-256](assets/piezas/inspeccion-piezas.json).
 - [Inspección del ensamble de referencia](assets/inspeccion.json).
 - [Lista de materiales mecánicos](assets/bom_mecanica.csv).
 
-El STEP conserva geometría de intercambio, pero no necesariamente el árbol paramétrico nativo. Permanecen pendientes los proyectos nativos cuando existan, los planos acotados, las fijaciones reales y la correspondencia de cada archivo con la pieza efectivamente impresa.
+Al usar el formato STEP conservamos la geometría de intercambio, pero no necesariamente el árbol paramétrico nativo. Aún debemos agregar los proyectos nativos cuando existan, los planos acotados, las fijaciones reales y la correspondencia de cada archivo con la pieza que imprimimos.

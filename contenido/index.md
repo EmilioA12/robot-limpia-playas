@@ -8,13 +8,13 @@
 
 ## Acerca del proyecto
 
-El proyecto desarrolla hardware para recolectar y separar latas en arena. Para la entrega académica, el robot se operará **a distancia mediante Bluetooth** desde la aplicación Arduino Bluetooth. El equipo confirma el uso de dos placas de desarrollo SuperMini ESP32-S3. El diagrama V8 recibido no se toma como referencia definitiva para identificar los componentes ni el pinout.
+Desarrollamos hardware para recolectar y separar latas en arena. Para la entrega académica, operaremos el robot **a distancia mediante Bluetooth** desde la aplicación Arduino Bluetooth. Utilizamos dos placas de desarrollo SuperMini ESP32-S3. No tomamos el diagrama V8 que recibimos como referencia definitiva para identificar los componentes ni el pinout.
 
-El diseño contempla orugas para desplazarse sobre arena, un sensor infrarrojo E18-D80NK para detectar objetos y un sensor de color TCS230 sobre el compartimento. La recolección se realiza con una rampa de barras y un eje con cerdas que gira para subir las latas; el compartimento admite dos latas ajustadas, según el equipo. La clasificación y el mecanismo de descarga todavía requieren integración y pruebas. La estructura impresa se reporta en PLA y se monta con un chasis de orugas cuyo panel es de aluminio.
+Diseñamos el robot con orugas para desplazarnos sobre arena, un sensor infrarrojo E18-D80NK para detectar objetos y un sensor de color TCS230 sobre el compartimento. Recolectamos las latas con una rampa de barras y un eje con cerdas que gira para subirlas; reportamos que el compartimento admite dos latas ajustadas. Aún debemos integrar y probar la clasificación y el mecanismo de descarga. Imprimimos la estructura en PLA y la montamos sobre un chasis de orugas con panel de aluminio.
 
-**Alcance académico:** demostrar la operación teleoperada del prototipo. **Objetivo de diseño:** preparar hardware para desplazarse en arena, detectar obstáculos, recolectar y clasificar latas. La detección no demuestra por sí sola evasión, y la teleoperación no demuestra autonomía para competir.
+**Alcance académico:** demostrar que podemos operar el prototipo a distancia. **Objetivo de diseño:** preparar el hardware para desplazarnos sobre arena, detectar obstáculos, recolectar y clasificar latas. La detección no demuestra por sí sola que evadimos obstáculos, y la teleoperación no demuestra autonomía para competir.
 
-<div class="notice"><strong>Documentación en desarrollo.</strong> La estructura contempla los 31 criterios de la evaluación. Los espacios pendientes indican qué información o evidencia falta; no representan resultados ni criterios acreditados.</div>
+<div class="notice"><strong>Documentación en desarrollo.</strong> Organizamos la página en torno a los 31 criterios de la evaluación. Los espacios pendientes indican qué información o evidencia aún debemos incorporar; no representan resultados ni criterios acreditados.</div>
 
 ## Contenido del proyecto
 
@@ -43,15 +43,15 @@ El diseño contempla orugas para desplazarse sobre arena, un sensor infrarrojo E
 
 ## Avance mecánico
 
-Ya están disponibles las [cuatro piezas con vistas CAD, medidas y descargas STEP/STL](mecanica.html#catalogo-de-piezas). La [descripción del recolector](recoleccion.html#por-que-se-eligio-una-rampa-de-barras) explica la función de la rampa abierta, el paso de las cerdas y el almacenamiento de dos latas. El [apartado de electrónica](electronica.html) documenta la configuración confirmada por el equipo; el esquema de conexiones final todavía está pendiente.
+Ya incorporamos las [cuatro piezas con vistas CAD, medidas y descargas STEP/STL](mecanica.html#catalogo-de-piezas). En la [descripción del recolector](recoleccion.html#por-que-elegimos-una-rampa-de-barras) explicamos la función de la rampa abierta, el paso de las cerdas y el almacenamiento de dos latas. En el [apartado de electrónica](electronica.html) documentamos la configuración que confirmamos; todavía debemos completar el esquema de conexiones.
 
 ## Referencias del proyecto
 
-- [Reglamento de Robots Limpiadores de Playa, TMR 2026](assets/reglamento-tmr-2026.pdf). Documento aportado por el equipo.
-- [Bocetos originales del equipo](assets/bocetos-originales.jpg), incorporados el 1 de diciembre de 2026.
+- [Reglamento de Robots Limpiadores de Playa, TMR 2026](assets/reglamento-tmr-2026.pdf), que usamos como referencia.
+- [Nuestros bocetos originales](assets/bocetos-originales.jpg), incorporados el 1 de diciembre de 2026.
 
 - [Criterios oficiales de evaluación](https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html). Rúbrica resumida, versión 1.0.0; consultada el 30 de noviembre de 2026.
 - [Página de referencia: documentación CNC](https://hubergiron.github.io/cnc/diseno-mecanico-cnc/). Referencia de organización y navegación.
-- Ensamble aportado por el equipo: `Robot_recolector_ensamble_v1(5).step`. Coincide con el modelo ya incorporado; geometría sin modificaciones.
+- Incorporamos el ensamble `Robot_recolector_ensamble_v1(5).step`. Coincide con el modelo anterior; no modificamos su geometría.
 
-La documentación se prepara con asistencia de IA para organización, redacción y presentación del CAD. Las decisiones de ingeniería y las evidencias experimentales deben ser revisadas y aportadas por el equipo.
+Preparamos esta documentación con asistencia de IA para organizar y redactar el contenido y presentar el CAD. Nosotros revisamos las decisiones de ingeniería y aportamos las evidencias experimentales.

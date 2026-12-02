@@ -2,19 +2,19 @@
 
 Base documental v0.1 para un proyecto de Integración Mecatrónica, alineada con los 31 criterios de la [rúbrica resumida](https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html).
 
-**En desarrollo:** contiene el CAD recibido, la configuración electrónica confirmada por el equipo, fotografías del prototipo y resultados iniciales comunicados en el reporte de integración. Firmware, mediciones de desempeño y cumplimiento de criterios quedan pendientes de completar. El repositorio remoto está creado; el sitio se publica desde `main`, carpeta `/docs`.
+**En desarrollo:** incorporamos el CAD que recibimos, la configuración electrónica que confirmamos, fotografías del prototipo y resultados iniciales de nuestro reporte de integración. Todavía debemos añadir el firmware, las mediciones de desempeño y la evidencia para acreditar los criterios. Creamos el repositorio remoto y publicamos el sitio desde `main`, carpeta `/docs`.
 
 ![Vista del CAD recibido](docs/assets/modelo-cad.png)
 
-## Datos del equipo y alcance · 02/12/2026
+## Nuestro equipo y alcance · 02/12/2026
 
 Emilio Acuña, Joel Riovalle y Alonso Cruz. Universidad Iberoamericana, Integración Mecatrónica. Docentes: Huber Giron y Janet Lopez.
 
-Una versión física con hardware orientado a la competencia: orugas, sensor infrarrojo E18-D80NK, recolección mediante rampa y eje con cerdas, y sensor TCS230 sobre el compartimento para clasificar latas. El compartimento admite dos latas ajustadas, según el equipo. La operación académica será teleoperada desde Arduino Bluetooth. El equipo confirma dos placas de desarrollo SuperMini ESP32-S3, dos motores de 12 V para las orugas, un motorreductor amarillo de 12 V para el recolector, dos drivers TB6612FNG, una batería Gens Ace LiPo 3S y un módulo XL4015. El diagrama V8 se conserva como referencia no validada para el pinout y la distribución eléctrica. Fecha de entrega: 2 de diciembre de 2026. Bocetos y reglamento disponibles en la página.
+Desarrollamos una versión física con hardware orientado a la competencia: orugas, sensor infrarrojo E18-D80NK, recolección mediante rampa y eje con cerdas, y sensor TCS230 sobre el compartimento para clasificar latas. Reportamos que en el compartimento caben dos latas ajustadas. Operaremos el robot a distancia desde Arduino Bluetooth para la entrega académica. Confirmamos que utilizamos dos placas SuperMini ESP32-S3, dos motores de 12 V para las orugas, un motorreductor amarillo de 12 V para el recolector, dos drivers TB6612FNG, una batería Gens Ace LiPo 3S y un módulo XL4015. Conservamos el diagrama V8 como referencia no validada para el pinout y la distribución eléctrica. Nuestra fecha de entrega es el 2 de diciembre de 2026; incorporamos los bocetos y el reglamento en la página.
 
-## Datos confirmados el 30/11/2026
+## Lo que confirmamos el 30/11/2026
 
-Repositorio elegido: `EmilioA12/robot-limpia-playas` . El eje recolector utiliza un motorreductor amarillo, aún sin especificaciones. Las latas se almacenan en un compartimento específico dentro de la carrocería. Pendientes las dimensiones, capacidad y evidencia de funcionamiento.
+Elegimos el repositorio `EmilioA12/robot-limpia-playas`. Accionamos el eje recolector con un motorreductor amarillo, cuyas especificaciones aún debemos completar. Almacenamos las latas en un compartimento dentro de la carrocería. En esa etapa todavía debíamos confirmar sus dimensiones, capacidad y evidencia de funcionamiento.
 
 ## Página del proyecto
 
@@ -22,13 +22,13 @@ Repositorio elegido: `EmilioA12/robot-limpia-playas` . El eje recolector utiliza
 
 ## Empezar
 
-La página está lista en `docs/`. Para verla:
+Preparamos la página en `docs/`. Para verla:
 
 ```bash
 python -m http.server 8000 --directory docs
 ```
 
-Abrir http://localhost:8000. Para publicar en GitHub, consultar [la guía](contenido/publicacion.md).
+Abrimos http://localhost:8000. Para publicar en GitHub, seguimos [nuestra guía](contenido/publicacion.md).
 
 ## Organización
 
@@ -53,20 +53,20 @@ python scripts/build_docs.py
 python scripts/check_links.py
 ```
 
-Editar Markdown y datos, reconstruir y subir también `docs/`. Ver [pendientes](contenido/bitacora.md). Los enlaces `.html` de los fuentes se resuelven en la página generada.
+Editamos el Markdown y los datos, reconstruimos el sitio y subimos también `docs/`. Revisamos nuestros [pendientes](contenido/bitacora.md). Los enlaces `.html` de las fuentes se resuelven en la página generada.
 
 ## Criterios y evidencias
 
-[Vista de evaluación](contenido/evaluacion.md) · [Matriz CSV](datos/matriz_evaluacion.csv). El borrador no asigna puntos por tener una sección creada; el cumplimiento exige evidencia completa y coherente con el prototipo físico.
+[Consultamos nuestra evaluación](contenido/evaluacion.md) y la [matriz CSV](datos/matriz_evaluacion.csv). No asignamos puntos por crear una sección; debemos presentar evidencia completa y coherente con el prototipo físico.
 
-## Autoría y licencia
+## Nuestra autoría y licencia
 
-Integrantes y licencia del proyecto: pendientes de confirmar. Asistencia de IA para estructura documental, inspección geométrica y herramientas del sitio; revisión y validación técnica a cargo del equipo. Dependencias de terceros conservan sus licencias.
+Ya identificamos a los integrantes; todavía debemos confirmar la licencia del proyecto. Usamos asistencia de IA para estructurar la documentación, inspeccionar la geometría y preparar las herramientas del sitio. Nosotros revisamos y validamos técnicamente el contenido. Respetamos las licencias de las dependencias de terceros.
 
 ## Actualizar el CAD
 
-La derivación opcional usa `cadquery==2.7.0`: ejecutar `python scripts/derive_cad.py` y luego `python scripts/build_docs.py`. Si cambia el STEP, revisar también la imagen, dimensiones, descripción y versión de los textos; el script no reescribe esas afirmaciones.
+Para derivar el CAD de forma opcional usamos `cadquery==2.7.0`: ejecutamos `python scripts/derive_cad.py` y luego `python scripts/build_docs.py`. Si cambiamos el STEP, también revisamos la imagen, las dimensiones, la descripción y la versión en los textos; el script no reescribe esas afirmaciones.
 
 ## Mecánica incorporada el 02/12/2026
 
-Cuatro pares STEP/STL disponibles en `docs/assets/piezas/`, junto con vistas CAD y reporte de inspección. Estructura PLA reportada. Alternativa documentada: ruedas grandes y anchas con garra. El ensamble general sigue representando un eje anterior; el eje individual recibido mide 200 mm.
+Incorporamos cuatro pares STEP/STL en `docs/assets/piezas/`, junto con vistas CAD y el reporte de inspección. Reportamos que fabricamos la estructura en PLA. También documentamos nuestra alternativa de ruedas grandes y anchas con garra. El ensamble general todavía representa un eje anterior; el eje individual que recibimos mide 200 mm.

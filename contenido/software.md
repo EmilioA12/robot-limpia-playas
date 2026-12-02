@@ -1,18 +1,18 @@
 # Programación e interfaz
 
-**Estado:** no se ha recibido código del robot. El modo académico confirmado es el control remoto desde la aplicación Arduino Bluetooth hacia las dos placas de desarrollo SuperMini ESP32-S3 reportadas por el equipo. El reparto funcional indicado es placa A para tracción y BLE, y placa B para sensores y motor recolector; falta comprobarlo contra el firmware, que aún no se ha recibido. El protocolo entre placas, los comandos y la implementación siguen pendientes.
+**Estado:** todavía no hemos incorporado el código del robot. En la entrega académica controlaremos a distancia las dos placas de desarrollo SuperMini ESP32-S3 desde la aplicación Arduino Bluetooth. Destinamos la placa A a la tracción y BLE, y la placa B a los sensores y el motor recolector; debemos comprobar este reparto contra el firmware cuando lo incorporemos. Aún debemos documentar el protocolo entre placas, los comandos y la implementación.
 
 ## Arquitectura por definir
 
-Documentar adquisición de entradas, interpretación de órdenes, control de movilidad, control de recolección, interfaz y manejo de fallas. Indicar qué funciones existen realmente en el código y qué estado o datos intercambian entre las placas.
+Documentaremos cómo adquirimos las entradas, interpretamos las órdenes, controlamos la movilidad y la recolección, usamos la interfaz y manejamos fallas. Indicaremos qué funciones implementamos realmente y qué estados o datos intercambiamos entre las placas.
 
-## Flujo funcional propuesto, pendiente de implementación
+## Flujo funcional que proponemos implementar
 
-Inicialización → comprobación de condiciones → espera de orden → ejecución del modo seleccionado → actualización de entradas y salidas. La orden de paro o una falla definida debe conducir al estado acordado por el equipo. El diagrama definitivo deberá corresponder al código entregado.
+Proponemos el siguiente flujo: inicialización → comprobación de condiciones → espera de orden → ejecución del modo seleccionado → actualización de entradas y salidas. Definiremos qué estado activaremos ante una orden de paro o una falla. Ajustaremos el diagrama definitivo para que corresponda al código que entreguemos.
 
 ## Interfaz y operación
 
-**Mando reportado:** aplicación Arduino Bluetooth y conexión Bluetooth con el controlador. **Modo de la entrega:** teleoperado. Pendientes: versión de la aplicación, tipo de enlace, comandos, capturas, emparejamiento y respuesta ante pérdida de comunicación. El manual final debe incluir encendido, conexión, maniobras, recolección, paro y apagado.
+**Mando que utilizamos:** aplicación Arduino Bluetooth y conexión Bluetooth con el controlador. **Modo de la entrega:** teleoperado. Aún debemos registrar la versión de la aplicación, el tipo de enlace, los comandos, las capturas, el emparejamiento y la respuesta ante una pérdida de comunicación. En el manual final incluiremos el encendido, la conexión, las maniobras, la recolección, el paro y el apagado.
 
 ## Código y dependencias del robot
 
@@ -27,4 +27,4 @@ Inicialización → comprobación de condiciones → espera de orden → ejecuci
 
 ## Alcance frente a la competencia
 
-El reglamento TMR requiere autonomía y prohíbe la comunicación externa durante la prueba. La demostración académica será remota; no se presenta como firmware autónomo. Falta definir la respuesta al sensor infrarrojo, la lectura del sensor de color situado sobre el compartimento, la comunicación de la clasificación y la descarga.
+Según el reglamento TMR, debemos desarrollar autonomía y evitar la comunicación externa durante la prueba. Nuestra demostración académica será remota; no la presentamos como firmware autónomo. Aún debemos definir la respuesta al sensor infrarrojo, la lectura del sensor de color sobre el compartimento, la comunicación de la clasificación y la descarga.

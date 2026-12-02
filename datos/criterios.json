@@ -184,24 +184,24 @@
     "criterio": "Diseño de tarjeta y archivos de fabricación",
     "peso": 4,
     "seccion": "electronica",
-    "estado": "Aún debemos validar este criterio",
-    "evidencia": "Aún debemos incorporar y verificar la evidencia completa para este criterio.",
+    "estado": "Preparamos dos diseños KiCad; aún debemos adaptarlos y generar archivos de fabricación",
+    "evidencia": "Preparamos diseños de PCB para tracción y recolección con esquemáticos, archivos de placa, listas de materiales y mapas de pines. Están basados en ESP32-C3 y aún debemos adaptarlos al ESP32-S3, verificar los diseños y generar los archivos de fabricación.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "",
-    "documentar": "Debemos incluir el diseño editable de la tarjeta que desarrollemos, sus archivos de fabricación y vistas de las pistas y componentes."
+    "enlace_evidencia": "electronica.html#disenos-de-pcb-que-no-alcanzamos-a-fabricar",
+    "documentar": "Debemos validar los diseños editables de nuestras tarjetas, adaptarlos a la placa de control real y generar los archivos de fabricación y vistas de pistas y componentes."
   },
   {
     "id": "B17",
     "criterio": "Manufactura y montaje electrónico",
     "peso": 3,
     "seccion": "electronica",
-    "estado": "Aún debemos validar este criterio",
-    "evidencia": "Aún debemos incorporar y verificar la evidencia completa para este criterio.",
+    "estado": "No alcanzamos a fabricar las PCBs",
+    "evidencia": "Preparamos los diseños, pero por falta de organización y tiempo no fabricamos ni montamos las placas; no contamos con evidencia de soldadura o pruebas de estas PCBs.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "",
-    "documentar": "Debemos fotografiar la fabricación y soldadura, el montaje de los componentes y las correcciones de la tarjeta."
+    "documentar": "Debemos fabricar y montar las PCBs y documentar con fotografías la manufactura, soldadura, montaje de componentes y correcciones."
   },
   {
     "id": "B18",

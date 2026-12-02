@@ -1,4 +1,6 @@
 id,criterio,descripcion,fecha,version_robot,version_firmware,archivo_o_url,responsable,verificado
+B16,B16,"Proyecto KiCad de PCB de tracción ESP32-C3 con esquemático, diseño PCB, BOM y mapa pin a pin; no fabricado ni validado",2026-12-02,propuesta C3 V8,no aplica,evidencias/Traccion_C3_V8.zip,equipo,"Diseño recibido; requiere adaptación y fabricación"
+B16,B16,"Proyecto KiCad de PCB de recolección ESP32-C3 con esquemático, diseño PCB, BOM y mapa pin a pin; no fabricado ni validado",2026-12-02,propuesta C3 V8,no aplica,evidencias/Recoleccion_C3_V8.zip,equipo,"Diseño recibido; requiere adaptación y fabricación"
 B25,B25,Foto del cableado instalado en la tolva; evidencia del montaje sin validar el pinout,2026-12-02,versión fotografiada,no registrado,evidencias/fotos-reporte/cableado-en-tolva.jpg,equipo,pendiente de contraste con montaje actual
 B26,B26,Fotograma de mando direccional de orugas en banco; el video original no fue recibido,2026-12-01,versión fotografiada,no registrado,evidencias/fotos-reporte/prueba-control-orugas.jpg,equipo,resultado reportado; falta video original
 B28,B28,Foto asociada a la prueba de captura de una lata hacia la tolva,2026-12-02,versión fotografiada,no registrado,evidencias/fotos-reporte/prueba-recoleccion-lata.jpg,equipo,resultado reportado; ciclo continuo pendiente

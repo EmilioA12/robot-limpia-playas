@@ -35,8 +35,8 @@ Organizamos esta página para cubrir los **31 criterios** de la rúbrica. La est
 | B13 | [Diagrama de bloques electrónico](electronica.html#B13) | 3 | Confirmamos los componentes; aún debemos completar el diagrama funcional |
 | B14 | [Lista de materiales electrónicos](electronica.html#B14) | 3 | Listamos los componentes principales; aún debemos completar detalles de motores y pasivos |
 | B15 | [Esquemático completo y editable](electronica.html#B15) | 4 | Aún debemos completar el esquemático final |
-| B16 | [Diseño de tarjeta y archivos de fabricación](electronica.html#B16) | 4 | Aún debemos validar este criterio |
-| B17 | [Manufactura y montaje electrónico](electronica.html#B17) | 3 | Aún debemos validar este criterio |
+| B16 | [Diseño de tarjeta y archivos de fabricación](electronica.html#B16) | 4 | Preparamos dos diseños KiCad; aún debemos adaptarlos y generar archivos de fabricación |
+| B17 | [Manufactura y montaje electrónico](electronica.html#B17) | 3 | No alcanzamos a fabricar las PCBs |
 | B18 | [Pruebas electrónicas por bloques](electronica.html#B18) | 3 | Aún debemos validar este criterio |
 
 ## Programación e interfaz

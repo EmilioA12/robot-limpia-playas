@@ -34,6 +34,8 @@ for src,name in [('cad/original/Robot_recolector_ensamble_v1.step','Robot_recole
 evidence_assets=assets/'evidencias';evidence_assets.mkdir(parents=True,exist_ok=True)
 for src,name in [
  ('evidencias/Integracion_y_Pruebas_Robot_Limpiaplayas.pdf','Integracion_y_Pruebas_Robot_Limpiaplayas.pdf'),
+ ('evidencias/Recoleccion_C3_V8.zip','Recoleccion_C3_V8.zip'),
+ ('evidencias/Traccion_C3_V8.zip','Traccion_C3_V8.zip'),
  ('evidencias/WhatsApp Image 2026-12-02 at 12.55.40 (1).jpeg','foto-montaje-compartimento.jpeg'),
  *[(f'evidencias/fotos-reporte/{name}',name) for name in [
   'cableado-en-tolva.jpg','ensamble-en-laboratorio.jpg','motor-y-eje-recolector.jpg',

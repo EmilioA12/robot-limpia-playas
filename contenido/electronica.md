@@ -51,6 +51,19 @@ Utilizamos resistencias y un transistor del circuito documentado. Resumimos en l
 
 Transcribimos estos valores como referencia del diagrama, no como resultado de inspeccionar la tarjeta fabricada. En el V8 también aparecen capacitores; no los incluimos como componentes confirmados porque aún no verificamos si están instalados.
 
+## Diseños de PCB que no alcanzamos a fabricar
+
+Antes de terminar el proyecto preparamos en KiCad dos propuestas de PCB para reemplazar las tarjetas perforadas: una para controlar los motores de las orugas y otra para leer los sensores y accionar el motorreductor del eje con cerdas. Por falta de organización y tiempo no alcanzamos a fabricar ni montar las placas; únicamente generamos los archivos de diseño.
+
+| Diseño | Función prevista | Archivos incluidos |
+|---|---|---|
+| [Tracción C3 V8](assets/evidencias/Traccion_C3_V8.zip) | Control de los motores izquierdo y derecho de las orugas mediante señales para un TB6612FNG | Proyecto KiCad (`.kicad_pro`), esquemático (`.kicad_sch`), diseño de PCB (`.kicad_pcb`), lista de materiales, mapa pin a pin y datos JSON |
+| [Recolección C3 V8](assets/evidencias/Recoleccion_C3_V8.zip) | Lectura prevista del E18-D80NK y TCS230, comunicación UART y control del motor del recolector mediante señales para un TB6612FNG | Proyecto KiCad (`.kicad_pro`), esquemático (`.kicad_sch`), diseño de PCB (`.kicad_pcb`), lista de materiales, mapa pin a pin y datos JSON |
+
+Estos archivos describen un diseño preliminar, no dos tarjetas terminadas. Los proyectos indican placas **ESP32-C3** y sus GPIO; nuestro hardware confirmado para el prototipo usa **SuperMini ESP32-S3**. Por eso no presentamos esos pinouts como conexiones verificadas ni afirmamos que las PCBs sean directamente compatibles con las placas instaladas. Antes de retomarlas debemos revisar el diseño para el controlador real, comprobar el esquemático y las huellas, y generar los archivos de fabricación que falten. En los ZIP no incluimos Gerber ni archivos de perforación, y no hicimos pruebas eléctricas de estas PCBs.
+
+Este trabajo quedó incompleto: alcanzamos a diseñar las placas, pero no a fabricarlas ni integrarlas al robot. Por lo tanto, el montaje físico documentado sigue usando tarjetas perforadas y cableado de prueba donde corresponde; los diseños KiCad son evidencia de trabajo realizado, no evidencia de funcionamiento de las PCBs.
+
 ## Estado de la documentación electrónica
 
 Conservamos el reporte fotográfico como evidencia de nuestro proceso de integración; en sus etiquetas aparecen componentes de una configuración anterior (ESP32-C3 y HW-064). No usamos esas imágenes para cambiar nuestra lista actual de componentes ni para validar el cableado de las placas S3.

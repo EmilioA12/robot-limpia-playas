@@ -18,7 +18,7 @@ Diseñar y fabricar una versión física de un robot limpia playas con hardware 
 - Transportar las latas en el compartimento interior del robot.
 - Identificar las latas negras mate y las negras con franja amarilla mediante el sensor TCS230 situado sobre el compartimento.
 - Dirigir cada tipo de lata al depósito rojo o verde, respectivamente; la integración de la clasificación y el mecanismo de descarga están pendientes.
-- Controlar la entrega escolar desde Arduino Bluetooth mediante Bluetooth. El equipo reporta dos placas SuperMini ESP32-S3, pero el diagrama V8 muestra ESP32-C3 HW-466AB; el modelo instalado debe verificarse antes de confirmar el pinout.
+- Controlar la entrega escolar desde Arduino Bluetooth mediante Bluetooth LE con las dos placas SuperMini ESP32-S3 reportadas por el equipo.
 - Registrar diseño, fabricación, conexiones, código y pruebas de la versión presentada.
 
 ## Alcance de la entrega
@@ -85,7 +85,7 @@ El equipo consideró **un coche con ruedas de gran diámetro y ancho, equipado c
 
 La justificación comunicada por el equipo se centra en la movilidad por orugas y en una rampa abierta que limite la superficie sólida que se enfrenta a la arena. Las cerdas pasan entre las barras y elevan las latas hacia el compartimento. No se dispone de medidas de costo, consumo, velocidad o desempeño que permitan afirmar superioridad cuantitativa sobre la alternativa con ruedas y garra.
 
-El **sensor infrarrojo E18-D80NK** se destina a detectar objetos. El **sensor TCS230**, colocado sobre el compartimento, se utilizará para identificar el tipo de lata y decidir el depósito de destino. Su calibración, la comunicación de la clasificación y la acción de descarga están por integrar. La entrega académica se controla por Bluetooth con Arduino Bluetooth; el modelo físico de las placas requiere confirmar la discrepancia entre la descripción del equipo (ESP32-S3) y el diagrama V8 (ESP32-C3).
+El **sensor infrarrojo E18-D80NK** se destina a detectar objetos. El **sensor TCS230**, colocado sobre el compartimento, se utilizará para identificar el tipo de lata y decidir el depósito de destino. Su calibración, la comunicación de la clasificación y la acción de descarga están por integrar. La entrega académica se controla desde Arduino Bluetooth mediante las placas SuperMini ESP32-S3 reportadas por el equipo.
 
 ## Referencias
 

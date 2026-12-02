@@ -1,20 +1,16 @@
 id,componente,numero_parte,cantidad,observaciones
-EL-01,Controlador SuperMini,ESP32-S3 reportado / ESP32-C3 HW-466AB en diagrama V8,2,Confirmar la variante en las placas físicas antes de fijar el pinout
-EL-02,Motor oruga,Referencia pendiente,2,12 V nominal; rango reportado 6–12 V; 170–350 rpm sin carga; 100 mA sin carga; 100 g
-EL-03,Motorreductor recolector,Amarillo,1,12 V reportados; V8 representa un motor TT de 3–6 V
+EL-01,Placa de desarrollo SuperMini,ESP32-S3,2,Wi-Fi 2.4 GHz; BLE 5.0; compatible con Arduino y MicroPython según especificación del equipo
+EL-02,Motor de tracción,Modelo pendiente,2,12 V nominal; rango 6–12 V; 170–350 rpm sin carga; corriente sin carga 100 mA; 100 g por motor
+EL-03,Motorreductor recolector,Amarillo; modelo pendiente,1,12 V reportados
 EL-04,Driver,TB6612FNG,2,Corriente de bloqueo de motores pendiente
-EL-05,Sensor infrarrojo,E18-D80NK,1,Referencia de imagen y V8
-EL-06,Sensor color,TCS230,1,Sobre compartimento
+EL-05,Sensor infrarrojo,E18-D80NK,1,Detección de objetos
+EL-06,Sensor de color,TCS230,1,Colocado sobre el compartimento
 EL-07,Batería,Gens Ace 3S1P XT60,1,3300 mAh; 11.1 V; 50C reportados
-EL-08,Step down,XL4015,1,Un módulo reportado; V8 dibuja dos DC/DC (5 V y 6 V); confirmar montaje y salidas
-EL-09,Transistor,2N3904,1,Q1 V8
-EL-10,Resistencia UART,220 ohm,2,Según diagrama V8; montaje pendiente de evidencia
-EL-11,Resistencia STBY y color,10 kohm,3,Según diagrama V8; montaje pendiente de evidencia
-EL-12,Resistencia base,47 kohm,1,Según diagrama V8; montaje pendiente de evidencia
-EL-13,Resistencia base GND,100 kohm,1,Según diagrama V8; montaje pendiente de evidencia
-EL-14,Resistencia IR,10 kohm 1%,1,Según diagrama V8; montaje pendiente de evidencia
-EL-15,Resistencia IR,100 kohm 1%,1,Según diagrama V8; montaje pendiente de evidencia
-EL-16,Resistencia IR,150 kohm 1%,1,Según diagrama V8; montaje pendiente de evidencia
-EL-17,Puente masa,0 ohm,2,Según diagrama V8; montaje pendiente de evidencia
-EL-18,Capacitor,470 uF >=10 V,2,Según diagrama V8; montaje pendiente de evidencia
-EL-19,Capacitor,100 nF,4,Según diagrama V8; montaje pendiente de evidencia
+EL-08,Módulo step-down,XL4015,1,Anunciado como 50 W y 5 A; tensión de salida y corriente bajo carga pendientes de medición
+EL-09,Transistor,Modelo reportado pendiente; V8 indica 2N3904,1,Confirmar referencia física
+EL-10,Resistencia,220 ohm,2,Valor y cantidad indicados en V8; confirmar montaje físico
+EL-11,Resistencia,10 kohm,4,Valores indicados en V8; confirmar montaje físico
+EL-12,Resistencia,47 kohm,1,Valor indicado en V8; confirmar montaje físico
+EL-13,Resistencia,100 kohm,2,Valores indicados en V8; confirmar montaje físico
+EL-14,Resistencia,150 kohm,1,Valor indicado en V8; confirmar montaje físico
+EL-15,Resistencia,0 ohm,2,Valores indicados en V8; confirmar montaje físico

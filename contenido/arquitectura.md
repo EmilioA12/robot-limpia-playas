@@ -2,7 +2,7 @@
 
 ## Organización funcional
 
-La arquitectura reúne las decisiones comunicadas por el equipo para una versión física teleoperada. El mando se enviará desde Arduino Bluetooth por Bluetooth al controlador de tracción. El equipo reporta dos placas SuperMini ESP32-S3; el diagrama V8, en cambio, identifica dos ESP32-C3 HW-466AB. Hasta confirmar el modelo físico, el pinout del diagrama no se considera definitivo.
+La arquitectura reúne las decisiones comunicadas por el equipo para una versión física teleoperada. El mando se enviará desde Arduino Bluetooth por Bluetooth LE al sistema de control. El equipo confirma dos placas de desarrollo SuperMini ESP32-S3. El diagrama V8 recibido no se utiliza para establecer el pinout del montaje.
 
 ![Diagrama funcional del robot teleoperado, con módulos confirmados y módulos pendientes](assets/arquitectura-funcional.svg)
 
@@ -12,15 +12,15 @@ El diagrama representa relaciones funcionales, no un esquemático eléctrico ni 
 
 | Subsistema | Función | Relación con el resto del robot | Estado documental |
 |---|---|---|---|
-| Operador e interfaz | Enviar órdenes desde Arduino Bluetooth | Enlace Bluetooth con el controlador de tracción | Aplicación indicada; versión, tipo de Bluetooth y comandos pendientes |
-| Procesamiento | Interpretar órdenes y coordinar las acciones | Dos placas reportadas; el V8 propone una para tracción/Bluetooth y otra para sensores/recolector, comunicadas por UART | Arquitectura del PDF; modelo físico y firmware por confirmar |
+| Operador e interfaz | Enviar órdenes desde Arduino Bluetooth | Enlace BLE 5.0 con el sistema de control | Aplicación indicada; versión y comandos pendientes |
+| Procesamiento | Interpretar órdenes y coordinar las acciones | Dos placas SuperMini ESP32-S3; asignación de tareas y comunicación entre placas por documentar | Modelo reportado; firmware y conexiones pendientes |
 | Movilidad | Desplazar el robot en arena | Dos motores de tracción, driver y orugas | Motores reportados; modelo exacto y pruebas pendientes |
 | Detección de obstáculos | Detectar objetos y apoyar la evasión | Sensor infrarrojo E18-D80NK hacia el sistema de control | Modelo reportado; ubicación, lógica de evasión y pruebas pendientes |
 | Recolección | Elevar las latas mediante cerdas y rampa | Motorreductor amarillo, eje transversal y rampa | Principio confirmado; especificaciones y pruebas pendientes |
 | Almacenamiento | Retener las latas durante el transporte | Compartimento interior de la carrocería | Ubicación confirmada; dos latas ajustadas según el equipo |
 | Clasificación de color | Distinguir las dos clases de latas | Sensor TCS230 reportado sobre el compartimento y decisión de destino | Modelo y posición reportados; calibración, integración y pruebas pendientes |
 | Descarga | Entregar las latas al depósito rojo o verde | Compartimento y mecanismo de entrega | Función requerida; mecanismo pendiente |
-| Alimentación | Suministrar energía a lógica y actuadores | Batería LiPo 3S y XL4015 reportados; el esquema de regulación debe aclararse | Componentes reportados; V8 y lista actual no coinciden en cantidad/salidas de convertidores |
+| Alimentación | Suministrar energía a lógica y actuadores | Batería LiPo 3S y un módulo XL4015 reportados | Componentes confirmados por el equipo; distribución, salida y mediciones pendientes |
 | Estructura | Soportar y unir los subsistemas | Base, carrocería, chasis, soportes y fijaciones | CAD y bocetos disponibles; montaje final pendiente |
 
 ## Flujo de material
@@ -35,11 +35,11 @@ En la entrega académica se utiliza mando remoto por Bluetooth. Falta precisar s
 
 | Interfaz | Información pendiente |
 |---|---|
-| Aplicación y placas | Arduino Bluetooth y placas SuperMini; discrepancia ESP32-S3 reportado frente a ESP32-C3 HW-466AB indicado en V8; falta confirmar variante, tipo de Bluetooth, emparejamiento y comandos |
-| Placas y motores | Drivers TB6612FNG reportados; falta confirmar modelo de motores, corrientes, señales y pinout físico |
+| Aplicación y placas | Arduino Bluetooth y dos placas SuperMini ESP32-S3 con BLE 5.0; faltan versión de la aplicación, emparejamiento y comandos |
+| Placas y motores | Dos drivers TB6612FNG reportados para los motores; faltan asignación de señales, pinout y verificación de corrientes |
 | Sensor infrarrojo y control | E18-D80NK reportado; confirmar montaje, señal y respuesta de evasión |
 | Identificación de color y decisión | TCS230 reportado sobre el compartimento; faltan distancia, soporte y calibración |
-| Alimentación y cargas | Batería Gens Ace 3S y XL4015 reportados; faltan salidas reales, corrientes, protecciones y distribución |
+| Alimentación y cargas | Batería Gens Ace 3S y un XL4015 reportados; faltan tensión de salida, corrientes, protecciones y distribución |
 | Compartimento y descarga | Accionamiento, geometría y procedimiento de vaciado |
 
 **B04:** arquitectura funcional documentada con los datos disponibles. **B13:** falta ajustar el diagrama electrónico para que represente los componentes y conexiones del montaje real.

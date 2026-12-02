@@ -3,7 +3,7 @@
 <body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html" aria-current="page">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 2 diciembre 2026</div></aside>
 <div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Arquitectura</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a href="#B04">B04</a></div><article><h1 id="arquitectura-general">Arquitectura general</h1>
 <h2 id="organizacion-funcional">Organización funcional</h2>
-<p>La arquitectura reúne las decisiones comunicadas por el equipo para una versión física teleoperada. El mando se enviará desde Arduino Bluetooth por Bluetooth al controlador de tracción. El equipo reporta dos placas SuperMini ESP32-S3; el diagrama V8, en cambio, identifica dos ESP32-C3 HW-466AB. Hasta confirmar el modelo físico, el pinout del diagrama no se considera definitivo.</p>
+<p>La arquitectura reúne las decisiones comunicadas por el equipo para una versión física teleoperada. El mando se enviará desde Arduino Bluetooth por Bluetooth LE al sistema de control. El equipo confirma dos placas de desarrollo SuperMini ESP32-S3. El diagrama V8 recibido no se utiliza para establecer el pinout del montaje.</p>
 <p><img alt="Diagrama funcional del robot teleoperado, con módulos confirmados y módulos pendientes" src="assets/arquitectura-funcional.svg" /></p>
 <p>El diagrama representa relaciones funcionales, no un esquemático eléctrico ni conexiones de pines. El equipo reporta un sensor de color TCS230 sobre el compartimento. La descarga de las latas sigue por definir.</p>
 <h2 id="subsistemas-e-interfaces">Subsistemas e interfaces</h2>
@@ -20,14 +20,14 @@
 <tr>
 <td>Operador e interfaz</td>
 <td>Enviar órdenes desde Arduino Bluetooth</td>
-<td>Enlace Bluetooth con el controlador de tracción</td>
-<td>Aplicación indicada; versión, tipo de Bluetooth y comandos pendientes</td>
+<td>Enlace BLE 5.0 con el sistema de control</td>
+<td>Aplicación indicada; versión y comandos pendientes</td>
 </tr>
 <tr>
 <td>Procesamiento</td>
 <td>Interpretar órdenes y coordinar las acciones</td>
-<td>Dos placas reportadas; el V8 propone una para tracción/Bluetooth y otra para sensores/recolector, comunicadas por UART</td>
-<td>Arquitectura del PDF; modelo físico y firmware por confirmar</td>
+<td>Dos placas SuperMini ESP32-S3; asignación de tareas y comunicación entre placas por documentar</td>
+<td>Modelo reportado; firmware y conexiones pendientes</td>
 </tr>
 <tr>
 <td>Movilidad</td>
@@ -68,8 +68,8 @@
 <tr>
 <td>Alimentación</td>
 <td>Suministrar energía a lógica y actuadores</td>
-<td>Batería LiPo 3S y XL4015 reportados; el esquema de regulación debe aclararse</td>
-<td>Componentes reportados; V8 y lista actual no coinciden en cantidad/salidas de convertidores</td>
+<td>Batería LiPo 3S y un módulo XL4015 reportados</td>
+<td>Componentes confirmados por el equipo; distribución, salida y mediciones pendientes</td>
 </tr>
 <tr>
 <td>Estructura</td>
@@ -94,11 +94,11 @@
 <tbody>
 <tr>
 <td>Aplicación y placas</td>
-<td>Arduino Bluetooth y placas SuperMini; discrepancia ESP32-S3 reportado frente a ESP32-C3 HW-466AB indicado en V8; falta confirmar variante, tipo de Bluetooth, emparejamiento y comandos</td>
+<td>Arduino Bluetooth y dos placas SuperMini ESP32-S3 con BLE 5.0; faltan versión de la aplicación, emparejamiento y comandos</td>
 </tr>
 <tr>
 <td>Placas y motores</td>
-<td>Drivers TB6612FNG reportados; falta confirmar modelo de motores, corrientes, señales y pinout físico</td>
+<td>Dos drivers TB6612FNG reportados para los motores; faltan asignación de señales, pinout y verificación de corrientes</td>
 </tr>
 <tr>
 <td>Sensor infrarrojo y control</td>
@@ -110,7 +110,7 @@
 </tr>
 <tr>
 <td>Alimentación y cargas</td>
-<td>Batería Gens Ace 3S y XL4015 reportados; faltan salidas reales, corrientes, protecciones y distribución</td>
+<td>Batería Gens Ace 3S y un XL4015 reportados; faltan tensión de salida, corrientes, protecciones y distribución</td>
 </tr>
 <tr>
 <td>Compartimento y descarga</td>

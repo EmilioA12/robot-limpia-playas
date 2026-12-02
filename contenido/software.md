@@ -1,6 +1,6 @@
 # Programación e interfaz
 
-**Estado:** no se ha recibido código del robot. El modo académico confirmado es el control remoto desde la aplicación Arduino Bluetooth. El equipo reporta dos placas SuperMini ESP32-S3, pero el diagrama V8 identifica ESP32-C3 HW-466AB; falta confirmar la variante física y el protocolo Bluetooth antes de documentar el pinout o el firmware.
+**Estado:** no se ha recibido código del robot. El modo académico confirmado es el control remoto desde la aplicación Arduino Bluetooth hacia las dos placas de desarrollo SuperMini ESP32-S3 reportadas por el equipo. La asignación de tareas entre placas, los comandos y el firmware siguen pendientes.
 
 ## Arquitectura por definir
 
@@ -18,7 +18,7 @@ Inicialización → comprobación de condiciones → espera de orden → ejecuci
 
 | Campo | Estado |
 |---|---|
-| Plataforma y placa | Dos SuperMini ESP32-S3 reportadas; el diagrama V8 indica ESP32-C3 HW-466AB |
+| Plataforma y placa | Dos placas SuperMini ESP32-S3; comunicación BLE 5.0 reportada |
 | IDE / compilador y versión | Pendiente |
 | Bibliotecas, versiones y función | Pendiente |
 | Funciones y archivos principales | Pendiente |

@@ -36,7 +36,7 @@
 - Integrantes: Emilio Acuña, Joel Riovalle y Alonso Cruz; Universidad Iberoamericana.
 - Materia: Integración Mecatrónica. Docentes: Huber Giron y Janet Lopez.
 - Fecha comunicada inicialmente como 12/2/2026; confirmada el 02/12 como 2 de diciembre de 2026.
-- En la comunicación inicial se indicó control por Bluetooth y una placa mini ESP32. La configuración reportada el 02/12 y su discrepancia con el diagrama V8 se documentan en la sección de electrónica.
+- En la comunicación inicial se indicó control por Bluetooth y una placa mini ESP32. El 02/12 el equipo confirmó que utiliza dos placas SuperMini ESP32-S3; esta especificación actualiza la nota inicial.
 - Se documentaron orugas, sensor infrarrojo para objetos y elevación de latas por rampa y cerdas.
 - Se incorporaron los bocetos originales y el reglamento aportados.
 - En esa fecha, el modelo del sensor de color, la descarga y la detección del borde seguían por especificar; el equipo reportó después el TCS230, pero la descarga y detección del borde siguen pendientes.
@@ -55,4 +55,4 @@
 
 ## Electrónica recibida — 2 de diciembre de 2026
 
-El equipo reporta dos placas SuperMini ESP32-S3, dos motores de tracción, un motorreductor amarillo de 12 V, dos TB6612FNG, sensores E18-D80NK y TCS230, batería LiPo Gens Ace 3S y un XL4015. El PDF V8 identifica las placas como ESP32-C3 HW-466AB y muestra un motor TT de 3–6 V con dos convertidores DC/DC. Las diferencias se mantienen explícitas hasta confirmar las placas y el cableado físicos.
+El equipo confirma dos placas SuperMini ESP32-S3, dos motores de tracción de 12 V, un motorreductor amarillo de 12 V, dos drivers TB6612FNG, sensores E18-D80NK y TCS230, una batería Gens Ace LiPo 3S y un módulo XL4015. El diagrama V8 se conserva como referencia no validada para el pinout y la distribución eléctrica; la lista confirmada del equipo es la fuente de la configuración documentada.

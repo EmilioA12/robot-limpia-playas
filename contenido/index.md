@@ -8,7 +8,7 @@
 
 ## Acerca del proyecto
 
-El proyecto desarrolla hardware para una tarea de recolección y separación de latas en arena. Para la entrega académica, el robot se operará **a distancia mediante Bluetooth** desde la aplicación Arduino Bluetooth. El equipo reporta dos placas SuperMini ESP32-S3; sin embargo, el diagrama V8 identifica las placas como ESP32-C3 HW-466AB. El modelo físico queda pendiente de confirmar antes de fijar el pinout del sistema.
+El proyecto desarrolla hardware para recolectar y separar latas en arena. Para la entrega académica, el robot se operará **a distancia mediante Bluetooth** desde la aplicación Arduino Bluetooth. El equipo confirma el uso de dos placas de desarrollo SuperMini ESP32-S3. El diagrama V8 recibido no se toma como referencia definitiva para identificar los componentes ni el pinout.
 
 El diseño contempla orugas para desplazarse sobre arena, un sensor infrarrojo E18-D80NK para detectar objetos y un sensor de color TCS230 sobre el compartimento. La recolección se realiza con una rampa de barras y un eje con cerdas que gira para subir las latas; el compartimento admite dos latas ajustadas, según el equipo. La clasificación y el mecanismo de descarga todavía requieren integración y pruebas. La estructura impresa se reporta en PLA y se monta con un chasis de orugas cuyo panel es de aluminio.
 
@@ -43,7 +43,7 @@ El diseño contempla orugas para desplazarse sobre arena, un sensor infrarrojo E
 
 ## Avance mecánico
 
-Ya están disponibles las [cuatro piezas con vistas CAD, medidas y descargas STEP/STL](mecanica.html#catalogo-de-piezas). La [descripción del recolector](recoleccion.html#por-que-se-eligio-una-rampa-de-barras) explica la función de la rampa abierta, el paso de las cerdas y el almacenamiento de dos latas. El [apartado de electrónica](electronica.html) distingue el hardware reportado por el equipo de las diferencias que aún deben resolverse con el diagrama V8.
+Ya están disponibles las [cuatro piezas con vistas CAD, medidas y descargas STEP/STL](mecanica.html#catalogo-de-piezas). La [descripción del recolector](recoleccion.html#por-que-se-eligio-una-rampa-de-barras) explica la función de la rampa abierta, el paso de las cerdas y el almacenamiento de dos latas. El [apartado de electrónica](electronica.html) documenta la configuración confirmada por el equipo; el esquema de conexiones final todavía está pendiente.
 
 ## Referencias del proyecto
 

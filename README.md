@@ -10,7 +10,7 @@ Base documental v0.1 para un proyecto de Integración Mecatrónica, alineada con
 
 Emilio Acuña, Joel Riovalle y Alonso Cruz. Universidad Iberoamericana, Integración Mecatrónica. Docentes: Huber Giron y Janet Lopez.
 
-Una versión física con hardware orientado a la competencia: orugas, sensor infrarrojo E18-D80NK, recolección mediante rampa y eje con cerdas, y sensor TCS230 sobre el compartimento para clasificar latas. El compartimento admite dos latas ajustadas, según el equipo. La operación académica será teleoperada desde Arduino Bluetooth. Se reportan dos placas SuperMini ESP32-S3, pero el diagrama V8 identifica ESP32-C3 HW-466AB; falta confirmar la variante física antes de fijar el pinout. Fecha de entrega: 2 de diciembre de 2026. Bocetos y reglamento disponibles en la página.
+Una versión física con hardware orientado a la competencia: orugas, sensor infrarrojo E18-D80NK, recolección mediante rampa y eje con cerdas, y sensor TCS230 sobre el compartimento para clasificar latas. El compartimento admite dos latas ajustadas, según el equipo. La operación académica será teleoperada desde Arduino Bluetooth. El equipo confirma dos placas de desarrollo SuperMini ESP32-S3, dos motores de 12 V para las orugas, un motorreductor amarillo de 12 V para el recolector, dos drivers TB6612FNG, una batería Gens Ace LiPo 3S y un módulo XL4015. El diagrama V8 se conserva como referencia no validada para el pinout y la distribución eléctrica. Fecha de entrega: 2 de diciembre de 2026. Bocetos y reglamento disponibles en la página.
 
 ## Datos confirmados el 30/11/2026
 

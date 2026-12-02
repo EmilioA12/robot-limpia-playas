@@ -24,7 +24,7 @@ Los motores de tracción se especifican con corriente **sin carga**. Ese valor n
 
 ## Función de los controladores y sensores
 
-Las dos placas ESP32-S3 reciben las señales de control y procesan las entradas de los sensores; la asignación de tareas entre ellas y su comunicación todavía no se ha documentado. La aplicación Arduino Bluetooth se utilizará para el control remoto del prototipo mediante BLE.
+De acuerdo con el reparto funcional indicado en el diagrama V8, la **placa A** se encarga de la tracción y del enlace BLE con la aplicación Arduino Bluetooth; la **placa B** procesa el sensor infrarrojo y el TCS230, y controla el motor del recolector. Este reparto describe funciones, no un pinout verificado. El diagrama y las fotos del reporte mencionan ESP32-C3, mientras que el equipo confirma que el montaje actual usa dos SuperMini ESP32-S3. Por esa diferencia no se trasladan los GPIO ni la conexión entre placas del V8: falta documentar el cableado real de las S3.
 
 Los módulos TB6612FNG son puentes H para accionar motores: uno controla los dos motores de las orugas y el otro el motorreductor del eje recolector. Los sensores no se conectan a las salidas de potencia del puente H; sus señales deben llegar a entradas de las placas ESP32-S3, con adaptación de nivel cuando corresponda.
 
@@ -33,7 +33,7 @@ Los módulos TB6612FNG son puentes H para accionar motores: uno controla los dos
 
 ## Alimentación
 
-El equipo confirma una batería LiPo 3S1P de 11.1 V nominales y un módulo XL4015. La conexión de la batería, las tensiones distribuidas a las placas, sensores y motores, y el ajuste real de salida del regulador deben reflejarse en el esquema definitivo. La capacidad anunciada de 5 A no sustituye una medición de corriente en el prototipo.
+El equipo confirma una batería LiPo 3S1P de 11.1 V nominales y un módulo XL4015. La conexión de la batería, las tensiones distribuidas a las placas, sensores y motores, y el ajuste real de salida del regulador deben reflejarse en el esquema definitivo. La capacidad anunciada de 5 A no sustituye una medición de corriente en el prototipo. El PDF de integración describe un HW-064 ajustado a 5 V; esa referencia no corresponde al XL4015 que el equipo confirmó y no se usa como especificación del montaje actual.
 
 ## Resistencias y transistor
 
@@ -52,6 +52,8 @@ El equipo indica que utiliza resistencias y un transistor del circuito documenta
 Estos valores se transcriben como referencia del diagrama, no como una inspección de la tarjeta fabricada. El V8 también muestra capacitores; no se incluyen como componentes confirmados porque el equipo aún no indicó si están instalados.
 
 ## Estado de la documentación electrónica
+
+El reporte fotográfico se conserva como evidencia del proceso de integración, pero sus etiquetas identifican componentes de una configuración anterior (ESP32-C3 y HW-064). No se emplean esas imágenes para cambiar la lista actual de componentes ni para validar el cableado de las placas S3.
 
 Para cerrar los criterios de evaluación de electrónica se necesita:
 

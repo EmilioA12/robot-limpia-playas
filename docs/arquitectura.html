@@ -3,7 +3,7 @@
 <body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html" aria-current="page">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 2 diciembre 2026</div></aside>
 <div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Arquitectura</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a href="#B04">B04</a></div><article><h1 id="arquitectura-general">Arquitectura general</h1>
 <h2 id="organizacion-funcional">Organización funcional</h2>
-<p>La arquitectura reúne las decisiones comunicadas por el equipo para una versión física teleoperada. El mando se enviará desde Arduino Bluetooth por Bluetooth LE al sistema de control. El equipo confirma dos placas de desarrollo SuperMini ESP32-S3. El diagrama V8 recibido no se utiliza para establecer el pinout del montaje.</p>
+<p>La arquitectura reúne las decisiones comunicadas por el equipo para una versión física teleoperada. El mando se enviará desde Arduino Bluetooth por Bluetooth LE al sistema de control. El equipo confirma dos placas de desarrollo SuperMini ESP32-S3. Según el reparto funcional indicado en el diagrama V8, la placa A atenderá la tracción y BLE; la placa B atenderá los sensores y el motor del recolector. Esta distribución no valida el cableado ni los pines del diagrama, que se documentarán para las placas S3 instaladas.</p>
 <p><img alt="Diagrama funcional del robot teleoperado, con módulos confirmados y módulos pendientes" src="assets/arquitectura-funcional.svg" /></p>
 <p>El diagrama representa relaciones funcionales, no un esquemático eléctrico ni conexiones de pines. El equipo reporta un sensor de color TCS230 sobre el compartimento. La descarga de las latas sigue por definir.</p>
 <h2 id="subsistemas-e-interfaces">Subsistemas e interfaces</h2>
@@ -26,8 +26,8 @@
 <tr>
 <td>Procesamiento</td>
 <td>Interpretar órdenes y coordinar las acciones</td>
-<td>Dos placas SuperMini ESP32-S3; asignación de tareas y comunicación entre placas por documentar</td>
-<td>Modelo reportado; firmware y conexiones pendientes</td>
+<td>Placa A: tracción y BLE. Placa B: sensores y motor recolector. Comunicación entre placas por documentar</td>
+<td>Reparto funcional reportado; firmware, protocolo y conexiones pendientes</td>
 </tr>
 <tr>
 <td>Movilidad</td>

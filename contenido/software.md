@@ -1,10 +1,10 @@
 # Programación e interfaz
 
-**Estado:** no se ha recibido código del robot. El modo académico confirmado es el control remoto desde la aplicación Arduino Bluetooth hacia las dos placas de desarrollo SuperMini ESP32-S3 reportadas por el equipo. La asignación de tareas entre placas, los comandos y el firmware siguen pendientes.
+**Estado:** no se ha recibido código del robot. El modo académico confirmado es el control remoto desde la aplicación Arduino Bluetooth hacia las dos placas de desarrollo SuperMini ESP32-S3 reportadas por el equipo. El reparto funcional indicado es placa A para tracción y BLE, y placa B para sensores y motor recolector; falta comprobarlo contra el firmware, que aún no se ha recibido. El protocolo entre placas, los comandos y la implementación siguen pendientes.
 
 ## Arquitectura por definir
 
-Documentar adquisición de entradas, interpretación de órdenes, control de movilidad, control de recolección, interfaz y manejo de fallas. Indicar qué funciones existen realmente y qué estado o datos intercambian.
+Documentar adquisición de entradas, interpretación de órdenes, control de movilidad, control de recolección, interfaz y manejo de fallas. Indicar qué funciones existen realmente en el código y qué estado o datos intercambian entre las placas.
 
 ## Flujo funcional propuesto, pendiente de implementación
 

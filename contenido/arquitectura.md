@@ -2,7 +2,7 @@
 
 ## Organización funcional
 
-La arquitectura reúne las decisiones comunicadas por el equipo para una versión física teleoperada. El mando se enviará desde Arduino Bluetooth por Bluetooth LE al sistema de control. El equipo confirma dos placas de desarrollo SuperMini ESP32-S3. El diagrama V8 recibido no se utiliza para establecer el pinout del montaje.
+La arquitectura reúne las decisiones comunicadas por el equipo para una versión física teleoperada. El mando se enviará desde Arduino Bluetooth por Bluetooth LE al sistema de control. El equipo confirma dos placas de desarrollo SuperMini ESP32-S3. Según el reparto funcional indicado en el diagrama V8, la placa A atenderá la tracción y BLE; la placa B atenderá los sensores y el motor del recolector. Esta distribución no valida el cableado ni los pines del diagrama, que se documentarán para las placas S3 instaladas.
 
 ![Diagrama funcional del robot teleoperado, con módulos confirmados y módulos pendientes](assets/arquitectura-funcional.svg)
 
@@ -13,7 +13,7 @@ El diagrama representa relaciones funcionales, no un esquemático eléctrico ni 
 | Subsistema | Función | Relación con el resto del robot | Estado documental |
 |---|---|---|---|
 | Operador e interfaz | Enviar órdenes desde Arduino Bluetooth | Enlace BLE 5.0 con el sistema de control | Aplicación indicada; versión y comandos pendientes |
-| Procesamiento | Interpretar órdenes y coordinar las acciones | Dos placas SuperMini ESP32-S3; asignación de tareas y comunicación entre placas por documentar | Modelo reportado; firmware y conexiones pendientes |
+| Procesamiento | Interpretar órdenes y coordinar las acciones | Placa A: tracción y BLE. Placa B: sensores y motor recolector. Comunicación entre placas por documentar | Reparto funcional reportado; firmware, protocolo y conexiones pendientes |
 | Movilidad | Desplazar el robot en arena | Dos motores de tracción, driver y orugas | Motores reportados; modelo exacto y pruebas pendientes |
 | Detección de obstáculos | Detectar objetos y apoyar la evasión | Sensor infrarrojo E18-D80NK hacia el sistema de control | Modelo reportado; ubicación, lógica de evasión y pruebas pendientes |
 | Recolección | Elevar las latas mediante cerdas y rampa | Motorreductor amarillo, eje transversal y rampa | Principio confirmado; especificaciones y pruebas pendientes |

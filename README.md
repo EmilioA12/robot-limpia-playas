@@ -2,7 +2,7 @@
 
 Base documental v0.1 para un proyecto de Integración Mecatrónica, alineada con los 31 criterios de la [rúbrica resumida](https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html).
 
-**En desarrollo:** contiene el CAD recibido y documentación inicial. Electrónica, firmware, fabricación, resultados y cumplimiento de criterios quedan pendientes de confirmación. El repositorio remoto está creado; el sitio se publica desde `main`, carpeta `/docs`.
+**En desarrollo:** contiene el CAD recibido, la configuración electrónica confirmada por el equipo, fotografías del prototipo y resultados iniciales comunicados en el reporte de integración. Firmware, mediciones de desempeño y cumplimiento de criterios quedan pendientes de completar. El repositorio remoto está creado; el sitio se publica desde `main`, carpeta `/docs`.
 
 ![Vista del CAD recibido](docs/assets/modelo-cad.png)
 

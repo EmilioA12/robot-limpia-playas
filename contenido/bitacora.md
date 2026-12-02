@@ -6,7 +6,7 @@
 - Se recibió un ensamble STEP y se conservaron sus bytes originales.
 - Se inspeccionaron unidad, número de sólidos y extensiones geométricas.
 - Se prepararon documentación, visor, matriz y formatos de registro.
-- No se han recibido resultados, fotos del robot construido ni código.
+- El reporte de integración incluye resultados de banco y fotos del prototipo; las mediciones de desempeño y el código siguen pendientes.
 
 ## 30/11/2026 · Actualización de especificaciones
 
@@ -56,3 +56,9 @@
 ## Electrónica recibida — 2 de diciembre de 2026
 
 El equipo confirma dos placas SuperMini ESP32-S3, dos motores de tracción de 12 V, un motorreductor amarillo de 12 V, dos drivers TB6612FNG, sensores E18-D80NK y TCS230, una batería Gens Ace LiPo 3S y un módulo XL4015. El diagrama V8 se conserva como referencia no validada para el pinout y la distribución eléctrica; la lista confirmada del equipo es la fuente de la configuración documentada.
+
+## Reporte de integración recibido — 2 de diciembre de 2026
+
+- Se incorporaron fotos y cuatro resultados reportados: una prueba fallida de desplazamiento en arena, un ajuste de cerdas tras una captura fallida, control direccional en banco y captura de una lata hacia la tolva.
+- El reporte también contiene referencias históricas que contradicen la lista vigente del equipo: ESP32-C3, regulador HW-064, PETG y dos motorreductores de rodillo. Se conservaron las imágenes como evidencia de proceso, sin usarlas para corregir la configuración confirmada de ESP32-S3, XL4015, PLA y un motor recolector.
+- Continúan pendientes el video continuo del ciclo, la clasificación probada, la descarga a depósitos y las mediciones de velocidad, autonomía y consumo.

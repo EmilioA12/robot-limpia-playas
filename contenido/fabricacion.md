@@ -4,7 +4,7 @@
 
 El equipo informa que la estructura propia del robot se fabricó en **PLA mediante impresión 3D**. Se entregaron cuatro pares STEP/STL: carrocería, base hueca, rampa y eje. El panel del chasis comercial de orugas se describe por separado como aluminio de 2 mm.
 
-Las vistas de las piezas y sus descargas están en el [catálogo mecánico](mecanica.html#catalogo-de-piezas). Las imágenes disponibles son representaciones CAD; aún no se han recibido fotografías reales de estas piezas impresas.
+Las vistas de las piezas y sus descargas están en el [catálogo mecánico](mecanica.html#catalogo-de-piezas). También se recibieron fotografías del robot ensamblado y del mecanismo en laboratorio; no son fotografías individuales de cada pieza impresa, por lo que las vistas CAD siguen siendo la referencia identificada de cada componente.
 
 ## Registro por pieza
 

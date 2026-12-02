@@ -54,10 +54,10 @@ Los **31 criterios** de la rúbrica cuentan con un apartado en esta página. La 
 
 | Criterio | Apartado | Peso | Evidencia |
 |---|---|---|---|
-| B25 | [Integración física de subsistemas](pruebas.html#B25) | 3 | Pendiente de validación |
-| B26 | [Integración entre electrónica y software](pruebas.html#B26) | 3 | Pendiente de validación |
-| B27 | [Pruebas de los modos de operación requeridos](pruebas.html#B27) | 4 | Pendiente de validación |
-| B28 | [Prueba funcional completa](pruebas.html#B28) | 3 | Pendiente de validación |
+| B25 | [Integración física de subsistemas](pruebas.html#B25) | 3 | Fotos parciales disponibles; integración completa pendiente |
+| B26 | [Integración entre electrónica y software](pruebas.html#B26) | 3 | Pruebas parciales reportadas; integración completa pendiente |
+| B27 | [Pruebas de los modos de operación requeridos](pruebas.html#B27) | 4 | Control remoto reportado; modos adicionales pendientes |
+| B28 | [Prueba funcional completa](pruebas.html#B28) | 3 | Captura aislada reportada; prueba funcional completa pendiente |
 | B29 | [Comparación de las versiones fabricadas](pruebas.html#B29) | 3 | Pendiente de validación |
 
 ## Conclusiones y entrega

@@ -292,11 +292,11 @@
     "criterio": "Integración física de subsistemas",
     "peso": 3,
     "seccion": "pruebas",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Fotos parciales disponibles; integración completa pendiente",
+    "evidencia": "Hay fotos del prototipo y cableado en la tolva; falta identificar conexiones y documentar la batería instalada.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "",
+    "enlace_evidencia": "pruebas.html#fotografias-del-reporte",
     "documentar": "Fotos del montaje de batería, tarjeta, drivers y cableado en la carrocería, con identificación de conexiones."
   },
   {
@@ -304,11 +304,11 @@
     "criterio": "Integración entre electrónica y software",
     "peso": 3,
     "seccion": "pruebas",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Pruebas parciales reportadas; integración completa pendiente",
+    "evidencia": "El reporte comunica control direccional en banco y captura de una lata; faltan los videos originales, código y evidencia de las demás acciones.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "",
+    "enlace_evidencia": "pruebas.html#resultados-reportados",
     "documentar": "Pruebas que vinculen cada comando o entrada con la salida eléctrica y la acción del robot."
   },
   {
@@ -316,11 +316,11 @@
     "criterio": "Pruebas de los modos de operación requeridos",
     "peso": 4,
     "seccion": "pruebas",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Control remoto reportado; modos adicionales pendientes",
+    "evidencia": "Se reporta el mando direccional por aplicación; no se recibieron los videos ni pruebas de los demás modos.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "",
+    "enlace_evidencia": "pruebas.html#resultados-reportados",
     "documentar": "Demostración de todos los modos exigidos por el curso, con configuración, secuencia y resultado."
   },
   {
@@ -328,11 +328,11 @@
     "criterio": "Prueba funcional completa",
     "peso": 3,
     "seccion": "pruebas",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Captura aislada reportada; prueba funcional completa pendiente",
+    "evidencia": "Se reporta captura de una lata hacia la tolva; falta un video continuo que muestre recorrido, captura y almacenamiento.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "",
+    "enlace_evidencia": "pruebas.html#resultados-reportados",
     "documentar": "Video y datos de una secuencia completa: recorrido, recolección y almacenamiento de latas."
   },
   {

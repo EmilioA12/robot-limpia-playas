@@ -32,7 +32,7 @@ El diseño contempla orugas para desplazarse sobre arena, un sensor infrarrojo E
 | Información | Dato |
 |---|---|
 | Proyecto | Robot limpia playas |
-| Integrantes | Emilio Acuña, Joel Riovalle |
+| Integrantes | Emilio Acuña, Joel Riovalle y Alonso Cruz |
 | Institución | Universidad Iberoamericana |
 | Asignatura | Integración Mecatrónica |
 | Docentes | Huber Giron y Janet Lopez |

@@ -6,6 +6,8 @@ La recolección utiliza una **rampa de barras separadas** y un **eje situado sob
 
 El equipo describe cada elemento recolector como la **unión de dos cerdas de una escoba convencional**. Falta registrar su longitud final, cuántos conjuntos se instalaron, cómo se unieron y cómo se sujetaron al eje. El motorreductor se reporta como amarillo y de 12 V; su modelo, velocidad y par siguen pendientes.
 
+<figure class="cover"><img src="assets/evidencias/prueba-recoleccion-lata.jpg" alt="Robot con una lata colocada sobre la rampa y frente al compartimento" loading="lazy"><figcaption>Fotografía incluida en el reporte del 2 de diciembre de 2026, asociada al ensayo de captura de una lata. El resultado informado fue el traslado de una lata hacia la tolva; no demuestra por sí sola el ciclo completo de desplazamiento, almacenamiento y descarga.</figcaption></figure>
+
 ## Por qué se eligió una rampa de barras
 
 La rampa se diseñó abierta para **limitar la superficie sólida que se enfrenta a la arena**. Frente a una placa continua, los espacios entre barras ofrecen pasos por los que puede desplazarse parte del material cuando el robot encuentra una irregularidad o un montículo. La intención del equipo es reducir el efecto de pala: evitar que una superficie frontal amplia acumule o empuje toda la arena que encuentra.

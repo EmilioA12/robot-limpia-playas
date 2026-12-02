@@ -6,6 +6,12 @@ El equipo reporta una **estructura fabricada mediante impresión 3D en PLA**. En
 
 El robot integra una rampa de seis barras, un eje con cerdas de escoba y un compartimento interior. El equipo indica que este compartimento admite **dos latas ajustadas** y que el sensor de color se sitúa encima de él. Las tolerancias reales y la retención se verificarán en el prototipo.
 
+## Fotografías del prototipo
+
+<figure class="cover"><img src="assets/evidencias/ensamble-en-laboratorio.jpg" alt="Prototipo con carrocería, orugas y rampa recolectora en el laboratorio" loading="lazy"><figcaption>Prototipo integrado fotografiado en laboratorio. La imagen documenta la disposición general; no sustituye las cotas CAD ni una prueba de movilidad.</figcaption></figure>
+
+<figure class="cover"><img src="assets/evidencias/foto-montaje-compartimento.jpeg" alt="Vista interior del compartimento, cableado y motorreductor amarillo" loading="lazy"><figcaption>Fotografía del montaje recibida el 2 de diciembre de 2026. Se aprecia el compartimento, las orugas, cableado y motorreductor amarillo; no se infieren conexiones ni referencias electrónicas a partir de la imagen.</figcaption></figure>
+
 ## Piezas y dimensiones del CAD
 
 Las medidas siguientes se obtuvieron al importar los archivos STEP entregados el 2 de diciembre de 2026. Se expresan en milímetros y corresponden a la caja envolvente de cada pieza en sus ejes originales; no son mediciones de las piezas impresas.
@@ -86,6 +92,7 @@ El ensamble adjuntado como `Robot_recolector_ensamble_v1(5).step` coincide byte 
 ## Descargas y trazabilidad
 
 - [Ensamble STEP de referencia](assets/Robot_recolector_ensamble_v1.step).
+- [Reporte fotográfico y de pruebas recibido](assets/evidencias/Integracion_y_Pruebas_Robot_Limpiaplayas.pdf). Algunas etiquetas de componentes y materiales del documento corresponden a una configuración anterior; las discrepancias se aclaran en [Electrónica](electronica.html) y [Pruebas](pruebas.html).
 - [Inspección de las cuatro piezas, dimensiones y huellas SHA-256](assets/piezas/inspeccion-piezas.json).
 - [Inspección del ensamble de referencia](assets/inspeccion.json).
 - [Lista de materiales mecánicos](assets/bom_mecanica.csv).

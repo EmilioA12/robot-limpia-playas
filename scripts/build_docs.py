@@ -31,6 +31,15 @@ with (ROOT/'datos/matriz_evaluacion.csv').open('w',newline='',encoding='utf-8-si
  w=csv.DictWriter(f,fieldnames=criteria[0].keys(),lineterminator="\n");w.writeheader();w.writerows(criteria)
 assets=ROOT/'docs/assets';assets.mkdir(parents=True,exist_ok=True)
 for src,name in [('cad/original/Robot_recolector_ensamble_v1.step','Robot_recolector_ensamble_v1.step'),('cad/derivados/modelo.json','modelo.json'),('cad/derivados/inspeccion.json','inspeccion.json'),('datos/matriz_evaluacion.csv','matriz_evaluacion.csv'),('datos/bom_mecanica.csv','bom_mecanica.csv'),('datos/bom_electronica.csv','bom_electronica.csv'),('datos/conexiones.csv','conexiones.csv'),('datos/resultados_pruebas.csv','resultados_pruebas.csv'),('plantillas/registro_prueba.md','registro_prueba.md')]:shutil.copyfile(ROOT/src,assets/name)
+evidence_assets=assets/'evidencias';evidence_assets.mkdir(parents=True,exist_ok=True)
+for src,name in [
+ ('evidencias/Integracion_y_Pruebas_Robot_Limpiaplayas.pdf','Integracion_y_Pruebas_Robot_Limpiaplayas.pdf'),
+ ('evidencias/WhatsApp Image 2026-12-02 at 12.55.40 (1).jpeg','foto-montaje-compartimento.jpeg'),
+ *[(f'evidencias/fotos-reporte/{name}',name) for name in [
+  'cableado-en-tolva.jpg','ensamble-en-laboratorio.jpg','motor-y-eje-recolector.jpg',
+  'prueba-control-orugas.jpg','prueba-recoleccion-lata.jpg'
+ ]]
+]:shutil.copyfile(ROOT/src,evidence_assets/name)
 class PlainText(HTMLParser):
  def __init__(self): super().__init__();self.parts=[]
  def handle_data(self,data): self.parts.append(data)

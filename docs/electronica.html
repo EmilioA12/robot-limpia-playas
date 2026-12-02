@@ -74,14 +74,14 @@
 </table>
 <p>Los motores de tracción se especifican con corriente <strong>sin carga</strong>. Ese valor no representa la corriente de arranque o bloqueo, por lo que todavía no permite verificar que los TB6612FNG sean adecuados para los motores elegidos. Se necesita el modelo exacto del motor o una medición de corriente bajo carga.</p>
 <h2 id="funcion-de-los-controladores-y-sensores">Función de los controladores y sensores</h2>
-<p>Las dos placas ESP32-S3 reciben las señales de control y procesan las entradas de los sensores; la asignación de tareas entre ellas y su comunicación todavía no se ha documentado. La aplicación Arduino Bluetooth se utilizará para el control remoto del prototipo mediante BLE.</p>
+<p>De acuerdo con el reparto funcional indicado en el diagrama V8, la <strong>placa A</strong> se encarga de la tracción y del enlace BLE con la aplicación Arduino Bluetooth; la <strong>placa B</strong> procesa el sensor infrarrojo y el TCS230, y controla el motor del recolector. Este reparto describe funciones, no un pinout verificado. El diagrama y las fotos del reporte mencionan ESP32-C3, mientras que el equipo confirma que el montaje actual usa dos SuperMini ESP32-S3. Por esa diferencia no se trasladan los GPIO ni la conexión entre placas del V8: falta documentar el cableado real de las S3.</p>
 <p>Los módulos TB6612FNG son puentes H para accionar motores: uno controla los dos motores de las orugas y el otro el motorreductor del eje recolector. Los sensores no se conectan a las salidas de potencia del puente H; sus señales deben llegar a entradas de las placas ESP32-S3, con adaptación de nivel cuando corresponda.</p>
 <ul>
 <li><strong>E18-D80NK:</strong> detecta la presencia de objetos. La respuesta del robot ante una detección —aviso al operador, paro o maniobra— queda por definir y probar.</li>
 <li><strong>TCS230:</strong> mide el color de la lata sobre el compartimento. Se requiere calibrarlo con las latas negras mate y las negras con franja amarilla, bajo las condiciones de iluminación de uso.</li>
 </ul>
 <h2 id="alimentacion">Alimentación</h2>
-<p>El equipo confirma una batería LiPo 3S1P de 11.1 V nominales y un módulo XL4015. La conexión de la batería, las tensiones distribuidas a las placas, sensores y motores, y el ajuste real de salida del regulador deben reflejarse en el esquema definitivo. La capacidad anunciada de 5 A no sustituye una medición de corriente en el prototipo.</p>
+<p>El equipo confirma una batería LiPo 3S1P de 11.1 V nominales y un módulo XL4015. La conexión de la batería, las tensiones distribuidas a las placas, sensores y motores, y el ajuste real de salida del regulador deben reflejarse en el esquema definitivo. La capacidad anunciada de 5 A no sustituye una medición de corriente en el prototipo. El PDF de integración describe un HW-064 ajustado a 5 V; esa referencia no corresponde al XL4015 que el equipo confirmó y no se usa como especificación del montaje actual.</p>
 <h2 id="resistencias-y-transistor">Resistencias y transistor</h2>
 <p>El equipo indica que utiliza resistencias y un transistor del circuito documentado. La tabla resume los valores que aparecen en el V8; falta confirmar cuáles y cuántos están instalados en el prototipo. El diagrama identifica Q1 como un transistor 2N3904.</p>
 <table>
@@ -140,6 +140,7 @@
 </table>
 <p>Estos valores se transcriben como referencia del diagrama, no como una inspección de la tarjeta fabricada. El V8 también muestra capacitores; no se incluyen como componentes confirmados porque el equipo aún no indicó si están instalados.</p>
 <h2 id="estado-de-la-documentacion-electronica">Estado de la documentación electrónica</h2>
+<p>El reporte fotográfico se conserva como evidencia del proceso de integración, pero sus etiquetas identifican componentes de una configuración anterior (ESP32-C3 y HW-064). No se emplean esas imágenes para cambiar la lista actual de componentes ni para validar el cableado de las placas S3.</p>
 <p>Para cerrar los criterios de evaluación de electrónica se necesita:</p>
 <ul>
 <li>Un diagrama de bloques y un esquemático legible y editable que correspondan a los componentes instalados.</li>

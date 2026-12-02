@@ -1,6 +1,31 @@
 # Integración y pruebas
 
-**Todavía no hay resultados experimentales registrados.** Los siguientes son protocolos propuestos. Fijar primero requisitos y criterios de aceptación; conservar tanto éxitos como fallas.
+El reporte de integración recibido el **2 de diciembre de 2026** contiene resultados de cuatro ensayos y fotografías del prototipo. Los datos no registrados se mantienen como tales; los resultados de banco no se presentan como validación en arena.
+
+<div class="notice"><strong>Control de versiones:</strong> el reporte contiene referencias a ESP32-C3, regulador HW-064, chasis PETG y dos motorreductores en el rodillo. Esas menciones contradicen la configuración vigente confirmada por el equipo: dos SuperMini ESP32-S3, XL4015, estructura PLA y un motorreductor amarillo para el recolector. La tabla conserva los resultados y condiciones anotados, pero no usa esas referencias antiguas para describir el hardware actual.</div>
+
+## Resultados reportados
+
+| Fecha | Prueba y condición | Resultado comunicado | Alcance y limitaciones |
+|---|---|---|---|
+| 21 oct 2026 | Prototipo inicial; desplazamiento en arena exterior | **Fallida:** no avanzó. El reporte atribuye el resultado a motores de 0.2 N·m frente a aproximadamente 1 N·m requerido. | No se registraron duración ni distancia. Los valores de par se conservan como los reporta el equipo; falta identificar y respaldar cómo se midieron. |
+| 1 dic 2026 | Rodillo en mesa; intento de levantar una lata | **Fallida:** las cerdas no sujetaron suficientemente la lata. Se reporta que se agregaron más cerdas ese día. | No se registró duración ni número de repeticiones. |
+| 1 dic 2026 | Motores de oruga en banco; mando direccional desde la aplicación | **Exitosa:** el reporte indica respuesta de los motores a las órdenes adelante, atrás y giro. | Prueba en banco, no demuestra movilidad sobre arena. El reporte menciona un video por separado que no está incorporado. |
+| 2 dic 2026 | Rodillo corregido en mesa; una lata de aluminio | **Exitosa:** el reporte indica que el rodillo tomó una lata y la llevó hacia la tolva. | Prueba de captura individual; no demuestra el ciclo completo ni clasificación o descarga. |
+
+El reporte indica capacidad de **dos latas** en la tolva. No presenta mediciones de velocidad, autonomía, consumo eléctrico ni masa de arena recolectada. Tampoco documenta un video continuo de desplazamiento, captura y almacenamiento, ni una prueba de clasificación por color. La comparación formal entre versiones no aplica todavía: el documento indica que se construyó una sola versión completa y trata el ensayo inicial en arena como antecedente, no como una versión comparable.
+
+### Fotografías del reporte
+
+<figure class="cover"><img src="assets/evidencias/cableado-en-tolva.jpg" alt="Cableado instalado dentro de la tolva del prototipo" loading="lazy"><figcaption>Cableado dentro de la tolva, según el reporte de integración. La fotografía es evidencia del montaje, no un esquema eléctrico ni confirmación de los componentes actuales.</figcaption></figure>
+
+<figure class="cover"><img src="assets/evidencias/prueba-control-orugas.jpg" alt="Fotograma de una prueba de control de las orugas mediante teléfono" loading="lazy"><figcaption>Fotograma del control direccional en banco incluido en el reporte. El video original se menciona como archivo separado y no fue recibido para publicarlo.</figcaption></figure>
+
+[Consultar el reporte completo de integración y pruebas](assets/evidencias/Integracion_y_Pruebas_Robot_Limpiaplayas.pdf).
+
+## Plan de validación pendiente
+
+Los siguientes son protocolos adicionales para completar la evaluación. Fijar primero requisitos y criterios de aceptación; conservar tanto éxitos como fallas.
 
 ## Plan de validación
 

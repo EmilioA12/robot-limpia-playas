@@ -148,11 +148,11 @@
     "criterio": "Diagrama de bloques electrónico",
     "peso": 3,
     "seccion": "electronica",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Documentación V8 disponible; diferencias por resolver",
+    "evidencia": "PDF de cinco hojas y BOM incorporados. Identidad C3/S3 y alimentación del recolector pendientes; no se valida el montaje físico.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "",
+    "enlace_evidencia": "electronica.html#documentacion-recibida-y-version",
     "documentar": "Diagrama del circuito del robot con fuentes, voltajes, control, entradas, drivers y motores."
   },
   {
@@ -160,11 +160,11 @@
     "criterio": "Lista de materiales electrónicos",
     "peso": 3,
     "seccion": "electronica",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Documentación V8 disponible; diferencias por resolver",
+    "evidencia": "PDF de cinco hojas y BOM incorporados. Identidad C3/S3 y alimentación del recolector pendientes; no se valida el montaje físico.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "",
+    "enlace_evidencia": "electronica.html#documentacion-recibida-y-version",
     "documentar": "Lista del microcontrolador, motores, drivers, fuente, sensores y conectores; modelo y cantidades confirmadas."
   },
   {
@@ -172,11 +172,11 @@
     "criterio": "Esquemático completo y editable",
     "peso": 4,
     "seccion": "electronica",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Documentación V8 disponible; diferencias por resolver",
+    "evidencia": "PDF de cinco hojas y BOM incorporados. Identidad C3/S3 y alimentación del recolector pendientes; no se valida el montaje físico.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "",
+    "enlace_evidencia": "electronica.html#documentacion-recibida-y-version",
     "documentar": "Circuito completo de la versión física: archivo editable y exportación legible de todas las conexiones."
   },
   {

@@ -2,89 +2,207 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del robot limpia playas: diseño mecánico, electrónica, programación, integración y evidencias de evaluación."><meta name="theme-color" content="#175b59"><title>Electrónica · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
 <body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html" aria-current="page">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 2 diciembre 2026</div></aside>
 <div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Electrónica</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a href="#B13">B13</a><a href="#B14">B14</a><a href="#B15">B15</a><a href="#B16">B16</a><a href="#B17">B17</a><a href="#B18">B18</a></div><article><h1 id="electronica">Electrónica</h1>
-<p><strong>Estado:</strong> el equipo identifica una placa mini ESP32, enlace Bluetooth, un sensor infrarrojo para objetos, un sensor de color sobre el compartimento y un motorreductor amarillo para el recolector. Los modelos exactos, alimentación, drivers, esquemático y tarjeta están pendientes de documentar.</p>
-<h2 id="accionamiento-confirmado">Accionamiento confirmado</h2>
-<p>El eje de recolección usa un motorreductor amarillo, según el equipo el 30/11/2026. Su número de parte y datos eléctricos están pendientes. No se asignan valores por apariencia. Se incorporó una entrada provisional a la BOM; no representa una selección eléctrica validada.</p>
-<h2 id="control-y-percepcion-confirmados">Control y percepción confirmados</h2>
-<p>La aplicación indicada es <strong>Arduino Bluetooth</strong>, conectada al Bluetooth de la placa <strong>mini ESP32</strong> para el mando remoto. Hace falta identificar la variante exacta de la placa, el enlace o versión de la aplicación y el tipo de Bluetooth utilizado para comprobar compatibilidad.</p>
-<p>El sensor infrarrojo está previsto para detectar objetos; no se le atribuye identificación de color. La detección de latas negras y negras con franja amarilla utiliza un sensor de color colocado sobre el compartimento. Faltan modelo, alimentación, interfaz, distancia de lectura y calibración. Tampoco se ha definido todavía el hardware para reconocer el borde de arena.</p>
-<h2 id="datos-que-necesitamos-primero">Datos que necesitamos primero</h2>
-<p>Microcontrolador y placa exacta; cantidad y modelo de motores; drivers; batería o fuente; reguladores; sensores; interfaz de usuario; conectores y protecciones. Para motores, registrar tensión, corriente, reducción y encoder si existe.</p>
-<h2 id="entregables-b13b18">Entregables B13–B18</h2>
+<h2 id="documentacion-recibida-y-version">Documentación recibida y versión</h2>
+<p>El equipo reporta dos controladores SuperMini, dos drivers TB6612FNG, tres motores, sensores E18-D80NK y TCS230, batería LiPo y regulador XL4015. El diagrama V8 está fechado el 27/11/2026; la descripción de componentes se recibió el 2/12/2026. <strong>Existen diferencias entre ambas fuentes: el PDF se conserva como referencia, no como cableado final validado.</strong></p>
+<p><a href="assets/electronica/Diagrama_Conexion_Dos_ESP32_V8.pdf">Descargar diagrama completo V8 — 5 páginas</a>.</p>
+<h2 id="identificacion-de-los-controladores">Identificación de los controladores</h2>
+<p>Se utilizan <strong>dos placas</strong>; “de 3 piezas” corresponde al texto del paquete comercial y no a la cantidad instalada. El anuncio aportado dice <strong>SuperMini ESP32-S3</strong>, mientras que las cinco hojas del diagrama identifican <strong>ESP32-C3 SuperMini HW-466AB</strong>. No se ha recibido fotografía legible del chip ni enlace de compra para resolver esta diferencia. El modelo instalado permanece pendiente de confirmación y no se traslada el pinout del C3 a un S3.</p>
+<p>Espressif confirma Wi-Fi de 2.4 GHz y Bluetooth LE para la familia S3. Estas características comerciales no identifican por sí solas una placa. La app indicada por el equipo es Arduino Bluetooth; falta su enlace o versión y confirmar el funcionamiento BLE utilizado.</p>
+<h2 id="arquitectura-del-diagrama-v8">Arquitectura del diagrama V8</h2>
+<ul>
+<li>Controlador A: enlace BLE con el operador y control de los dos motores de las orugas mediante TB1.</li>
+<li>Controlador B: lectura del infrarrojo y del color, y accionamiento del recolector mediante TB2.</li>
+<li>Comunicación A–B: UART con TX/RX cruzados y masa común; una resistencia de 220 Ω en cada transmisión.</li>
+<li>TB1: canales A y B para tracción izquierda y derecha. TB2: canal A para escobilla, canal B sin motor.</li>
+</ul>
+<p><strong>Los sensores se conectan al controlador B mediante sus circuitos de adaptación; no son controlados ni alimentados desde las salidas del puente H.</strong> En V8, TB2 tiene PWM fijo alto y se habilita por STBY: documenta encendido/apagado, no regulación PWM de velocidad desde ese pin PWM.</p>
+<h2 id="motores-y-drivers">Motores y drivers</h2>
 <table>
 <thead>
 <tr>
-<th>Criterio</th>
-<th>Archivo o evidencia a incorporar</th>
+<th>Elemento</th>
+<th style="text-align: right;">Cantidad</th>
+<th>Datos aportados por el equipo</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>B13</td>
-<td>Diagrama de bloques: alimentación, lógica, entradas y salidas</td>
+<td>Motores de orugas</td>
+<td style="text-align: right;">2</td>
+<td>6–12 V; nominal 12 V CC; 170–350 rpm sin carga; 100 mA sin carga; 100 g por motor</td>
 </tr>
 <tr>
-<td>B14</td>
-<td>BOM con números de parte, valores, cantidades y adquisición</td>
+<td>Motorreductor amarillo de cerdas</td>
+<td style="text-align: right;">1</td>
+<td>Reportado como 12 V; referencia, velocidad y corriente pendientes</td>
 </tr>
 <tr>
-<td>B15</td>
-<td>Esquemático completo editable y exportación legible</td>
-</tr>
-<tr>
-<td>B16</td>
-<td>Proyecto editable de tarjeta, disposición y archivos de fabricación</td>
-</tr>
-<tr>
-<td>B17</td>
-<td>Fotos del proceso, soldadura, montaje y correcciones</td>
-</tr>
-<tr>
-<td>B18</td>
-<td>Registro de pruebas eléctricas por bloque con instrumentos y resultados</td>
+<td>Módulos TB6612FNG</td>
+<td style="text-align: right;">2</td>
+<td>Uno para tracción y otro para el recolector</td>
 </tr>
 </tbody>
 </table>
-<p>La rúbrica incluye el desarrollo y fabricación de una tarjeta. Usar módulos o protoboard no permite marcar automáticamente B16 y B17 como cumplidos; confirmar el alcance exacto exigido por el curso.</p>
-<h2 id="tablas-a-completar">Tablas a completar</h2>
+<p>Los 100 mA son corriente <strong>sin carga</strong>, no corriente de arranque o bloqueo. Toshiba especifica 1.2 A promedio y 3.2 A de pico para el integrado, bajo las condiciones de su ficha; el pico no es capacidad continua del módulo. Falta contrastar corriente de bloqueo y disipación del montaje. El PDF menciona motores Pololu y una advertencia condicional para 37D, pero esa marca y ese modelo <strong>no están confirmados</strong> por los datos actuales.</p>
+<h2 id="sensores">Sensores</h2>
+<h3 id="infrarrojo-e18-d80nk">Infrarrojo E18-D80NK</h3>
+<p>La imagen aportada identifica <strong>E18-D80NK</strong> y anuncia un alcance ajustable de 3–80 cm. Es una referencia comercial, no una medición del robot. En el V8 se usa como detector digital de presencia: detección en LOW, no como una lectura numérica de distancia. Marrón: +5 V; azul: GND; negro: salida hacia el adaptador de niveles.</p>
+<p><img alt="Referencia comercial aportada del sensor E18-D80NK" src="assets/electronica/sensor-E18-D80NK.jpeg" /></p>
+<p>El V8 lleva pull-up R5 de 10 kΩ a 5 V y divisor R6 de 100 kΩ / R7 de 150 kΩ; indica aproximadamente 2.88 V en la entrada sin detección. La imagen comercial no sustituye ese adaptador para conectar con la lógica del ESP.</p>
+<h3 id="color-tcs230">Color TCS230</h3>
+<p>El modelo reportado es <strong>TCS230</strong>, situado encima del compartimento para dos latas. En V8 recibe 5 V y entrega pulsos mediante OUT; S2/S3 seleccionan el filtro. Q1 adapta la salida a 3.3 V e invierte los pulsos conservando su frecuencia. Falta calibrar las latas negras y las negras con franja amarilla, controlar iluminación y verificar ocultamientos entre las dos latas.</p>
+<h2 id="alimentacion">Alimentación</h2>
 <table>
 <thead>
 <tr>
-<th>Circuito</th>
-<th>Tensión nominal / rango</th>
-<th>Corriente típica / máxima</th>
-<th>Fuente del dato</th>
+<th>Componente</th>
+<th>Identificación reportada</th>
+<th>Estado</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Lógica</td>
-<td>Pendiente</td>
-<td>Pendiente</td>
-<td>Pendiente</td>
+<td>Batería</td>
+<td>Gens Ace LiPo 3300 mAh, 11.1 V, 50C, 3S1P, XT60</td>
+<td>Datos de etiqueta aportados; autonomía sin medir</td>
 </tr>
 <tr>
-<td>Tracción</td>
-<td>Pendiente</td>
-<td>Pendiente</td>
-<td>Pendiente</td>
-</tr>
-<tr>
-<td>Recolección</td>
-<td>Pendiente</td>
-<td>Pendiente</td>
-<td>Pendiente</td>
-</tr>
-<tr>
-<td>Sensores e interfaz</td>
-<td>Pendiente</td>
-<td>Pendiente</td>
-<td>Pendiente</td>
+<td>Regulador</td>
+<td>XL4015, módulo anunciado como 50 W / 5 A</td>
+<td>Cantidad reportada: uno; tensión de salida y corriente real pendientes</td>
 </tr>
 </tbody>
 </table>
-<p>Registrar el pinout en la <a href="assets/conexiones.csv">tabla de conexiones</a>: origen, pin, destino, señal, tensión y función. No energizar basándose en una tabla incompleta.</p>
-<h2 id="verificacion-por-bloques-propuesta">Verificación por bloques propuesta</h2>
-<p>Inspección del montaje y continuidad; comprobación de fuentes y reguladores; lectura de entradas; accionamiento individual de salidas; medición de consumo con carga; verificación de paro y fallas previstas. Documentar condiciones, instrumentos, valores esperados y medidos, y correcciones.</p>
-<p><a href="assets/bom_electronica.csv">Descargar lista de materiales electrónicos</a>.</p><section class="evidence-section"><h2 id="evidencias">Evidencias para la evaluación</h2><p>Espacios para documentar cada requisito con los archivos y resultados del robot.</p><section class="evidence-item" id="B13"><div class="evidence-heading"><span class="criterion-id">B13</span><h3>Diagrama de bloques electrónico</h3><span class="pending">Pendiente de validación</span></div><p>Diagrama del circuito del robot con fuentes, voltajes, control, entradas, drivers y motores.</p><p class="evidence-placeholder">Evidencia pendiente de incorporar.</p></section><section class="evidence-item" id="B14"><div class="evidence-heading"><span class="criterion-id">B14</span><h3>Lista de materiales electrónicos</h3><span class="pending">Pendiente de validación</span></div><p>Lista del microcontrolador, motores, drivers, fuente, sensores y conectores; modelo y cantidades confirmadas.</p><p class="evidence-placeholder">Evidencia pendiente de incorporar.</p></section><section class="evidence-item" id="B15"><div class="evidence-heading"><span class="criterion-id">B15</span><h3>Esquemático completo y editable</h3><span class="pending">Pendiente de validación</span></div><p>Circuito completo de la versión física: archivo editable y exportación legible de todas las conexiones.</p><p class="evidence-placeholder">Evidencia pendiente de incorporar.</p></section><section class="evidence-item" id="B16"><div class="evidence-heading"><span class="criterion-id">B16</span><h3>Diseño de tarjeta y archivos de fabricación</h3><span class="pending">Pendiente de validación</span></div><p>Diseño editable de la tarjeta desarrollada y sus archivos de fabricación; vistas de pistas y componentes.</p><p class="evidence-placeholder">Evidencia pendiente de incorporar.</p></section><section class="evidence-item" id="B17"><div class="evidence-heading"><span class="criterion-id">B17</span><h3>Manufactura y montaje electrónico</h3><span class="pending">Pendiente de validación</span></div><p>Fotografías de fabricación y soldadura, montaje de componentes y correcciones de la tarjeta.</p><p class="evidence-placeholder">Evidencia pendiente de incorporar.</p></section><section class="evidence-item" id="B18"><div class="evidence-heading"><span class="criterion-id">B18</span><h3>Pruebas electrónicas por bloques</h3><span class="pending">Pendiente de validación</span></div><p>Mediciones de alimentación y pruebas de entradas y salidas por separado, antes de integrar el robot.</p><p class="evidence-placeholder">Evidencia pendiente de incorporar.</p></section></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="fabricacion.html"><small>Anterior</small><span>Fabricación y ensamblaje</span></a><a href="software.html"><small>Siguiente</small><span>Programación e interfaz</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#accionamiento-confirmado">Accionamiento confirmado</a><a href="#control-y-percepcion-confirmados">Control y percepción confirmados</a><a href="#datos-que-necesitamos-primero">Datos que necesitamos primero</a><a href="#entregables-b13b18">Entregables B13–B18</a><a href="#tablas-a-completar">Tablas a completar</a><a href="#verificacion-por-bloques-propuesta">Verificación por bloques propuesta</a><a href="#evidencias">Evidencias por criterio</a></nav></div></div>
+<p>El V8 dibuja <strong>dos convertidores</strong>, a 5 V para lógica/sensores y a 6 V para un motor TT de 3–6 V. La descripción actual indica un motor de <strong>12 V</strong> y un XL4015. Debe confirmarse cuál es la configuración instalada antes de presentar un esquema definitivo. La potencia comercial del módulo no demuestra entrega continua de 5 A en las condiciones del robot.</p>
+<p>Según V8: J1 recibe únicamente 5 V regulados; las redes 3V3_A y 3V3_B permanecen separadas, con GND común. Los retornos de motores van por cables directos al punto común. JP1 se abre antes de conectar el USB de la placa correspondiente. Estas indicaciones pertenecen al diseño C3 del PDF y deben revisarse con la placa real.</p>
+<h2 id="resistencias-transistor-y-desacoplo-del-v8">Resistencias, transistor y desacoplo del V8</h2>
+<p>Las referencias A y B pertenecen a placas distintas.</p>
+<table>
+<thead>
+<tr>
+<th>Referencia</th>
+<th>Valor / componente</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A:R1, B:R1</td>
+<td>220 Ω, dos unidades</td>
+<td>Serie UART</td>
+</tr>
+<tr>
+<td>A:R2, B:R8</td>
+<td>10 kΩ, dos unidades</td>
+<td>Pull-down STBY</td>
+</tr>
+<tr>
+<td>B:R2</td>
+<td>47 kΩ</td>
+<td>Base de Q1</td>
+</tr>
+<tr>
+<td>B:R3</td>
+<td>10 kΩ</td>
+<td>Pull-up de colector a 3.3 V</td>
+</tr>
+<tr>
+<td>B:R4</td>
+<td>100 kΩ</td>
+<td>Base a GND</td>
+</tr>
+<tr>
+<td>B:R5</td>
+<td>10 kΩ, 1 %</td>
+<td>Pull-up infrarrojo</td>
+</tr>
+<tr>
+<td>B:R6</td>
+<td>100 kΩ, 1 %</td>
+<td>Divisor infrarrojo</td>
+</tr>
+<tr>
+<td>B:R7</td>
+<td>150 kΩ, 1 %</td>
+<td>Divisor infrarrojo</td>
+</tr>
+<tr>
+<td>B:R9, B:R10</td>
+<td>0 Ω, dos unidades</td>
+<td>Uniones de masa PCB B</td>
+</tr>
+<tr>
+<td>Q1</td>
+<td>2N3904, uno</td>
+<td>Adaptación de OUT del TCS230</td>
+</tr>
+<tr>
+<td>A:C1, B:C1</td>
+<td>470 µF, ≥10 V, dos unidades</td>
+<td>Desacoplo 5V_MCU</td>
+</tr>
+<tr>
+<td>A:C2, B:C2, B:C3, B:C4</td>
+<td>100 nF, cuatro unidades</td>
+<td>Desacoplo 3.3 V y 5 V</td>
+</tr>
+</tbody>
+</table>
+<p>El PDF representa Q1 como 1=E, 2=B, 3=C; comprobar el encapsulado adquirido antes de soldar. Los componentes anteriores se transcriben del V8; no constituyen evidencia de montaje físico.</p>
+<h2 id="conexiones-del-v8-solo-esp32-c3">Conexiones del V8 — solo ESP32-C3</h2>
+<table>
+<thead>
+<tr>
+<th>Placa</th>
+<th>Señal</th>
+<th>GPIO en V8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>AIN1 / AIN2 / PWMA</td>
+<td>0 / 1 / 3</td>
+</tr>
+<tr>
+<td>A</td>
+<td>BIN1 / BIN2 / PWMB</td>
+<td>5 / 6 / 10</td>
+</tr>
+<tr>
+<td>A</td>
+<td>STBY TB1</td>
+<td>4</td>
+</tr>
+<tr>
+<td>A y B</td>
+<td>TX / RX UART</td>
+<td>21 / 20</td>
+</tr>
+<tr>
+<td>B</td>
+<td>S2 / S3 TCS230</td>
+<td>4 / 3</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Color adaptado / IR adaptado</td>
+<td>1 / 0</td>
+</tr>
+<tr>
+<td>B</td>
+<td>STBY TB2</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<h2 id="evidencias-y-pendientes-b13b18">Evidencias y pendientes B13–B18</h2>
+<p>Disponibles: diagrama PDF, identificación de componentes y BOM documental. Pendientes: resolver C3/S3 y alimentación del recolector, referencia exacta de motores, esquema editable, proyecto editable de tarjeta, fotos de fabricación y mediciones eléctricas. No se declaran pruebas aprobadas ni tarjeta fabricada a partir de un dibujo.</p>
+<p><a href="assets/bom_electronica.csv">Descargar BOM electrónica</a>.</p>
+<h2 id="referencias-tecnicas">Referencias técnicas</h2>
+<ul>
+<li><a href="https://www.espressif.com/products/socs/esp32-s3">Espressif: ESP32-S3</a>.</li>
+<li><a href="https://toshiba.semicon-storage.com/us/semiconductor/product/motor-driver-ics/brushed-dc-motor-driver-ics/detail.TB6612FNG.html">Toshiba: TB6612FNG</a>.</li>
+<li>Diagrama V8 y descripción del equipo: fuentes de configuración del proyecto.</li>
+</ul><section class="evidence-section"><h2 id="evidencias">Evidencias para la evaluación</h2><p>Espacios para documentar cada requisito con los archivos y resultados del robot.</p><section class="evidence-item" id="B13"><div class="evidence-heading"><span class="criterion-id">B13</span><h3>Diagrama de bloques electrónico</h3><span class="pending">Documentación V8 disponible; diferencias por resolver</span></div><p>Diagrama del circuito del robot con fuentes, voltajes, control, entradas, drivers y motores.</p><p class="available">PDF de cinco hojas y BOM incorporados. Identidad C3/S3 y alimentación del recolector pendientes; no se valida el montaje físico. <a href="electronica.html#documentacion-recibida-y-version">Consultar documentación</a></p></section><section class="evidence-item" id="B14"><div class="evidence-heading"><span class="criterion-id">B14</span><h3>Lista de materiales electrónicos</h3><span class="pending">Documentación V8 disponible; diferencias por resolver</span></div><p>Lista del microcontrolador, motores, drivers, fuente, sensores y conectores; modelo y cantidades confirmadas.</p><p class="available">PDF de cinco hojas y BOM incorporados. Identidad C3/S3 y alimentación del recolector pendientes; no se valida el montaje físico. <a href="electronica.html#documentacion-recibida-y-version">Consultar documentación</a></p></section><section class="evidence-item" id="B15"><div class="evidence-heading"><span class="criterion-id">B15</span><h3>Esquemático completo y editable</h3><span class="pending">Documentación V8 disponible; diferencias por resolver</span></div><p>Circuito completo de la versión física: archivo editable y exportación legible de todas las conexiones.</p><p class="available">PDF de cinco hojas y BOM incorporados. Identidad C3/S3 y alimentación del recolector pendientes; no se valida el montaje físico. <a href="electronica.html#documentacion-recibida-y-version">Consultar documentación</a></p></section><section class="evidence-item" id="B16"><div class="evidence-heading"><span class="criterion-id">B16</span><h3>Diseño de tarjeta y archivos de fabricación</h3><span class="pending">Pendiente de validación</span></div><p>Diseño editable de la tarjeta desarrollada y sus archivos de fabricación; vistas de pistas y componentes.</p><p class="evidence-placeholder">Evidencia pendiente de incorporar.</p></section><section class="evidence-item" id="B17"><div class="evidence-heading"><span class="criterion-id">B17</span><h3>Manufactura y montaje electrónico</h3><span class="pending">Pendiente de validación</span></div><p>Fotografías de fabricación y soldadura, montaje de componentes y correcciones de la tarjeta.</p><p class="evidence-placeholder">Evidencia pendiente de incorporar.</p></section><section class="evidence-item" id="B18"><div class="evidence-heading"><span class="criterion-id">B18</span><h3>Pruebas electrónicas por bloques</h3><span class="pending">Pendiente de validación</span></div><p>Mediciones de alimentación y pruebas de entradas y salidas por separado, antes de integrar el robot.</p><p class="evidence-placeholder">Evidencia pendiente de incorporar.</p></section></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="fabricacion.html"><small>Anterior</small><span>Fabricación y ensamblaje</span></a><a href="software.html"><small>Siguiente</small><span>Programación e interfaz</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#documentacion-recibida-y-version">Documentación recibida y versión</a><a href="#identificacion-de-los-controladores">Identificación de los controladores</a><a href="#arquitectura-del-diagrama-v8">Arquitectura del diagrama V8</a><a href="#motores-y-drivers">Motores y drivers</a><a href="#sensores">Sensores</a><a href="#alimentacion">Alimentación</a><a href="#resistencias-transistor-y-desacoplo-del-v8">Resistencias, transistor y desacoplo del V8</a><a href="#conexiones-del-v8-solo-esp32-c3">Conexiones del V8 — solo ESP32-C3</a><a href="#evidencias-y-pendientes-b13b18">Evidencias y pendientes B13–B18</a><a href="#referencias-tecnicas">Referencias técnicas</a><a href="#evidencias">Evidencias por criterio</a></nav></div></div>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. recolección, electrónica, B16" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

@@ -52,3 +52,7 @@
 - Capacidad reportada: dos latas ajustadas. Sensor de color situado encima del compartimento.
 - El ensamble adjuntado coincide con el anterior y mantiene un eje representativo de 230 mm; la pieza individual mide 200 mm. Actualización del ensamble final pendiente.
 - Fotos de piezas impresas, parámetros de impresión, fijaciones y pruebas pendientes.
+
+## Electrónica recibida — 2 de diciembre de 2026
+
+Se incorporan el diagrama V8, la referencia E18-D80NK y la BOM. Se registran diferencias C3/S3 y motor recolector 3–6 V/12 V, pendientes de confirmación.

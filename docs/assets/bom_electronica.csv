@@ -1,5 +1,20 @@
-﻿id,componente,numero_parte,valor,cantidad,tension,corriente,proveedor,costo_unitario_mxn,fuente,estado
-EL-REC-01,Motorreductor amarillo del eje recolector,,,1,,,,,"Descripción del equipo, 2026-11-30",Confirmado por descripción; número de parte y especificaciones pendientes
-EL-CTL-01,Placa mini ESP32,,,1,,,,,"Descripción del equipo, 2026-12-01",Selección indicada; modelo exacto y especificaciones pendientes
-EL-SEN-01,Sensor infrarrojo para detección de objetos,,,1,,,,,"Descripción del equipo, 2026-12-01",Selección indicada; modelo exacto y especificaciones pendientes
-EL-SEN-02,Sensor de color sobre el compartimento de latas,,,1,,,,,"Descripción del equipo, 2026-12-02",Ubicación y función indicadas; modelo y especificaciones pendientes
+id,componente,numero_parte,cantidad,observaciones
+EL-01,Controlador SuperMini,C3 HW-466AB / S3 por confirmar,2,Modelo discrepante entre PDF y anuncio
+EL-02,Motor oruga,Referencia pendiente,2,12 V nominal; 6–12 V; 170–350 rpm; 100 mA sin carga; 100 g
+EL-03,Motorreductor recolector,Amarillo,1,12 V reportados; V8 indica TT 3–6 V
+EL-04,Driver,TB6612FNG,2,Corriente de bloqueo de motores pendiente
+EL-05,Sensor infrarrojo,E18-D80NK,1,Referencia de imagen y V8
+EL-06,Sensor color,TCS230,1,Sobre compartimento
+EL-07,Batería,Gens Ace 3S1P XT60,1,3300 mAh; 11.1 V; 50C reportados
+EL-08,Step down,XL4015,1,Anuncio 50 W 5 A; ajuste pendiente
+EL-09,Transistor,2N3904,1,Q1 V8
+EL-10,Resistencia UART,220 ohm,2,Según diagrama V8; montaje pendiente de evidencia
+EL-11,Resistencia STBY y color,10 kohm,3,Según diagrama V8; montaje pendiente de evidencia
+EL-12,Resistencia base,47 kohm,1,Según diagrama V8; montaje pendiente de evidencia
+EL-13,Resistencia base GND,100 kohm,1,Según diagrama V8; montaje pendiente de evidencia
+EL-14,Resistencia IR,10 kohm 1%,1,Según diagrama V8; montaje pendiente de evidencia
+EL-15,Resistencia IR,100 kohm 1%,1,Según diagrama V8; montaje pendiente de evidencia
+EL-16,Resistencia IR,150 kohm 1%,1,Según diagrama V8; montaje pendiente de evidencia
+EL-17,Puente masa,0 ohm,2,Según diagrama V8; montaje pendiente de evidencia
+EL-18,Capacitor,470 uF >=10 V,2,Según diagrama V8; montaje pendiente de evidencia
+EL-19,Capacitor,100 nF,4,Según diagrama V8; montaje pendiente de evidencia

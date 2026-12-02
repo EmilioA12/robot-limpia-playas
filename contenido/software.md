@@ -27,4 +27,4 @@ Inicialización → comprobación de condiciones → espera de orden → ejecuci
 
 ## Alcance frente a la competencia
 
-El reglamento TMR requiere autonomía y prohíbe la comunicación externa durante la prueba. La demostración académica será remota; no se presenta como firmware autónomo. Falta definir la respuesta al sensor infrarrojo y cómo se ejecutarán la clasificación de color y la descarga.
+El reglamento TMR requiere autonomía y prohíbe la comunicación externa durante la prueba. La demostración académica será remota; no se presenta como firmware autónomo. Falta definir la respuesta al sensor infrarrojo, la lectura del sensor de color situado sobre el compartimento, la comunicación de la clasificación y la descarga.

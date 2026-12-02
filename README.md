@@ -10,7 +10,7 @@ Base documental v0.1 para un proyecto de Integración Mecatrónica, alineada con
 
 Emilio Acuña, Joel Riovalle y Alonso Cruz. Universidad Iberoamericana, Integración Mecatrónica. Docentes: Huber Giron y Janet Lopez.
 
-Una versión física, teleoperada desde Arduino Bluetooth mediante mini ESP32, con orugas, detección infrarroja de objetos y recolección mediante rampa y eje con cerdas. Clasificación de color y descarga pendientes de especificar. El reglamento TMR exige autonomía para competir; la entrega académica utiliza control remoto. Bocetos y reglamento disponibles en la página.
+Una versión física, teleoperada desde Arduino Bluetooth mediante mini ESP32, con orugas, detección infrarroja de objetos y recolección mediante rampa y eje con cerdas. Sensor de color sobre el compartimento con capacidad reportada de dos latas ajustadas; modelo y descarga pendientes. Fecha de entrega confirmada: 2 de diciembre de 2026. El reglamento TMR exige autonomía para competir; la entrega académica utiliza control remoto. Bocetos y reglamento disponibles en la página.
 
 ## Datos confirmados el 30/11/2026
 
@@ -66,3 +66,7 @@ Integrantes y licencia del proyecto: pendientes de confirmar. Asistencia de IA p
 ## Actualizar el CAD
 
 La derivación opcional usa `cadquery==2.7.0`: ejecutar `python scripts/derive_cad.py` y luego `python scripts/build_docs.py`. Si cambia el STEP, revisar también la imagen, dimensiones, descripción y versión de los textos; el script no reescribe esas afirmaciones.
+
+## Mecánica incorporada el 02/12/2026
+
+Cuatro pares STEP/STL disponibles en `docs/assets/piezas/`, junto con vistas CAD y reporte de inspección. Estructura PLA reportada. Alternativa documentada: ruedas grandes y anchas con garra. El ensamble general sigue representando un eje anterior; el eje individual recibido mide 200 mm.

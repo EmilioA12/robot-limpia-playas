@@ -28,11 +28,11 @@
     "criterio": "Alternativas y selección",
     "peso": 3,
     "seccion": "concepto",
-    "estado": "Justificación parcial",
-    "evidencia": "Se documentaron las razones de las soluciones elegidas. Falta comparar las alternativas realmente consideradas.",
+    "estado": "Alternativas documentadas; comparación cualitativa",
+    "evidencia": "Se documentaron ruedas grandes y anchas con garra frente a orugas con rampa y cerdas; faltan ensayos comparativos.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "concepto.html#seleccion-de-la-solucion",
+    "enlace_evidencia": "concepto.html#alternativas-y-seleccion",
     "documentar": "Opciones que el equipo realmente evaluó; razones de elección y limitaciones del mecanismo seleccionado."
   },
   {
@@ -52,11 +52,11 @@
     "criterio": "Arquitectura y dimensiones mecánicas",
     "peso": 3,
     "seccion": "mecanica",
-    "estado": "Pendiente de validación",
-    "evidencia": "CAD parcial disponible",
+    "estado": "Geometría y ficha de chasis disponibles",
+    "evidencia": "Medidas de cuatro piezas verificadas en CAD y datos del chasis aportados; fijaciones y prototipo físico pendientes.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "",
+    "enlace_evidencia": "mecanica.html#piezas-y-dimensiones-del-cad",
     "documentar": "Cotas del robot y de sus mecanismos; detalles de fijación, acople del motor y holguras."
   },
   {
@@ -64,11 +64,11 @@
     "criterio": "Lista de materiales mecánicos",
     "peso": 4,
     "seccion": "fabricacion",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "BOM mecánica parcial",
+    "evidencia": "Inventario inicial con piezas y fuentes; cantidades comerciales, materiales individuales, proveedor y costos por completar.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "",
+    "enlace_evidencia": "fabricacion.html#registro-por-pieza",
     "documentar": "Inventario de piezas del robot con cantidades, dimensiones, materiales, proveedor y costo cuando se conozcan."
   },
   {
@@ -76,11 +76,11 @@
     "criterio": "Archivos editables y de fabricación",
     "peso": 4,
     "seccion": "mecanica",
-    "estado": "Pendiente de validación",
-    "evidencia": "CAD parcial disponible",
+    "estado": "Cuatro pares STEP/STL disponibles",
+    "evidencia": "Archivos recibidos y publicados; falta confirmar correspondencia con la fabricación y actualizar el ensamble final.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "",
+    "enlace_evidencia": "mecanica.html#catalogo-de-piezas",
     "documentar": "Proyecto CAD nativo y archivos que se utilizaron para fabricar cada versión del robot; el STEP ya está disponible."
   },
   {
@@ -100,11 +100,11 @@
     "criterio": "Registro de fabricación por versión",
     "peso": 3,
     "seccion": "fabricacion",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Proceso y material parcialmente documentados",
+    "evidencia": "Estructura PLA e impresión 3D reportadas; parámetros y fotos por pieza pendientes.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "",
+    "enlace_evidencia": "fabricacion.html#parametros-de-impresion-por-completar",
     "documentar": "Ficha de cada fabricación: revisión, máquina, material, parámetros, tiempo y correcciones."
   },
   {
@@ -124,11 +124,11 @@
     "criterio": "Evidencia de las versiones ensambladas",
     "peso": 4,
     "seccion": "fabricacion",
-    "estado": "Pendiente de validación",
-    "evidencia": "Borrador o plantilla; evidencia completa pendiente",
+    "estado": "Fotografías físicas pendientes",
+    "evidencia": "Vistas CAD disponibles; no se han recibido fotos de las piezas ni del robot terminado.",
     "responsable": "",
     "version_fisica": "",
-    "enlace_evidencia": "",
+    "enlace_evidencia": "fabricacion.html#fotografias-de-las-piezas-impresas",
     "documentar": "Fotografías de cada prototipo terminado, identificado por versión y con sus componentes señalados."
   },
   {

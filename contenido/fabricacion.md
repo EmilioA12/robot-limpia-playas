@@ -1,34 +1,56 @@
 # Fabricación y ensamblaje
 
-## Lista de materiales mecánicos
+## Materiales y fabricación reportados
 
-La [lista de materiales mecánicos](assets/bom_mecanica.csv) separa descripción, cantidad, material, dimensiones, proveedor, costo y evidencia. Los campos desconocidos quedan vacíos. Los nombres del CAD no se convierten automáticamente en materiales o componentes confirmados.
+El equipo informa que la estructura propia del robot se fabricó en **PLA mediante impresión 3D**. Se entregaron cuatro pares STEP/STL: carrocería, base hueca, rampa y eje. El panel del chasis comercial de orugas se describe por separado como aluminio de 2 mm.
 
-## Versiones
+Las vistas de las piezas y sus descargas están en el [catálogo mecánico](mecanica.html#catalogo-de-piezas). Las imágenes disponibles son representaciones CAD; aún no se han recibido fotografías reales de estas piezas impresas.
 
-| Versión | Tipo | Disponible | Estado |
-|---|---|---|---|
-| CAD recibido v1 | Modelo digital | Ensamble STEP | Inspeccionado |
-| Prototipo físico de la entrega | Una versión solicitada, según el equipo | Bocetos y CAD disponibles; fotos físicas pendientes | Fabricación por documentar |
+## Registro por pieza
 
-No confundir versiones del repositorio con versiones fabricadas. El equipo indica una versión física solicitada. B09 y B11 requieren sus registros y fotos; B29 se conserva pendiente de aclarar frente a la rúbrica, sin inventar una segunda versión.
+| Identificador | Pieza | Archivo disponible | Material documentado | Registro pendiente |
+|---|---|---|---|---|
+| MEC-01 | Carrocería | STEP y STL; 190 × 200 × 120 mm | PLA, según declaración de estructura del equipo | Impresora, perfil, tiempo, ajustes y foto |
+| MEC-02 | Base hueca | STEP y STL; 138 × 72 × 20 mm | PLA, según declaración de estructura del equipo | Impresora, perfil, tiempo, ajustes y foto |
+| MEC-03 | Rampa de seis barras | STEP y STL; 35° | Material individual por confirmar | Perfil, orientación, refuerzos, holguras y foto |
+| MEC-04 | Eje recolector | STEP y STL; longitud 200 mm | Material individual por confirmar | Perfil, apoyos, acople, fijación de cerdas y foto |
 
-## Registro de fabricación
+Las cantidades y materiales finales se consolidarán con el montaje. La [lista de materiales mecánicos](assets/bom_mecanica.csv) identifica piezas, origen de cada dato y campos aún no conocidos.
 
-Por cada pieza: ID, revisión, archivo utilizado, material, máquina, proceso, parámetros, orientación, tiempo, ajustes, autor y fotografía. Usar `plantillas/registro_fabricacion.md`. Para impresión 3D añadir boquilla, altura de capa, relleno y temperaturas reales; para corte o mecanizado registrar los parámetros correspondientes.
+## Fotografías de las piezas impresas
+
+| Nombre para identificar la evidencia | Foto necesaria | Estado |
+|---|---|---|
+| MEC-01 · Carrocería | Vista exterior e interior; incluir referencia de tamaño | Pendiente |
+| MEC-02 · Base hueca | Vista superior e inferior; fijaciones visibles | Pendiente |
+| MEC-03 · Rampa de barras | Vista general y detalle de barras y separación | Pendiente |
+| MEC-04 · Eje recolector | Vista completa, acople y apoyos | Pendiente |
+| MEC-05 · Cerdas y eje montados | Detalle de unión de cerdas, fijación y paso entre barras | Pendiente |
+| MEC-06 · Chasis de orugas | Panel, ruedas, orugas y unión a la estructura PLA | Pendiente |
+| MEC-07 · Compartimento y sensor | Dos latas colocadas y posición del sensor de color | Pendiente |
+
+## Parámetros de impresión por completar
+
+Para cada pieza registrar: impresora, material y marca, diámetro de boquilla, altura de capa, paredes, relleno, temperaturas de boquilla y cama, orientación, soportes, tiempo de impresión y ajustes posteriores. Identificar también el STL y perfil de laminado usados realmente. No se asignan parámetros por defecto como si fueran los de fabricación.
 
 ## Orden de montaje propuesto
 
-Este orden deberá ajustarse y acompañarse con fotografías del montaje real:
+Este orden sirve para organizar la documentación y deberá ajustarse al procedimiento realizado por el equipo:
 
-1. Verificar dimensiones del chasis y puntos de fijación.
-2. Preparar piezas estructurales y comprobar sus ajustes.
-3. Montar base y carrocería, registrando tornillería y uniones.
-4. Instalar rampa, soportes y eje de recolección; verificar giro y holguras sin alimentación.
-5. Instalar los accionamientos seleccionados y comprobar alineación.
-6. Fijar electrónica y alimentación; registrar el recorrido del cableado.
-7. Realizar pruebas por subsistemas antes de la integración completa.
+1. Revisar el chasis de orugas y definir la fijación de la base impresa al panel de aluminio.
+2. Instalar base y carrocería, registrando tornillería, apoyos y accesos.
+3. Colocar la rampa de barras y comprobar despeje respecto al suelo.
+4. Instalar el eje de 200 mm, sus apoyos y el acople al motorreductor.
+5. Unir y fijar las cerdas de escoba, verificando que pasen entre las barras y empujen hacia arriba de la rampa.
+6. Comprobar el ingreso y alojamiento de dos latas; montar el sensor de color sobre el compartimento.
+7. Fijar electrónica y alimentación, documentar el cableado y probar cada subsistema.
 
-## Planos y archivos finales
+## Versiones y correspondencia de archivos
 
-Pendientes los planos acotados y archivos de fabricación por pieza. No se incluye un STL del ensamble completo como si fuera una pieza lista para imprimir. Cada archivo final deberá identificar su revisión y la versión física en la que se utilizó.
+Se solicita una versión física para la entrega del **2 de diciembre de 2026**. Los sufijos entre paréntesis de los archivos adjuntados no se interpretan como versiones físicas distintas.
+
+El ensamble general recibido sigue siendo el de referencia y representa un eje diferente del STEP individual de 200 mm. Se debe actualizar el ensamble final para que coincida con las piezas fabricadas. B29, comparación de versiones, conserva pendiente su aplicación con los docentes; se documentarán las iteraciones reales que existan.
+
+## Planos y evidencias por completar
+
+Faltan planos acotados de fabricación, fotos del proceso y del ensamblaje terminado, detalles de fijación y pruebas mecánicas. Los STEP y STL aportados ya están disponibles, pero aún se debe confirmar qué archivo y escala se utilizaron en cada impresión.

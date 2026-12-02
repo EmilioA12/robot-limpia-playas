@@ -1,78 +1,93 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del robot limpia playas: diseño mecánico, electrónica, programación, integración y evidencias de evaluación."><meta name="theme-color" content="#175b59"><title>Sistema de recolección · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html" aria-current="page">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 1 diciembre 2026</div></aside>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html" aria-current="page">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 2 diciembre 2026</div></aside>
 <div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Sistema de recolección</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><article><h1 id="sistema-de-recoleccion">Sistema de recolección</h1>
-<h2 id="principio-de-funcionamiento">Principio de funcionamiento</h2>
-<p>El equipo confirma que el robot utiliza una <strong>rampa frontal y un eje con cerdas</strong>. Al girar, las cerdas elevan las latas por la rampa. Un <strong>motorreductor amarillo</strong> acciona el eje; la marca, relación de reducción y características eléctricas y mecánicas están pendientes.</p>
-<p>Las latas se almacenan en un compartimento dentro de la carrocería. Aún debe detallarse la transición desde el extremo de la rampa hasta el compartimento y verificarse el trayecto completo mediante video.</p>
-<h2 id="geometria-disponible">Geometría disponible</h2>
-<p>El STEP incorpora seis barras de rampa, eje transversal, bujes, portacerdas y filas de cerdas. Los <a href="concepto.html#bocetos-originales">bocetos originales</a> muestran la disposición frontal del mecanismo. El diseño final de piezas, fijaciones y materiales se documentará en <a href="mecanica.html">Mecánica</a> y <a href="fabricacion.html">Fabricación</a>.</p>
-<h2 id="residuos-y-destino">Residuos y destino</h2>
-<table>
-<thead>
-<tr>
-<th>Lata</th>
-<th>Representación</th>
-<th>Depósito externo objetivo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Negra mate</td>
-<td>Residuo inorgánico</td>
-<td>Rojo</td>
-</tr>
-<tr>
-<td>Negra mate con franja amarilla en el 25 % inferior</td>
-<td>Residuo orgánico simulado</td>
-<td>Verde</td>
-</tr>
-</tbody>
-</table>
-<p>La clasificación se inspira en el <a href="assets/reglamento-tmr-2026.pdf">reglamento TMR 2026</a>, p. 2. El depósito rojo o verde del escenario no es el compartimento interior del robot. El método para detectar color, separar las latas dentro del robot y descargarlas en su destino está pendiente de especificar.</p>
-<h2 id="parametros-por-completar">Parámetros por completar</h2>
+<h2 id="funcionamiento-del-mecanismo">Funcionamiento del mecanismo</h2>
+<p>La recolección utiliza una <strong>rampa de barras separadas</strong> y un <strong>eje situado sobre ella</strong>. El motorreductor amarillo hace girar el eje de manera que las cerdas se muevan <strong>hacia la parte alta de la rampa en la zona de contacto con la lata</strong>. Las cerdas pasan entre los espacios de las barras, empujan y elevan la lata hasta el compartimento interior del robot.</p>
+<p>El equipo describe las cerdas como la <strong>unión de dos cerdas de una escoba regular</strong>. Falta registrar su longitud final, número de conjuntos, forma de unión y método de sujeción al eje. La marca, reducción, tensión, velocidad y par del motor siguen pendientes.</p>
+<h2 id="por-que-se-eligio-una-rampa-de-barras">Por qué se eligió una rampa de barras</h2>
+<p>La rampa se diseñó abierta para <strong>limitar la superficie sólida que se enfrenta a la arena</strong>. Frente a una placa continua, los espacios entre barras ofrecen pasos por los que puede desplazarse parte del material cuando el robot encuentra una irregularidad o un montículo. La intención del equipo es reducir el efecto de pala: evitar que una superficie frontal amplia acumule o empuje toda la arena que encuentra.</p>
+<p>Al limitar ese bloqueo se busca reducir la resistencia al avance y las fuerzas que podrían levantar el frente, favorecer un vuelco o detener el robot. Las barras conservan puntos de apoyo para la lata y, a la vez, <strong>dejan pasar las cerdas</strong>, de modo que estas pueden impulsarla a lo largo de la rampa. La geometría resuelve así dos necesidades: interacción con el terreno y paso del elemento recolector.</p>
+<p>Este es el <strong>criterio de diseño</strong>, todavía pendiente de validación experimental. Una menor superficie de contacto no garantiza por sí sola menor resistencia: también influyen la profundidad de entrada, la compactación de la arena, la velocidad, la rigidez de las barras y la posición del centro de masa. La separación debe permitir el paso de arena y cerdas sin que la lata caiga o se encaje entre las barras.</p>
+<h2 id="geometria-y-disposicion">Geometría y disposición</h2>
 <table>
 <thead>
 <tr>
 <th>Elemento</th>
-<th>Información requerida</th>
+<th>Información disponible</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Eje y cerdas</td>
-<td>Dimensiones finales, material, rigidez y fijación</td>
-</tr>
-<tr>
 <td>Rampa</td>
-<td>Ángulo, ancho útil, separación y sección de barras</td>
+<td>Seis barras; inclinación CAD de 35°; ancho de barra 10 mm y separación libre de 25 mm en la zona abierta</td>
 </tr>
 <tr>
-<td>Motorreductor</td>
-<td>Modelo, tensión, corriente, rpm, par, reducción y sentido de giro</td>
+<td>Dimensiones globales de la rampa</td>
+<td>116.26 × 190 × 70 mm, según STEP</td>
 </tr>
 <tr>
-<td>Transmisión</td>
-<td>Acople del motor y apoyos del eje</td>
+<td>Eje individual</td>
+<td>Longitud de 200 mm; cuerpo principal Ø12 mm</td>
 </tr>
 <tr>
-<td>Compartimento</td>
-<td>Capacidad, dimensiones, retención y extracción</td>
+<td>Posición del eje</td>
+<td>Sobre la rampa, según la explicación del equipo</td>
 </tr>
 <tr>
-<td>Identificación de color</td>
-<td>Sensor o sistema elegido, posición, iluminación y calibración</td>
+<td>Cerdas</td>
+<td>Unión de dos cerdas de escoba regular; dimensiones y fijación pendientes</td>
 </tr>
 <tr>
-<td>Descarga</td>
-<td>Mecanismo y procedimiento para entregar cada clase de lata</td>
+<td>Movimiento útil</td>
+<td>Paso de las cerdas entre las barras, con empuje hacia arriba de la rampa</td>
 </tr>
 <tr>
-<td>Atascos</td>
-<td>Detección y respuesta del operador o del programa</td>
+<td>Almacenamiento</td>
+<td>Compartimento interior con capacidad reportada de dos latas ajustadas</td>
+</tr>
+<tr>
+<td>Sensor de color</td>
+<td>Colocado encima del compartimento; modelo y calibración pendientes</td>
 </tr>
 </tbody>
 </table>
-<h2 id="validacion-prevista">Validación prevista</h2>
-<p>Registrar en video frontal y lateral el recorrido de la lata desde las cerdas hasta el compartimento. Contabilizar latas colocadas y recuperadas, pérdidas, atascos y arena recogida. Para la clasificación y descarga, probar ambas clases de latas y registrar el destino efectivo de cada una. No se han recibido resultados de estos ensayos.</p></article><nav class="pager" aria-label="Páginas del proyecto"><a href="mecanica.html"><small>Anterior</small><span>Diseño mecánico y CAD</span></a><a href="fabricacion.html"><small>Siguiente</small><span>Fabricación y ensamblaje</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#principio-de-funcionamiento">Principio de funcionamiento</a><a href="#geometria-disponible">Geometría disponible</a><a href="#residuos-y-destino">Residuos y destino</a><a href="#parametros-por-completar">Parámetros por completar</a><a href="#validacion-prevista">Validación prevista</a></nav></div></div>
+<p>Las dimensiones del CAD se detallan en <a href="mecanica.html#piezas-y-dimensiones-del-cad">Diseño mecánico</a>. La disposición final de cerdas y holguras debe comprobarse con fotografías y pruebas del mecanismo armado.</p>
+<h2 id="almacenamiento-e-identificacion-de-color">Almacenamiento e identificación de color</h2>
+<p>Después de subir la rampa, las latas se alojan dentro de la carrocería. El equipo reporta que <strong>caben dos latas ajustadas</strong>. Esta capacidad se registra como observación del equipo; faltan fotografías y un ensayo que verifique entrada, retención y salida sin atascos.</p>
+<p>Un <strong>sensor de color sobre el compartimento</strong> identifica la apariencia de la lata para determinar el depósito al que debe dirigirse el robot. Falta especificar cómo se presenta cada lata ante el sensor, cómo se evita que una lata oculte a la otra y cómo se observa la franja amarilla cuando cambia la orientación.</p>
+<table>
+<thead>
+<tr>
+<th>Apariencia</th>
+<th>Residuo representado</th>
+<th>Destino previsto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Negro mate</td>
+<td>Inorgánico</td>
+<td>Depósito rojo del escenario</td>
+</tr>
+<tr>
+<td>Negro mate con franja amarilla en el 25 % inferior</td>
+<td>Orgánico simulado</td>
+<td>Depósito verde del escenario</td>
+</tr>
+</tbody>
+</table>
+<p>La operación académica sigue siendo remota por Bluetooth. Aún se debe documentar cómo se comunica la clasificación al operador o cómo interviene en el programa. <strong>El mecanismo de descarga al depósito externo no se ha descrito todavía.</strong> El compartimento de transporte dentro del robot y los aros rojo y verde del escenario son elementos distintos.</p>
+<h2 id="fabricacion-y-ajustes-por-documentar">Fabricación y ajustes por documentar</h2>
+<ul>
+<li>Proceso, material y parámetros de impresión de rampa y eje.</li>
+<li>Unión y fijación de las cerdas; número, longitud y separación de conjuntos.</li>
+<li>Acople del motor al eje, apoyos, tornillería y tolerancias.</li>
+<li>Distancia entre eje y rampa, y holgura de las cerdas respecto a las barras.</li>
+<li>Soporte y distancia de lectura del sensor de color.</li>
+<li>Acceso al compartimento, retención de las latas y mecanismo de descarga.</li>
+</ul>
+<h2 id="pruebas-previstas">Pruebas previstas</h2>
+<p>Registrar el paso completo de una lata y después de dos latas, con vista lateral y frontal. Probar el avance frente a montículos de arena, documentando si las barras dejan pasar material, si se flexionan, si aparece un bloqueo y si se levanta el frente. Medir latas recuperadas, atascos, pérdidas y arena transportada.</p>
+<p>Para el sensor de color, ensayar ambas clases de lata en diferentes orientaciones y condiciones de iluminación, con una y dos latas en el compartimento. Los resultados se registrarán en <a href="pruebas.html">Integración y pruebas</a>.</p></article><nav class="pager" aria-label="Páginas del proyecto"><a href="mecanica.html"><small>Anterior</small><span>Diseño mecánico y CAD</span></a><a href="fabricacion.html"><small>Siguiente</small><span>Fabricación y ensamblaje</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#funcionamiento-del-mecanismo">Funcionamiento del mecanismo</a><a href="#por-que-se-eligio-una-rampa-de-barras">Por qué se eligió una rampa de barras</a><a href="#geometria-y-disposicion">Geometría y disposición</a><a href="#almacenamiento-e-identificacion-de-color">Almacenamiento e identificación de color</a><a href="#fabricacion-y-ajustes-por-documentar">Fabricación y ajustes por documentar</a><a href="#pruebas-previstas">Pruebas previstas</a></nav></div></div>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. recolección, electrónica, B16" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

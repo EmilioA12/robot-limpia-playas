@@ -2,7 +2,7 @@
 
 ## Estado de esta entrega
 
-Se dispone de un ensamble CAD que representa la estructura, movilidad por orugas y un conjunto de recolección. Se documentaron el equipo, los bocetos originales, el mando Bluetooth, el principio de recolección y los requisitos de referencia del TMR 2026. Esto permite continuar la integración, pero todavía no permite concluir que el robot recoge residuos o funciona en arena.
+Se dispone de un ensamble CAD que representa la estructura, movilidad por orugas y un conjunto de recolección. Se documentaron el equipo, los bocetos, las alternativas, el mando Bluetooth, el recolector de barras y cerdas y los requisitos TMR. Se incorporaron cuatro pares STEP/STL con dimensiones verificadas. El equipo reporta estructura en PLA, dos latas ajustadas y sensor de color sobre el compartimento. Esto permite continuar la integración, pero todavía no permite concluir que el robot recoge residuos o funciona en arena.
 
 ## Análisis a completar al terminar pruebas
 

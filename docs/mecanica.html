@@ -1,63 +1,146 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del robot limpia playas: diseño mecánico, electrónica, programación, integración y evidencias de evaluación."><meta name="theme-color" content="#175b59"><title>Diseño mecánico y CAD · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html" aria-current="page">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 1 diciembre 2026</div></aside>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html" aria-current="page">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 2 diciembre 2026</div></aside>
 <div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Diseño mecánico y CAD</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a href="#B05">B05</a><a href="#B07">B07</a><a href="#B08">B08</a></div><article><h1 id="diseno-mecanico-y-cad">Diseño mecánico y CAD</h1>
-<h2 id="ensamble-recibido">Ensamble recibido</h2>
-<p>El archivo contiene una estructura organizada como <code>Robot_recolector_v1</code>, con carrocería y base, chasis representativo y conjunto de recolección. Los nombres internos identifican orugas laterales, ruedas, soportes, seis barras de rampa, eje colector, bujes, portacerdas y tres filas de cerdas.</p>
-<p>Los nombres describen la intención del modelo; no certifican materiales, piezas comerciales ni fabricación.</p>
-<div class="viewer"><iframe src="assets/visor.html" title="Visor 3D del ensamble del robot" loading="lazy"></iframe></div>
-
-<p>Arrastra para girar; usa la rueda para acercar; clic derecho para desplazar. El visor muestra la geometría del STEP. En pantallas táctiles, arrastra para girar y usa dos dedos para acercar. Puedes restablecer la vista con el botón del visor.</p>
-<h2 id="inspeccion-geometrica">Inspección geométrica</h2>
+<h2 id="estructura-del-robot">Estructura del robot</h2>
+<p>El equipo reporta una <strong>estructura fabricada mediante impresión 3D en PLA</strong>. Se distinguen las piezas impresas —carrocería, base y componentes del recolector— del <strong>chasis comercial de orugas</strong>, cuyo panel se describe en la ficha proporcionada como aluminio de 2 mm. Los materiales individuales de rampa y eje se confirmarán en el registro de fabricación.</p>
+<p>El robot integra una rampa de seis barras, un eje con cerdas de escoba y un compartimento interior. El equipo indica que este compartimento admite <strong>dos latas ajustadas</strong> y que el sensor de color se sitúa encima de él. Las tolerancias reales y la retención se verificarán en el prototipo.</p>
+<h2 id="piezas-y-dimensiones-del-cad">Piezas y dimensiones del CAD</h2>
+<p>Las medidas siguientes se obtuvieron al importar los archivos STEP entregados el 2 de diciembre de 2026. Se expresan en milímetros y corresponden a la caja envolvente de cada pieza en sus ejes originales; no son mediciones de las piezas impresas.</p>
 <table>
 <thead>
 <tr>
-<th>Dato</th>
-<th>Resultado</th>
+<th>Pieza</th>
+<th>Extensión X × Y × Z (mm)</th>
+<th>Detalles comprobados en CAD</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Unidad declarada en STEP</td>
-<td>Milímetro</td>
+<td>Carrocería</td>
+<td>190 × 200 × 120</td>
+<td>Una pieza sólida en el STEP</td>
 </tr>
 <tr>
-<td>Extensión en eje X del CAD</td>
-<td>280.58 mm</td>
+<td>Base hueca</td>
+<td>138 × 72 × 20</td>
+<td>Una pieza sólida en el STEP</td>
 </tr>
 <tr>
-<td>Extensión en eje Y del CAD</td>
-<td>230.00 mm</td>
+<td>Rampa de barras</td>
+<td>116.26 × 190 × 70</td>
+<td>Seis barras; planos inclinados 35° respecto a horizontal</td>
 </tr>
 <tr>
-<td>Extensión en eje Z del CAD</td>
-<td>185.40 mm</td>
-</tr>
-<tr>
-<td>Sólidos importados</td>
-<td>65</td>
-</tr>
-<tr>
-<td>Archivo fuente</td>
-<td>Robot_recolector_ensamble_v1(3).step</td>
+<td>Eje recolector</td>
+<td>200 × 12 × 12</td>
+<td>Cuerpo cilíndrico principal Ø12 mm y 172 mm de longitud; extremo de apoyo Ø6 mm</td>
 </tr>
 </tbody>
 </table>
-<p>Las extensiones son la caja envolvente del ensamble completo en sus coordenadas originales. No se asignan todavía a largo, ancho y altura funcionales. Los 65 sólidos no equivalen a 65 piezas de fabricación ni a cantidades definitivas de la BOM.</p>
-<h2 id="descargas">Descargas</h2>
+<p>En la zona separada de la rampa, cada barra mide <strong>10 mm de ancho</strong> y el espacio libre entre barras contiguas es de <strong>25 mm</strong>, con paso entre centros de <strong>35 mm</strong>. El ancho total de 190 mm incluye la estructura de unión. La inclinación de 35° se comprobó en las caras planas de las barras, no se dedujo únicamente del nombre del archivo.</p>
+<p>Los cuatro pares STEP/STL tienen cajas envolventes coincidentes con diferencia menor de 0.01 mm. STEP declara milímetros; STL no almacena unidades, por lo que se debe abrir como milímetros para mantener la escala correspondiente. Esta comprobación de dimensiones no certifica identidad topológica ni el estado físico de impresión.</p>
+<h2 id="catalogo-de-piezas">Catálogo de piezas</h2>
+<p>Las imágenes son <strong>vistas geométricas generadas desde los STEP</strong>, identificadas por pieza. Las fotografías reales de las piezas impresas se incorporarán cuando el equipo las entregue.</p>
+<h3 id="carroceria">Carrocería</h3>
+<figure class="cover"><img src="assets/piezas/carroceria-cad.png" alt="Vista CAD de carrocería" loading="lazy"><figcaption>Carrocería · Vista CAD del archivo recibido. Fotografía de la pieza impresa pendiente.</figcaption></figure>
+
+<p><a href="assets/piezas/Carroceria_RC_190x200x120_v1.step">Descargar STEP</a> · <a href="assets/piezas/Carroceria_RC_190x200x120_v1.stl">Descargar STL</a></p>
+<h3 id="base-hueca">Base hueca</h3>
+<figure class="cover"><img src="assets/piezas/base-cad.png" alt="Vista CAD de base hueca" loading="lazy"><figcaption>Base hueca · Vista CAD del archivo recibido. Fotografía de la pieza impresa pendiente.</figcaption></figure>
+
+<p><a href="assets/piezas/Base_hueca_RC_138x72x20_v1.step">Descargar STEP</a> · <a href="assets/piezas/Base_hueca_RC_138x72x20_v1.stl">Descargar STL</a></p>
+<h3 id="rampa-de-seis-barras">Rampa de seis barras</h3>
+<figure class="cover"><img src="assets/piezas/rampa-cad.png" alt="Vista CAD de rampa de seis barras" loading="lazy"><figcaption>Rampa de seis barras · Vista CAD del archivo recibido. Fotografía de la pieza impresa pendiente.</figcaption></figure>
+
+<p><a href="assets/piezas/Rampa_peine_6_barras_35grados_v1.step">Descargar STEP</a> · <a href="assets/piezas/Rampa_peine_6_barras_35grados_v1.stl">Descargar STL</a></p>
+<h3 id="eje-recolector-de-200-mm">Eje recolector de 200 mm</h3>
+<figure class="cover"><img src="assets/piezas/eje-cad.png" alt="Vista CAD de eje recolector de 200 mm" loading="lazy"><figcaption>Eje recolector de 200 mm · Vista CAD del archivo recibido. Fotografía de la pieza impresa pendiente.</figcaption></figure>
+
+<p><a href="assets/piezas/Eje_recolector_200mm_v1.step">Descargar STEP</a> · <a href="assets/piezas/Eje_recolector_200mm_v1.stl">Descargar STL</a></p>
+<h2 id="chasis-comercial-de-orugas">Chasis comercial de orugas</h2>
+<p>Datos de producto proporcionados por el equipo; aún faltan marca, modelo, enlace de adquisición y medición directa del conjunto comprado.</p>
+<table>
+<thead>
+<tr>
+<th>Parámetro de producto</th>
+<th>Valor comunicado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dimensiones del producto, largo × ancho × alto</td>
+<td>7.6 × 6.42 × 2.36 pulgadas; aproximadamente 193.04 × 163.07 × 59.94 mm</td>
+</tr>
+<tr>
+<td>Peso del producto</td>
+<td>0.47 kg</td>
+</tr>
+<tr>
+<td>Material del panel</td>
+<td>Aluminio de 2 mm</td>
+</tr>
+<tr>
+<td>Tratamiento superficial</td>
+<td>«Oxidación de chorro de arena», según la descripción proporcionada</td>
+</tr>
+</tbody>
+</table>
+<p>Estas dimensiones se registran como <strong>medidas globales del producto</strong>. No se presentan como cotas del panel de aluminio aislado ni como tamaño del robot completo. El peso de 0.47 kg corresponde al producto descrito, no al robot terminado.</p>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Rueda de conducción</th>
+<th>Rueda de rodamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Material</td>
+<td>Plástico</td>
+<td>Plástico</td>
+</tr>
+<tr>
+<td>Color descrito</td>
+<td>Gris</td>
+<td>Plateado</td>
+</tr>
+<tr>
+<td>Tamaño comunicado</td>
+<td>50 × 33 mm</td>
+<td>50 × 35 mm</td>
+</tr>
+<tr>
+<td>Apertura indicada en la ficha</td>
+<td>M3</td>
+<td>M4</td>
+</tr>
+<tr>
+<td>Diámetro de acoplamiento</td>
+<td>Opciones 4 / 5 / 6 mm; opción instalada pendiente</td>
+<td>No indicado</td>
+</tr>
+<tr>
+<td>Tipo</td>
+<td>Con conectores</td>
+<td>No indicado</td>
+</tr>
+</tbody>
+</table>
+<p>Las designaciones M3/M4 y las medidas de las ruedas se transcriben de la información del equipo. No se infiere el diámetro de un taladro de paso ni se selecciona una variante de acoplamiento sin revisar la pieza real.</p>
+<h2 id="ensamble-general-de-referencia">Ensamble general de referencia</h2>
+<div class="viewer"><iframe src="assets/visor.html" title="Visor 3D del ensamble de referencia del robot" loading="lazy"></iframe></div>
+
+<p>Arrastra para girar; usa la rueda para acercar; clic derecho para desplazar. En dispositivos táctiles, arrastra para girar y usa dos dedos para acercar.</p>
+<p>El ensamble adjuntado como <code>Robot_recolector_ensamble_v1(5).step</code> coincide byte a byte con el ensamble recibido anteriormente. Contiene 65 sólidos y una caja envolvente de <strong>280.58 × 230.00 × 185.40 mm</strong> en sus ejes CAD.</p>
+<p><strong>Diferencia entre revisiones:</strong> el ensamble general conserva un eje representativo identificado como <code>D6_L230</code>, mientras que el STEP individual nuevo define un eje de <strong>200 mm de longitud</strong> con cuerpo principal de <strong>Ø12 mm</strong>. Se publican ambas fuentes sin modificar su geometría. El visor sigue mostrando el ensamble de referencia; no se presenta como ensamblaje final actualizado con la nueva pieza.</p>
+<h2 id="descargas-y-trazabilidad">Descargas y trazabilidad</h2>
 <ul>
-<li><a href="assets/Robot_recolector_ensamble_v1.step">Ensamble STEP original</a>.</li>
-<li><a href="assets/inspeccion.json">Informe de inspección y huella SHA-256</a>.</li>
-<li><a href="assets/modelo-cad.png">Vista del CAD</a>.</li>
+<li><a href="assets/Robot_recolector_ensamble_v1.step">Ensamble STEP de referencia</a>.</li>
+<li><a href="assets/piezas/inspeccion-piezas.json">Inspección de las cuatro piezas, dimensiones y huellas SHA-256</a>.</li>
+<li><a href="assets/inspeccion.json">Inspección del ensamble de referencia</a>.</li>
+<li><a href="assets/bom_mecanica.csv">Lista de materiales mecánicos</a>.</li>
 </ul>
-<p>El STEP permite intercambio geométrico, pero no necesariamente conserva el árbol paramétrico del programa de origen. Para B07 se deben incorporar también los archivos nativos editables y los archivos efectivamente usados en fabricación, por versión.</p>
-<h2 id="alcance-y-pendientes-del-diseno">Alcance y pendientes del diseño</h2>
-<ol>
-<li>Confirmar qué partes del chasis representativo corresponden al equipo comprado.</li>
-<li>Documentar accionamientos, transmisiones, fijaciones y tolerancias reales.</li>
-<li>Confirmar diámetro y longitud del eje: su nombre interno incluye <code>D6_L230</code>, pero esto no constituye un plano ni una aprobación de esas medidas.</li>
-<li>Añadir planos acotados, materiales y ajustes de cada pieza relevante.</li>
-<li>Medir el robot ensamblado y contrastar dimensiones con el CAD.</li>
-</ol>
-<p><strong>Pendientes B05–B08:</strong> especificación mecánica completa, BOM validada, piezas editables finales y planos. El modelo recibido es una base, no una demostración de cumplimiento de todos estos puntos.</p><section class="evidence-section"><h2 id="evidencias">Evidencias para la evaluación</h2><p>Espacios para documentar cada requisito con los archivos y resultados del robot.</p><section class="evidence-item" id="B05"><div class="evidence-heading"><span class="criterion-id">B05</span><h3>Arquitectura y dimensiones mecánicas</h3><span class="pending">Pendiente de validación</span></div><p>Cotas del robot y de sus mecanismos; detalles de fijación, acople del motor y holguras.</p><p class="available">Disponible: <a href="assets/Robot_recolector_ensamble_v1.step">ensamble STEP</a> y <a href="mecanica.html#ensamble-recibido">visor 3D</a>. Faltan los demás elementos indicados.</p></section><section class="evidence-item" id="B07"><div class="evidence-heading"><span class="criterion-id">B07</span><h3>Archivos editables y de fabricación</h3><span class="pending">Pendiente de validación</span></div><p>Proyecto CAD nativo y archivos que se utilizaron para fabricar cada versión del robot; el STEP ya está disponible.</p><p class="available">Disponible: <a href="assets/Robot_recolector_ensamble_v1.step">ensamble STEP</a> y <a href="mecanica.html#ensamble-recibido">visor 3D</a>. Faltan los demás elementos indicados.</p></section><section class="evidence-item" id="B08"><div class="evidence-heading"><span class="criterion-id">B08</span><h3>Planos de fabricación</h3><span class="pending">Pendiente de validación</span></div><p>Planos acotados de carrocería, base, rampa, eje y soportes, con materiales y tolerancias necesarias.</p><p class="evidence-placeholder">Evidencia pendiente de incorporar.</p></section></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="arquitectura.html"><small>Anterior</small><span>Arquitectura</span></a><a href="recoleccion.html"><small>Siguiente</small><span>Sistema de recolección</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#ensamble-recibido">Ensamble recibido</a><a href="#inspeccion-geometrica">Inspección geométrica</a><a href="#descargas">Descargas</a><a href="#alcance-y-pendientes-del-diseno">Alcance y pendientes del diseño</a><a href="#evidencias">Evidencias por criterio</a></nav></div></div>
+<p>El STEP conserva geometría de intercambio, pero no necesariamente el árbol paramétrico nativo. Permanecen pendientes los proyectos nativos cuando existan, los planos acotados, las fijaciones reales y la correspondencia de cada archivo con la pieza efectivamente impresa.</p><section class="evidence-section"><h2 id="evidencias">Evidencias para la evaluación</h2><p>Espacios para documentar cada requisito con los archivos y resultados del robot.</p><section class="evidence-item" id="B05"><div class="evidence-heading"><span class="criterion-id">B05</span><h3>Arquitectura y dimensiones mecánicas</h3><span class="pending">Geometría y ficha de chasis disponibles</span></div><p>Cotas del robot y de sus mecanismos; detalles de fijación, acople del motor y holguras.</p><p class="available">Medidas de cuatro piezas verificadas en CAD y datos del chasis aportados; fijaciones y prototipo físico pendientes. <a href="mecanica.html#piezas-y-dimensiones-del-cad">Consultar documentación</a></p></section><section class="evidence-item" id="B07"><div class="evidence-heading"><span class="criterion-id">B07</span><h3>Archivos editables y de fabricación</h3><span class="pending">Cuatro pares STEP/STL disponibles</span></div><p>Proyecto CAD nativo y archivos que se utilizaron para fabricar cada versión del robot; el STEP ya está disponible.</p><p class="available">Archivos recibidos y publicados; falta confirmar correspondencia con la fabricación y actualizar el ensamble final. <a href="mecanica.html#catalogo-de-piezas">Consultar documentación</a></p></section><section class="evidence-item" id="B08"><div class="evidence-heading"><span class="criterion-id">B08</span><h3>Planos de fabricación</h3><span class="pending">Pendiente de validación</span></div><p>Planos acotados de carrocería, base, rampa, eje y soportes, con materiales y tolerancias necesarias.</p><p class="evidence-placeholder">Evidencia pendiente de incorporar.</p></section></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="arquitectura.html"><small>Anterior</small><span>Arquitectura</span></a><a href="recoleccion.html"><small>Siguiente</small><span>Sistema de recolección</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#estructura-del-robot">Estructura del robot</a><a href="#piezas-y-dimensiones-del-cad">Piezas y dimensiones del CAD</a><a href="#catalogo-de-piezas">Catálogo de piezas</a><a href="#chasis-comercial-de-orugas">Chasis comercial de orugas</a><a href="#ensamble-general-de-referencia">Ensamble general de referencia</a><a href="#descargas-y-trazabilidad">Descargas y trazabilidad</a><a href="#evidencias">Evidencias por criterio</a></nav></div></div>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. recolección, electrónica, B16" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

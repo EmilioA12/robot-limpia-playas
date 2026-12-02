@@ -20,9 +20,9 @@
 
 1. Datos del punto 3: piezas, dimensiones finales, materiales, fabricación y montaje.
 2. Modelos exactos de placa, sensor infrarrojo, motores, drivers y batería.
-3. Sistema de identificación de color y mecanismo de descarga.
+3. Modelo del sensor de color, lectura sobre el compartimento y mecanismo de descarga.
 4. Firmware, capturas de la aplicación y pruebas reales.
-5. Confirmar formato de la fecha 12/2/2026 y alcance de B29 con una versión física.
+5. Aclarar el alcance de B29 con una versión física.
 
 ## 30/11/2026 · Estructura de la página
 
@@ -35,8 +35,20 @@
 
 - Integrantes: Emilio Acuña, Joel Riovalle y Alonso Cruz; Universidad Iberoamericana.
 - Materia: Integración Mecatrónica. Docentes: Huber Giron y Janet Lopez.
-- Fecha comunicada: 12/2/2026, pendiente de confirmar el formato.
+- Fecha comunicada inicialmente como 12/2/2026; confirmada el 02/12 como 2 de diciembre de 2026.
 - Se solicita una versión física con hardware orientado a las tareas TMR; la entrega se controla por Bluetooth con Arduino Bluetooth y mini ESP32.
 - Se documentaron orugas, sensor infrarrojo para objetos y elevación de latas por rampa y cerdas.
 - Se incorporaron los bocetos originales y el reglamento aportados.
 - Clasificación de color, descarga y detección del borde permanecen por especificar.
+
+## 02/12/2026 · Mecánica, fabricación y alternativas
+
+- Fecha confirmada: 2 de diciembre de 2026.
+- Alternativa considerada: coche con ruedas grandes y anchas, más una garra para levantar latas.
+- Estructura impresa en PLA reportada; ficha del chasis comercial con panel de aluminio y ruedas recibida.
+- Cuatro pares STEP/STL incorporados: carrocería, base, rampa y eje. Se verificaron sus dimensiones y coincidencia de cajas envolventes.
+- Rampa: seis barras, ancho 10 mm, separación libre 25 mm e inclinación de 35° en el CAD.
+- Cerdas formadas por unión de dos cerdas de escoba; giran hacia arriba de la rampa pasando entre las barras.
+- Capacidad reportada: dos latas ajustadas. Sensor de color situado encima del compartimento.
+- El ensamble adjuntado coincide con el anterior y mantiene un eje representativo de 230 mm; la pieza individual mide 200 mm. Actualización del ensamble final pendiente.
+- Fotos de piezas impresas, parámetros de impresión, fijaciones y pruebas pendientes.

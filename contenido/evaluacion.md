@@ -12,20 +12,20 @@ Los **31 criterios** de la rúbrica cuentan con un apartado en esta página. La 
 |---|---|---|---|
 | B01 | [Problema, objetivos y requisitos](concepto.html#B01) | 3 | Definición documentada; metas pendientes |
 | B02 | [Bocetos de la solución](concepto.html#B02) | 3 | Bocetos disponibles |
-| B03 | [Alternativas y selección](concepto.html#B03) | 3 | Justificación parcial |
+| B03 | [Alternativas y selección](concepto.html#B03) | 3 | Alternativas documentadas; comparación cualitativa |
 | B04 | [Arquitectura general](arquitectura.html#B04) | 3 | Arquitectura funcional documentada |
 
 ## Mecánica y fabricación
 
 | Criterio | Apartado | Peso | Evidencia |
 |---|---|---|---|
-| B05 | [Arquitectura y dimensiones mecánicas](mecanica.html#B05) | 3 | Pendiente de validación |
-| B06 | [Lista de materiales mecánicos](fabricacion.html#B06) | 4 | Pendiente de validación |
-| B07 | [Archivos editables y de fabricación](mecanica.html#B07) | 4 | Pendiente de validación |
+| B05 | [Arquitectura y dimensiones mecánicas](mecanica.html#B05) | 3 | Geometría y ficha de chasis disponibles |
+| B06 | [Lista de materiales mecánicos](fabricacion.html#B06) | 4 | BOM mecánica parcial |
+| B07 | [Archivos editables y de fabricación](mecanica.html#B07) | 4 | Cuatro pares STEP/STL disponibles |
 | B08 | [Planos de fabricación](mecanica.html#B08) | 4 | Pendiente de validación |
-| B09 | [Registro de fabricación por versión](fabricacion.html#B09) | 3 | Pendiente de validación |
+| B09 | [Registro de fabricación por versión](fabricacion.html#B09) | 3 | Proceso y material parcialmente documentados |
 | B10 | [Secuencia de construcción y ensamblaje](fabricacion.html#B10) | 3 | Pendiente de validación |
-| B11 | [Evidencia de las versiones ensambladas](fabricacion.html#B11) | 4 | Pendiente de validación |
+| B11 | [Evidencia de las versiones ensambladas](fabricacion.html#B11) | 4 | Fotografías físicas pendientes |
 | B12 | [Pruebas mecánicas](pruebas.html#B12) | 3 | Pendiente de validación |
 
 ## Electrónica

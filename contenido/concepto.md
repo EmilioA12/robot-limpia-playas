@@ -16,7 +16,7 @@ Diseñar, fabricar e integrar una versión física de un robot limpia playas con
 - Incorporar un sensor infrarrojo para detectar objetos y definir su intervención en la evasión de obstáculos.
 - Implementar una rampa y un eje con cerdas que eleven las latas al girar.
 - Transportar las latas en el compartimento interior del robot.
-- Preparar las funciones de identificación de color y descarga en los depósitos correspondientes; componentes y mecanismo pendientes de especificar.
+- Identificar el color con un sensor sobre el compartimento y definir la descarga en los depósitos correspondientes; modelo del sensor y mecanismo de descarga pendientes.
 - Controlar la entrega escolar desde Arduino Bluetooth, mediante el Bluetooth de la placa mini ESP32; variante exacta y protocolo por confirmar.
 - Registrar diseño, fabricación, conexiones, código y pruebas de la versión presentada.
 
@@ -43,13 +43,13 @@ La tabla de puntuación permite también depositar una lata negra-amarilla en el
 |---|---|---|---|---|
 | R01 | Desplazarse sobre arena mediante orugas | Equipo y escenario TMR | Ensayo P01: recorrido, tiempo y atascos; incluir 30 s de actividad sin atasco como referencia TMR | Hardware elegido; prueba pendiente |
 | R02 | Recoger latas con la rampa y el eje de cerdas | Equipo | P02: latas colocadas, elevadas y recogidas; registrar atascos | Funcionamiento descrito; prueba pendiente |
-| R03 | Retener las latas durante el transporte | Equipo | P03: contenido antes y después de un recorrido con giros | Capacidad y retención por medir |
+| R03 | Retener las latas durante el transporte | Equipo | P03: contenido antes y después de un recorrido con giros | Dos latas ajustadas según el equipo; retención por ensayar |
 | R04 | Alimentar el robot durante una secuencia completa | Equipo; rondas TMR de hasta 5 min | P04: duración, tensión y corriente bajo carga; meta académica por confirmar | Batería y consumo pendientes |
 | R05 | Ejecutar órdenes de movimiento y paro por Bluetooth | Alcance académico | P05: comandos desde la aplicación, respuesta y pérdida de enlace | Placa y aplicación indicadas; código pendiente |
 | R06 | Documentar la construcción de una versión física reproducible | Equipo y evaluación | Revisar CAD, piezas, materiales, montaje, electrónica y firmware finales | En desarrollo |
 | R07 | Operar en modo remoto durante la entrega | Equipo | P06: secuencia completa mediante Arduino Bluetooth | Modo definido; demostración pendiente |
 | R08 | Detectar objetos y apoyar la evasión de obstáculos | Equipo y escenario TMR | P07: distancias, respuesta del sensor y maniobra; definir si interviene el operador o el programa | Sensor infrarrojo indicado; modelo y lógica pendientes |
-| R09 | Distinguir latas negras de negras con franja amarilla | Equipo y modalidad con separación | P08: clasificación por tipo, orientación e iluminación | Método y sensor pendientes |
+| R09 | Distinguir latas negras de negras con franja amarilla | Equipo y modalidad con separación | P08: clasificación por tipo, orientación e iluminación | Sensor sobre el compartimento confirmado; modelo y validación pendientes |
 | R10 | Descargar cada tipo en su depósito correspondiente | Equipo y modalidad con separación | P09: tipo de lata, destino y permanencia tras descarga | Mecanismo pendiente |
 | R11 | Caber inicialmente en 50 × 50 × 50 cm | Reglamento TMR, p. 3 | Medir el prototipo físico completo en posición inicial | Verificación física pendiente |
 | R12 | Reconocer y evitar abandonar la zona de arena | Reglamento TMR, pp. 1, 3 y 5 | P10: identificación del borde y respuesta; hardware por definir | Requisito identificado, solución pendiente |
@@ -60,7 +60,7 @@ La detección de un obstáculo no demuestra por sí sola su evasión. Del mismo 
 
 El reglamento describe una isla de arena de aproximadamente **11 × 5 m**, sobre una lona azul de **12 × 6 m**, con una franja exterior que representa el mar. La arena es de construcción, limpia y seca en la medida de lo posible; puede presentar montículos de **5 a 10 cm**. La iluminación es exterior y variable, y los obstáculos incluyen un maniquí, una silla y una sombrilla (p. 2).
 
-Estos valores sirven como condiciones de referencia para diseñar ensayos; todavía no se ha demostrado que el prototipo los supere. Permanecen por definir el presupuesto, masa, capacidad del depósito, autonomía académica, distancia de detección y metas de desempeño de recolección y clasificación.
+Estos valores sirven como condiciones de referencia para diseñar ensayos; todavía no se ha demostrado que el prototipo los supere. Permanecen por definir el presupuesto, masa, dimensiones útiles del depósito, autonomía académica, distancia de detección y metas de desempeño de recolección y clasificación.
 
 ## Bocetos originales
 
@@ -70,16 +70,21 @@ La lámina muestra la disposición de las orugas, la carrocería, la rampa front
 
 [Descargar bocetos originales](assets/bocetos-originales.jpg).
 
-## Selección de la solución
+## Alternativas y selección
 
-| Decisión confirmada | Justificación aportada por el equipo | Aspecto que falta comprobar |
+El equipo consideró **un coche con ruedas de gran diámetro y ancho, equipado con una garra para levantar las latas**. La solución seleccionada combina **orugas, rampa de barras y eje con cerdas**. La comparación siguiente es cualitativa y documenta la lógica del diseño; no corresponde a ensayos comparativos medidos.
+
+| Aspecto | Alternativa considerada: ruedas y garra | Solución seleccionada: orugas y rampa con cerdas |
 |---|---|---|
-| Orugas | Se eligen para facilitar el desplazamiento sobre arena | Tracción, giros, desniveles y atascos |
-| Rampa y eje con cerdas | El giro de las cerdas eleva las latas por la rampa | Transferencia al compartimento y confiabilidad de captura |
-| Sensor infrarrojo | Se incorpora para detectar objetos y apoyar la evasión | Alcance, respuesta bajo iluminación exterior y maniobra |
-| Mini ESP32 y Arduino Bluetooth | Permiten plantear el mando remoto de la entrega académica | Variante de placa, compatibilidad Bluetooth y comandos |
+| Movilidad en arena | Ruedas grandes y anchas planteadas para moverse sobre arena | Orugas elegidas por el equipo para facilitar el desplazamiento; tracción y giros por validar |
+| Captura de latas | Acercar la garra, sujetar la lata y elevarla | Hacer contacto frontal y elevar la lata mediante el giro de las cerdas entre las barras |
+| Coordinación del mecanismo | Requiere coordinar aproximación, cierre, elevación y liberación de la garra | La elevación se obtiene mediante el eje giratorio y la rampa; su transferencia al depósito debe verificarse |
+| Interacción con irregularidades | Depende del despeje y de la posición de la garra | Las barras separadas buscan dejar pasar arena y reducir el efecto de pala frente a montículos |
+| Riesgos por evaluar | Sujeción de latas, alineación de la garra y movilidad sobre terreno irregular | Flexión de barras, atascos, paso de las cerdas, captura y retención de latas |
 
-La solución seleccionada y sus razones iniciales están documentadas. **B03 sigue parcial:** aún falta explicar qué alternativas se consideraron realmente y presentar una comparación técnica. No se atribuyen al equipo opciones descartadas que no ha comunicado.
+La justificación comunicada por el equipo se centra en la movilidad por orugas y en una rampa abierta que limite la superficie sólida que se enfrenta a la arena. Las cerdas pasan entre las barras y elevan las latas hacia el compartimento. No se dispone de medidas de costo, consumo, velocidad o desempeño que permitan afirmar superioridad cuantitativa sobre la alternativa con ruedas y garra.
+
+El **sensor infrarrojo** se destina a detectar objetos. Un **sensor de color colocado sobre el compartimento** identifica el tipo de lata para decidir el depósito de destino; su modelo, calibración y comunicación con el operador están por documentar. La entrega académica se controla por Bluetooth mediante mini ESP32 y Arduino Bluetooth.
 
 ## Referencias
 

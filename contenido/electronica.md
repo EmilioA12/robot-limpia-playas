@@ -1,6 +1,6 @@
 # Electrónica
 
-**Estado:** el equipo identifica una placa mini ESP32, enlace Bluetooth, un sensor infrarrojo para objetos y un motorreductor amarillo para el recolector. Los modelos exactos, alimentación, drivers, esquemático y tarjeta están pendientes de documentar.
+**Estado:** el equipo identifica una placa mini ESP32, enlace Bluetooth, un sensor infrarrojo para objetos, un sensor de color sobre el compartimento y un motorreductor amarillo para el recolector. Los modelos exactos, alimentación, drivers, esquemático y tarjeta están pendientes de documentar.
 
 ## Accionamiento confirmado
 
@@ -10,7 +10,7 @@ El eje de recolección usa un motorreductor amarillo, según el equipo el 30/11/
 
 La aplicación indicada es **Arduino Bluetooth**, conectada al Bluetooth de la placa **mini ESP32** para el mando remoto. Hace falta identificar la variante exacta de la placa, el enlace o versión de la aplicación y el tipo de Bluetooth utilizado para comprobar compatibilidad.
 
-El sensor infrarrojo está previsto para detectar objetos; no se le atribuye identificación de color. La detección de latas negras y negras con franja amarilla requiere especificar el sistema de percepción elegido. Tampoco se ha definido todavía el hardware para reconocer el borde de arena.
+El sensor infrarrojo está previsto para detectar objetos; no se le atribuye identificación de color. La detección de latas negras y negras con franja amarilla utiliza un sensor de color colocado sobre el compartimento. Faltan modelo, alimentación, interfaz, distancia de lectura y calibración. Tampoco se ha definido todavía el hardware para reconocer el borde de arena.
 
 ## Datos que necesitamos primero
 

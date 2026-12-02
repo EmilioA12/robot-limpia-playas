@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del robot limpia playas: diseño mecánico, electrónica, programación, integración y evidencias de evaluación."><meta name="theme-color" content="#175b59"><title>Arquitectura · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html" aria-current="page">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 1 diciembre 2026</div></aside>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html" aria-current="page">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 2 diciembre 2026</div></aside>
 <div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Arquitectura</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a href="#B04">B04</a></div><article><h1 id="arquitectura-general">Arquitectura general</h1>
 <h2 id="organizacion-funcional">Organización funcional</h2>
 <p>La arquitectura reúne las decisiones comunicadas por el equipo para una versión física teleoperada. El mando llega desde Arduino Bluetooth a la placa mini ESP32. Las etapas de potencia, alimentación y detalles de conexión se completarán al recibir las especificaciones electrónicas.</p>
 <p><img alt="Diagrama funcional del robot teleoperado, con módulos confirmados y módulos pendientes" src="assets/arquitectura-funcional.svg" /></p>
-<p>El diagrama representa relaciones funcionales, no un esquemático eléctrico ni conexiones de pines. Las funciones de color y descarga aparecen como pendientes de definición.</p>
+<p>El diagrama representa relaciones funcionales, no un esquemático eléctrico ni conexiones de pines. Se confirma un sensor de color sobre el compartimento; su modelo y la descarga siguen por definir.</p>
 <h2 id="subsistemas-e-interfaces">Subsistemas e interfaces</h2>
 <table>
 <thead>
@@ -51,13 +51,13 @@
 <td>Almacenamiento</td>
 <td>Retener las latas durante el transporte</td>
 <td>Compartimento interior de la carrocería</td>
-<td>Ubicación confirmada; capacidad pendiente</td>
+<td>Ubicación confirmada; dos latas ajustadas según el equipo</td>
 </tr>
 <tr>
 <td>Clasificación de color</td>
 <td>Distinguir las dos clases de latas</td>
 <td>Percepción y decisión de destino</td>
-<td>Función requerida; hardware pendiente</td>
+<td>Sensor sobre el compartimento confirmado; modelo y pruebas pendientes</td>
 </tr>
 <tr>
 <td>Descarga</td>
@@ -80,7 +80,7 @@
 </tbody>
 </table>
 <h2 id="flujo-de-material">Flujo de material</h2>
-<p>La secuencia prevista es: las cerdas en rotación elevan la lata por la rampa; la lata entra al compartimento interior; el robot la transporta; finalmente se entrega al depósito externo correspondiente. La posición donde se identificará el color y el modo de separar y descargar las latas están por definir.</p>
+<p>La secuencia prevista es: las cerdas en rotación elevan la lata por la rampa; la lata entra al compartimento interior; el robot la transporta; finalmente se entrega al depósito externo correspondiente. El color se detectará desde arriba del compartimento. El modo de presentar cada lata al sensor, separar y descargar las latas está por definir.</p>
 <h2 id="alcance-del-control">Alcance del control</h2>
 <p>En la entrega académica se utiliza mando remoto por Bluetooth. Falta precisar si el sensor infrarrojo generará una señal para el operador, un paro automático o una maniobra de evasión programada. La autonomía exigida por la competencia se conserva como referencia de desarrollo posterior, sin atribuirla al firmware de esta entrega.</p>
 <h2 id="interfaces-por-completar">Interfaces por completar</h2>
@@ -106,7 +106,7 @@
 </tr>
 <tr>
 <td>Identificación de color y decisión</td>
-<td>Sensor o sistema elegido, posición y calibración</td>
+<td>Modelo del sensor situado sobre el compartimento, distancia, soporte y calibración</td>
 </tr>
 <tr>
 <td>Alimentación y cargas</td>

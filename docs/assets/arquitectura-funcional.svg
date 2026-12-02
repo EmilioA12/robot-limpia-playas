@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" role="img" aria-labelledby="title desc">
-<title id="title">Arquitectura funcional de la entrega teleoperada</title><desc id="desc">El operador envía órdenes desde Arduino Bluetooth al mini ESP32. El sensor infrarrojo entrega detecciones al control; la identificación de color está pendiente. Las etapas de potencia por especificar accionan la movilidad por orugas y el recolector. La alimentación y el mecanismo de descarga están por definir.</desc>
+<title id="title">Arquitectura funcional de la entrega teleoperada</title><desc id="desc">El operador envía órdenes desde Arduino Bluetooth al mini ESP32. El sensor infrarrojo entrega detecciones al control; el sensor de color se sitúa sobre el compartimento, con modelo pendiente. Las etapas de potencia por especificar accionan la movilidad por orugas y el recolector. La alimentación y el mecanismo de descarga están por definir.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#537977"/></marker></defs>
 <rect width="1000" height="800" rx="12" fill="#f5f8f8"/>
 <g font-family="system-ui, sans-serif" fill="#233638" text-anchor="middle">
@@ -18,7 +18,7 @@
 <rect x="32" y="235" width="260" height="80" rx="8" fill="white" stroke="#88aaa7"/>
 <text x="162" y="265" font-size="18" font-weight="600">Sensor infrarrojo</text><text x="162" y="292" font-size="16">Detección de objetos</text>
 <rect x="708" y="235" width="260" height="80" rx="8" fill="#fbf7ed" stroke="#a38c54" stroke-dasharray="6 5"/>
-<text x="838" y="265" font-size="18" font-weight="600">Identificación de color</text><text x="838" y="292" font-size="16">Hardware pendiente</text>
+<text x="838" y="265" font-size="18" font-weight="600">Identificación de color</text><text x="838" y="292" font-size="16">Sobre el compartimento</text>
 <rect x="325" y="390" width="350" height="80" rx="8" fill="#fbf7ed" stroke="#a38c54" stroke-dasharray="6 5"/>
 <text x="500" y="421" font-size="19" font-weight="600">Etapas de accionamiento</text><text x="500" y="449" font-size="16">Drivers y conexiones pendientes</text>
 <rect x="100" y="535" width="330" height="80" rx="8" fill="white" stroke="#88aaa7"/>

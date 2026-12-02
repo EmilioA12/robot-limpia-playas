@@ -1,48 +1,116 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del robot limpia playas: diseño mecánico, electrónica, programación, integración y evidencias de evaluación."><meta name="theme-color" content="#175b59"><title>Fabricación y ensamblaje · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html" aria-current="page">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 1 diciembre 2026</div></aside>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html" aria-current="page">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 2 diciembre 2026</div></aside>
 <div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Fabricación y ensamblaje</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a href="#B06">B06</a><a href="#B09">B09</a><a href="#B10">B10</a><a href="#B11">B11</a></div><article><h1 id="fabricacion-y-ensamblaje">Fabricación y ensamblaje</h1>
-<h2 id="lista-de-materiales-mecanicos">Lista de materiales mecánicos</h2>
-<p>La <a href="assets/bom_mecanica.csv">lista de materiales mecánicos</a> separa descripción, cantidad, material, dimensiones, proveedor, costo y evidencia. Los campos desconocidos quedan vacíos. Los nombres del CAD no se convierten automáticamente en materiales o componentes confirmados.</p>
-<h2 id="versiones">Versiones</h2>
+<h2 id="materiales-y-fabricacion-reportados">Materiales y fabricación reportados</h2>
+<p>El equipo informa que la estructura propia del robot se fabricó en <strong>PLA mediante impresión 3D</strong>. Se entregaron cuatro pares STEP/STL: carrocería, base hueca, rampa y eje. El panel del chasis comercial de orugas se describe por separado como aluminio de 2 mm.</p>
+<p>Las vistas de las piezas y sus descargas están en el <a href="mecanica.html#catalogo-de-piezas">catálogo mecánico</a>. Las imágenes disponibles son representaciones CAD; aún no se han recibido fotografías reales de estas piezas impresas.</p>
+<h2 id="registro-por-pieza">Registro por pieza</h2>
 <table>
 <thead>
 <tr>
-<th>Versión</th>
-<th>Tipo</th>
-<th>Disponible</th>
+<th>Identificador</th>
+<th>Pieza</th>
+<th>Archivo disponible</th>
+<th>Material documentado</th>
+<th>Registro pendiente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MEC-01</td>
+<td>Carrocería</td>
+<td>STEP y STL; 190 × 200 × 120 mm</td>
+<td>PLA, según declaración de estructura del equipo</td>
+<td>Impresora, perfil, tiempo, ajustes y foto</td>
+</tr>
+<tr>
+<td>MEC-02</td>
+<td>Base hueca</td>
+<td>STEP y STL; 138 × 72 × 20 mm</td>
+<td>PLA, según declaración de estructura del equipo</td>
+<td>Impresora, perfil, tiempo, ajustes y foto</td>
+</tr>
+<tr>
+<td>MEC-03</td>
+<td>Rampa de seis barras</td>
+<td>STEP y STL; 35°</td>
+<td>Material individual por confirmar</td>
+<td>Perfil, orientación, refuerzos, holguras y foto</td>
+</tr>
+<tr>
+<td>MEC-04</td>
+<td>Eje recolector</td>
+<td>STEP y STL; longitud 200 mm</td>
+<td>Material individual por confirmar</td>
+<td>Perfil, apoyos, acople, fijación de cerdas y foto</td>
+</tr>
+</tbody>
+</table>
+<p>Las cantidades y materiales finales se consolidarán con el montaje. La <a href="assets/bom_mecanica.csv">lista de materiales mecánicos</a> identifica piezas, origen de cada dato y campos aún no conocidos.</p>
+<h2 id="fotografias-de-las-piezas-impresas">Fotografías de las piezas impresas</h2>
+<table>
+<thead>
+<tr>
+<th>Nombre para identificar la evidencia</th>
+<th>Foto necesaria</th>
 <th>Estado</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>CAD recibido v1</td>
-<td>Modelo digital</td>
-<td>Ensamble STEP</td>
-<td>Inspeccionado</td>
+<td>MEC-01 · Carrocería</td>
+<td>Vista exterior e interior; incluir referencia de tamaño</td>
+<td>Pendiente</td>
 </tr>
 <tr>
-<td>Prototipo físico de la entrega</td>
-<td>Una versión solicitada, según el equipo</td>
-<td>Bocetos y CAD disponibles; fotos físicas pendientes</td>
-<td>Fabricación por documentar</td>
+<td>MEC-02 · Base hueca</td>
+<td>Vista superior e inferior; fijaciones visibles</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>MEC-03 · Rampa de barras</td>
+<td>Vista general y detalle de barras y separación</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>MEC-04 · Eje recolector</td>
+<td>Vista completa, acople y apoyos</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>MEC-05 · Cerdas y eje montados</td>
+<td>Detalle de unión de cerdas, fijación y paso entre barras</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>MEC-06 · Chasis de orugas</td>
+<td>Panel, ruedas, orugas y unión a la estructura PLA</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>MEC-07 · Compartimento y sensor</td>
+<td>Dos latas colocadas y posición del sensor de color</td>
+<td>Pendiente</td>
 </tr>
 </tbody>
 </table>
-<p>No confundir versiones del repositorio con versiones fabricadas. El equipo indica una versión física solicitada. B09 y B11 requieren sus registros y fotos; B29 se conserva pendiente de aclarar frente a la rúbrica, sin inventar una segunda versión.</p>
-<h2 id="registro-de-fabricacion">Registro de fabricación</h2>
-<p>Por cada pieza: ID, revisión, archivo utilizado, material, máquina, proceso, parámetros, orientación, tiempo, ajustes, autor y fotografía. Usar <code>plantillas/registro_fabricacion.md</code>. Para impresión 3D añadir boquilla, altura de capa, relleno y temperaturas reales; para corte o mecanizado registrar los parámetros correspondientes.</p>
+<h2 id="parametros-de-impresion-por-completar">Parámetros de impresión por completar</h2>
+<p>Para cada pieza registrar: impresora, material y marca, diámetro de boquilla, altura de capa, paredes, relleno, temperaturas de boquilla y cama, orientación, soportes, tiempo de impresión y ajustes posteriores. Identificar también el STL y perfil de laminado usados realmente. No se asignan parámetros por defecto como si fueran los de fabricación.</p>
 <h2 id="orden-de-montaje-propuesto">Orden de montaje propuesto</h2>
-<p>Este orden deberá ajustarse y acompañarse con fotografías del montaje real:</p>
+<p>Este orden sirve para organizar la documentación y deberá ajustarse al procedimiento realizado por el equipo:</p>
 <ol>
-<li>Verificar dimensiones del chasis y puntos de fijación.</li>
-<li>Preparar piezas estructurales y comprobar sus ajustes.</li>
-<li>Montar base y carrocería, registrando tornillería y uniones.</li>
-<li>Instalar rampa, soportes y eje de recolección; verificar giro y holguras sin alimentación.</li>
-<li>Instalar los accionamientos seleccionados y comprobar alineación.</li>
-<li>Fijar electrónica y alimentación; registrar el recorrido del cableado.</li>
-<li>Realizar pruebas por subsistemas antes de la integración completa.</li>
+<li>Revisar el chasis de orugas y definir la fijación de la base impresa al panel de aluminio.</li>
+<li>Instalar base y carrocería, registrando tornillería, apoyos y accesos.</li>
+<li>Colocar la rampa de barras y comprobar despeje respecto al suelo.</li>
+<li>Instalar el eje de 200 mm, sus apoyos y el acople al motorreductor.</li>
+<li>Unir y fijar las cerdas de escoba, verificando que pasen entre las barras y empujen hacia arriba de la rampa.</li>
+<li>Comprobar el ingreso y alojamiento de dos latas; montar el sensor de color sobre el compartimento.</li>
+<li>Fijar electrónica y alimentación, documentar el cableado y probar cada subsistema.</li>
 </ol>
-<h2 id="planos-y-archivos-finales">Planos y archivos finales</h2>
-<p>Pendientes los planos acotados y archivos de fabricación por pieza. No se incluye un STL del ensamble completo como si fuera una pieza lista para imprimir. Cada archivo final deberá identificar su revisión y la versión física en la que se utilizó.</p><section class="evidence-section"><h2 id="evidencias">Evidencias para la evaluación</h2><p>Espacios para documentar cada requisito con los archivos y resultados del robot.</p><section class="evidence-item" id="B06"><div class="evidence-heading"><span class="criterion-id">B06</span><h3>Lista de materiales mecánicos</h3><span class="pending">Pendiente de validación</span></div><p>Inventario de piezas del robot con cantidades, dimensiones, materiales, proveedor y costo cuando se conozcan.</p><p class="evidence-placeholder">Evidencia pendiente de incorporar.</p></section><section class="evidence-item" id="B09"><div class="evidence-heading"><span class="criterion-id">B09</span><h3>Registro de fabricación por versión</h3><span class="pending">Pendiente de validación</span></div><p>Ficha de cada fabricación: revisión, máquina, material, parámetros, tiempo y correcciones.</p><p class="evidence-placeholder">Evidencia pendiente de incorporar.</p></section><section class="evidence-item" id="B10"><div class="evidence-heading"><span class="criterion-id">B10</span><h3>Secuencia de construcción y ensamblaje</h3><span class="pending">Pendiente de validación</span></div><p>Fotografías o diagramas de cada etapa de montaje, con uniones y orden de instalación.</p><p class="evidence-placeholder">Evidencia pendiente de incorporar.</p></section><section class="evidence-item" id="B11"><div class="evidence-heading"><span class="criterion-id">B11</span><h3>Evidencia de las versiones ensambladas</h3><span class="pending">Pendiente de validación</span></div><p>Fotografías de cada prototipo terminado, identificado por versión y con sus componentes señalados.</p><p class="evidence-placeholder">Evidencia pendiente de incorporar.</p></section></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="recoleccion.html"><small>Anterior</small><span>Sistema de recolección</span></a><a href="electronica.html"><small>Siguiente</small><span>Electrónica</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#lista-de-materiales-mecanicos">Lista de materiales mecánicos</a><a href="#versiones">Versiones</a><a href="#registro-de-fabricacion">Registro de fabricación</a><a href="#orden-de-montaje-propuesto">Orden de montaje propuesto</a><a href="#planos-y-archivos-finales">Planos y archivos finales</a><a href="#evidencias">Evidencias por criterio</a></nav></div></div>
+<h2 id="versiones-y-correspondencia-de-archivos">Versiones y correspondencia de archivos</h2>
+<p>Se solicita una versión física para la entrega del <strong>2 de diciembre de 2026</strong>. Los sufijos entre paréntesis de los archivos adjuntados no se interpretan como versiones físicas distintas.</p>
+<p>El ensamble general recibido sigue siendo el de referencia y representa un eje diferente del STEP individual de 200 mm. Se debe actualizar el ensamble final para que coincida con las piezas fabricadas. B29, comparación de versiones, conserva pendiente su aplicación con los docentes; se documentarán las iteraciones reales que existan.</p>
+<h2 id="planos-y-evidencias-por-completar">Planos y evidencias por completar</h2>
+<p>Faltan planos acotados de fabricación, fotos del proceso y del ensamblaje terminado, detalles de fijación y pruebas mecánicas. Los STEP y STL aportados ya están disponibles, pero aún se debe confirmar qué archivo y escala se utilizaron en cada impresión.</p><section class="evidence-section"><h2 id="evidencias">Evidencias para la evaluación</h2><p>Espacios para documentar cada requisito con los archivos y resultados del robot.</p><section class="evidence-item" id="B06"><div class="evidence-heading"><span class="criterion-id">B06</span><h3>Lista de materiales mecánicos</h3><span class="pending">BOM mecánica parcial</span></div><p>Inventario de piezas del robot con cantidades, dimensiones, materiales, proveedor y costo cuando se conozcan.</p><p class="available">Inventario inicial con piezas y fuentes; cantidades comerciales, materiales individuales, proveedor y costos por completar. <a href="fabricacion.html#registro-por-pieza">Consultar documentación</a></p></section><section class="evidence-item" id="B09"><div class="evidence-heading"><span class="criterion-id">B09</span><h3>Registro de fabricación por versión</h3><span class="pending">Proceso y material parcialmente documentados</span></div><p>Ficha de cada fabricación: revisión, máquina, material, parámetros, tiempo y correcciones.</p><p class="available">Estructura PLA e impresión 3D reportadas; parámetros y fotos por pieza pendientes. <a href="fabricacion.html#parametros-de-impresion-por-completar">Consultar documentación</a></p></section><section class="evidence-item" id="B10"><div class="evidence-heading"><span class="criterion-id">B10</span><h3>Secuencia de construcción y ensamblaje</h3><span class="pending">Pendiente de validación</span></div><p>Fotografías o diagramas de cada etapa de montaje, con uniones y orden de instalación.</p><p class="evidence-placeholder">Evidencia pendiente de incorporar.</p></section><section class="evidence-item" id="B11"><div class="evidence-heading"><span class="criterion-id">B11</span><h3>Evidencia de las versiones ensambladas</h3><span class="pending">Fotografías físicas pendientes</span></div><p>Fotografías de cada prototipo terminado, identificado por versión y con sus componentes señalados.</p><p class="available">Vistas CAD disponibles; no se han recibido fotos de las piezas ni del robot terminado. <a href="fabricacion.html#fotografias-de-las-piezas-impresas">Consultar documentación</a></p></section></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="recoleccion.html"><small>Anterior</small><span>Sistema de recolección</span></a><a href="electronica.html"><small>Siguiente</small><span>Electrónica</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#materiales-y-fabricacion-reportados">Materiales y fabricación reportados</a><a href="#registro-por-pieza">Registro por pieza</a><a href="#fotografias-de-las-piezas-impresas">Fotografías de las piezas impresas</a><a href="#parametros-de-impresion-por-completar">Parámetros de impresión por completar</a><a href="#orden-de-montaje-propuesto">Orden de montaje propuesto</a><a href="#versiones-y-correspondencia-de-archivos">Versiones y correspondencia de archivos</a><a href="#planos-y-evidencias-por-completar">Planos y evidencias por completar</a><a href="#evidencias">Evidencias por criterio</a></nav></div></div>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. recolección, electrónica, B16" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

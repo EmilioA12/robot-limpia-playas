@@ -47,8 +47,16 @@ Los siguientes ensayos complementan P01–P06. Son un plan, no resultados obteni
 | ID | Función | Datos a registrar |
 |---|---|---|
 | P07 | Detección y evasión de objetos | Distancia, iluminación, señal infrarroja, intervención del operador o del programa y contacto con obstáculo |
-| P08 | Clasificación | Tipo de lata, orientación, iluminación, clase detectada y aciertos; sensor pendiente |
+| P08 | Clasificación | Tipo de lata, orientación, iluminación, clase detectada y aciertos; sensor sobre el compartimento, modelo pendiente |
 | P09 | Descarga | Tipo de lata, depósito de destino, mecanismo empleado y permanencia tras la entrega |
 | P10 | Borde del escenario | Detección de la transición arena/lona y respuesta; hardware pendiente |
 
 Como referencia TMR, considerar 30 s de actividad sin atascarse, rondas de hasta 5 min, latas vacías de 355 ml y arena irregular. Las dimensiones máximas iniciales de 50 × 50 × 50 cm deben comprobarse en el prototipo físico completo. Registrar qué condiciones de competencia se reprodujeron realmente.
+
+## Validación del recolector de barras y cerdas
+
+- Probar frente a irregularidades y montículos: registrar acumulación de arena, flexión de barras, atascos y levantamiento del frente. La reducción de resistencia es una intención de diseño aún no medida.
+- Verificar el giro de las cerdas hacia arriba de la rampa, su paso entre barras y las holguras en todo el recorrido.
+- Ensayar una lata y dos latas ajustadas; registrar ingreso, retención y acceso para descarga.
+- Probar detección de color con diferentes orientaciones, iluminación y posible oclusión entre dos latas.
+- Medir la estructura terminada y comprobar correspondencia del eje físico de 200 mm con su archivo individual; resolver la diferencia con el ensamble de referencia.

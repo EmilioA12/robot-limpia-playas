@@ -4,7 +4,7 @@
 
 La recolección utiliza una **rampa de barras separadas** y un **eje situado sobre ella**. El motorreductor amarillo hace girar el eje de manera que las cerdas se muevan **hacia la parte alta de la rampa en la zona de contacto con la lata**. Las cerdas pasan entre los espacios de las barras, empujan y elevan la lata hasta el compartimento interior del robot.
 
-El equipo describe las cerdas como la **unión de dos cerdas de una escoba regular**. Falta registrar su longitud final, número de conjuntos, forma de unión y método de sujeción al eje. La marca, reducción, tensión, velocidad y par del motor siguen pendientes.
+El equipo describe cada elemento recolector como la **unión de dos cerdas de una escoba convencional**. Falta registrar su longitud final, cuántos conjuntos se instalaron, cómo se unieron y cómo se sujetaron al eje. El motorreductor se reporta como amarillo y de 12 V; su modelo, velocidad y par siguen pendientes.
 
 ## Por qué se eligió una rampa de barras
 
@@ -25,7 +25,7 @@ Este es el **criterio de diseño**, todavía pendiente de validación experiment
 | Cerdas | Unión de dos cerdas de escoba regular; dimensiones y fijación pendientes |
 | Movimiento útil | Paso de las cerdas entre las barras, con empuje hacia arriba de la rampa |
 | Almacenamiento | Compartimento interior con capacidad reportada de dos latas ajustadas |
-| Sensor de color | Colocado encima del compartimento; modelo y calibración pendientes |
+| Sensor de color | TCS230 reportado, colocado encima del compartimento; calibración pendiente |
 
 Las dimensiones del CAD se detallan en [Diseño mecánico](mecanica.html#piezas-y-dimensiones-del-cad). La disposición final de cerdas y holguras debe comprobarse con fotografías y pruebas del mecanismo armado.
 
@@ -33,14 +33,14 @@ Las dimensiones del CAD se detallan en [Diseño mecánico](mecanica.html#piezas-
 
 Después de subir la rampa, las latas se alojan dentro de la carrocería. El equipo reporta que **caben dos latas ajustadas**. Esta capacidad se registra como observación del equipo; faltan fotografías y un ensayo que verifique entrada, retención y salida sin atascos.
 
-Un **sensor de color sobre el compartimento** identifica la apariencia de la lata para determinar el depósito al que debe dirigirse el robot. Falta especificar cómo se presenta cada lata ante el sensor, cómo se evita que una lata oculte a la otra y cómo se observa la franja amarilla cuando cambia la orientación.
+El equipo reporta un **sensor de color TCS230 sobre el compartimento** para identificar la apariencia de la lata y determinar el depósito al que debe dirigirse el robot. Falta especificar cómo se presenta cada lata ante el sensor, cómo se evita que una lata oculte a la otra y cómo se observa la franja amarilla cuando cambia la orientación. La clasificación aún requiere calibración y pruebas.
 
 | Apariencia | Residuo representado | Destino previsto |
 |---|---|---|
 | Negro mate | Inorgánico | Depósito rojo del escenario |
 | Negro mate con franja amarilla en el 25 % inferior | Orgánico simulado | Depósito verde del escenario |
 
-La operación académica sigue siendo remota por Bluetooth. Aún se debe documentar cómo se comunica la clasificación al operador o cómo interviene en el programa. **El mecanismo de descarga al depósito externo no se ha descrito todavía.** El compartimento de transporte dentro del robot y los aros rojo y verde del escenario son elementos distintos.
+La operación académica será remota por Bluetooth. Aún se debe documentar cómo se comunica la clasificación al operador o cómo interviene en el programa. **El mecanismo de descarga al depósito externo no se ha descrito todavía.** El compartimento de transporte dentro del robot y los aros rojo y verde del escenario son elementos distintos.
 
 ## Fabricación y ajustes por documentar
 

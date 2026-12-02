@@ -148,36 +148,36 @@
     "criterio": "Diagrama de bloques electrónico",
     "peso": 3,
     "seccion": "electronica",
-    "estado": "Documentación V8 disponible; diferencias por resolver",
-    "evidencia": "PDF de cinco hojas y BOM incorporados. Identidad C3/S3 y alimentación del recolector pendientes; no se valida el montaje físico.",
+    "estado": "Diagrama V8 disponible; configuración real por confirmar",
+    "evidencia": "El equipo reporta dos ESP32-S3 y motorreductor de 12 V; V8 dibuja dos ESP32-C3 HW-466AB y un motor TT de 3–6 V. El diagrama no valida el montaje físico.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "electronica.html#documentacion-recibida-y-version",
-    "documentar": "Diagrama del circuito del robot con fuentes, voltajes, control, entradas, drivers y motores."
+    "documentar": "Actualizar el diagrama de bloques para que represente los componentes y la alimentación del robot físico."
   },
   {
     "id": "B14",
     "criterio": "Lista de materiales electrónicos",
     "peso": 3,
     "seccion": "electronica",
-    "estado": "Documentación V8 disponible; diferencias por resolver",
-    "evidencia": "PDF de cinco hojas y BOM incorporados. Identidad C3/S3 y alimentación del recolector pendientes; no se valida el montaje físico.",
+    "estado": "BOM preliminar; modelos y cantidades por confirmar",
+    "evidencia": "Lista inicial con dos placas SuperMini, tres motores, dos TB6612FNG, sensores, batería LiPo y XL4015; existen diferencias frente al diagrama V8.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "electronica.html#documentacion-recibida-y-version",
-    "documentar": "Lista del microcontrolador, motores, drivers, fuente, sensores y conectores; modelo y cantidades confirmadas."
+    "documentar": "Confirmar modelo, cantidad y datos nominales de cada componente electrónico, incluyendo la variante de las placas y la regulación."
   },
   {
     "id": "B15",
     "criterio": "Esquemático completo y editable",
     "peso": 4,
     "seccion": "electronica",
-    "estado": "Documentación V8 disponible; diferencias por resolver",
-    "evidencia": "PDF de cinco hojas y BOM incorporados. Identidad C3/S3 y alimentación del recolector pendientes; no se valida el montaje físico.",
+    "estado": "Diagrama V8 disponible; esquemático final pendiente",
+    "evidencia": "PDF de cinco hojas incorporado como referencia; no coincide completamente con la configuración reportada por el equipo ni demuestra el montaje.",
     "responsable": "",
     "version_fisica": "",
     "enlace_evidencia": "electronica.html#documentacion-recibida-y-version",
-    "documentar": "Circuito completo de la versión física: archivo editable y exportación legible de todas las conexiones."
+    "documentar": "Entregar el esquemático editable y legible correspondiente a la versión física final, con componentes y conexiones comprobados."
   },
   {
     "id": "B16",

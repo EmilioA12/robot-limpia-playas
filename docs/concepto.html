@@ -6,19 +6,20 @@
 <p>El proyecto aborda la recolección y separación de residuos sólidos en una superficie de arena, tomando como referencia la categoría <strong>Robots Limpiadores de Playa del Torneo Mexicano de Robótica 2026</strong>. En este escenario, latas pintadas representan dos tipos de residuos; el robot debe recogerlas, transportarlas y depositarlas según su clasificación.</p>
 <p>El terreno irregular, los obstáculos y las diferencias de iluminación condicionan el diseño de la movilidad, la percepción y el mecanismo recolector. La documentación de esta etapa describe la solución elegida; sus capacidades se comprobarán mediante pruebas físicas.</p>
 <h2 id="objetivo-general">Objetivo general</h2>
-<p>Diseñar, fabricar e integrar una versión física de un robot limpia playas con hardware orientado al desplazamiento sobre arena, detección de obstáculos, recolección de latas y clasificación para su depósito, y demostrar su operación mediante control remoto por Bluetooth en la entrega de Integración Mecatrónica.</p>
+<p>Diseñar y fabricar una versión física de un robot limpia playas con hardware destinado a desplazarse sobre arena, detectar obstáculos, recolectar latas y distinguirlas por color para dirigirlas al depósito correspondiente. Para la entrega de Integración Mecatrónica, el prototipo se operará mediante control remoto por Bluetooth.</p>
 <h2 id="objetivos-especificos">Objetivos específicos</h2>
 <ul>
 <li>Integrar una plataforma de orugas y comprobar su movilidad en arena.</li>
-<li>Incorporar un sensor infrarrojo para detectar objetos y definir su intervención en la evasión de obstáculos.</li>
+<li>Incorporar el sensor infrarrojo E18-D80NK para detectar objetos; la respuesta de control que permitirá evadirlos debe implementarse y probarse.</li>
 <li>Implementar una rampa y un eje con cerdas que eleven las latas al girar.</li>
 <li>Transportar las latas en el compartimento interior del robot.</li>
-<li>Identificar el color con un sensor sobre el compartimento y definir la descarga en los depósitos correspondientes; modelo del sensor y mecanismo de descarga pendientes.</li>
-<li>Controlar la entrega escolar desde Arduino Bluetooth, mediante el Bluetooth de la placa mini ESP32; variante exacta y protocolo por confirmar.</li>
+<li>Identificar las latas negras mate y las negras con franja amarilla mediante el sensor TCS230 situado sobre el compartimento.</li>
+<li>Dirigir cada tipo de lata al depósito rojo o verde, respectivamente; la integración de la clasificación y el mecanismo de descarga están pendientes.</li>
+<li>Controlar la entrega escolar desde Arduino Bluetooth mediante Bluetooth. El equipo reporta dos placas SuperMini ESP32-S3, pero el diagrama V8 muestra ESP32-C3 HW-466AB; el modelo instalado debe verificarse antes de confirmar el pinout.</li>
 <li>Registrar diseño, fabricación, conexiones, código y pruebas de la versión presentada.</li>
 </ul>
 <h2 id="alcance-de-la-entrega">Alcance de la entrega</h2>
-<p>El equipo indica que se solicita <strong>una versión física</strong>, con hardware orientado a resolver las tareas de la competencia. La operación de este proyecto será <strong>teleoperada</strong>, mediante una aplicación denominada Arduino Bluetooth.</p>
+<p>El equipo indica que debe fabricar <strong>una versión física</strong> con el hardware necesario para realizar las tareas de la competencia. En la entrega académica, el robot se controlará a distancia desde la aplicación Arduino Bluetooth.</p>
 <p>El reglamento TMR exige un robot <strong>autónomo</strong>, sin comunicación directa con teléfonos, computadoras o dispositivos externos durante la prueba (p. 3 del documento). Por tanto, el control Bluetooth corresponde a la demostración académica y la autonomía queda fuera de la implementación confirmada para esta entrega. La preparación del hardware no equivale por sí sola a estar listo para competir.</p>
 <h2 id="clasificacion-de-los-residuos">Clasificación de los residuos</h2>
 <table>
@@ -89,7 +90,7 @@
 <td>Ejecutar órdenes de movimiento y paro por Bluetooth</td>
 <td>Alcance académico</td>
 <td>P05: comandos desde la aplicación, respuesta y pérdida de enlace</td>
-<td>Placa y aplicación indicadas; código pendiente</td>
+<td>Aplicación indicada; confirmar placa, comandos y código</td>
 </tr>
 <tr>
 <td>R06</td>
@@ -110,21 +111,21 @@
 <td>Detectar objetos y apoyar la evasión de obstáculos</td>
 <td>Equipo y escenario TMR</td>
 <td>P07: distancias, respuesta del sensor y maniobra; definir si interviene el operador o el programa</td>
-<td>Sensor infrarrojo indicado; modelo y lógica pendientes</td>
+<td>E18-D80NK reportado; estrategia y prueba pendientes</td>
 </tr>
 <tr>
 <td>R09</td>
 <td>Distinguir latas negras de negras con franja amarilla</td>
 <td>Equipo y modalidad con separación</td>
 <td>P08: clasificación por tipo, orientación e iluminación</td>
-<td>Sensor sobre el compartimento confirmado; modelo y validación pendientes</td>
+<td>TCS230 reportado sobre el compartimento; calibración y prueba pendientes</td>
 </tr>
 <tr>
 <td>R10</td>
 <td>Descargar cada tipo en su depósito correspondiente</td>
 <td>Equipo y modalidad con separación</td>
 <td>P09: tipo de lata, destino y permanencia tras descarga</td>
-<td>Mecanismo pendiente</td>
+<td>Destinos definidos; mecanismo e integración pendientes</td>
 </tr>
 <tr>
 <td>R11</td>
@@ -142,7 +143,7 @@
 </tr>
 </tbody>
 </table>
-<p>La detección de un obstáculo no demuestra por sí sola su evasión. Del mismo modo, el sensor infrarrojo indicado para objetos no se considera un sistema de clasificación de color sin especificación y pruebas.</p>
+<p>La detección de un obstáculo no demuestra por sí sola su evasión. El sensor infrarrojo E18-D80NK se destina a detectar objetos; la clasificación de color corresponde al TCS230. Ambos subsistemas necesitan integración y pruebas en el robot.</p>
 <h2 id="condiciones-de-referencia-y-restricciones">Condiciones de referencia y restricciones</h2>
 <p>El reglamento describe una isla de arena de aproximadamente <strong>11 × 5 m</strong>, sobre una lona azul de <strong>12 × 6 m</strong>, con una franja exterior que representa el mar. La arena es de construcción, limpia y seca en la medida de lo posible; puede presentar montículos de <strong>5 a 10 cm</strong>. La iluminación es exterior y variable, y los obstáculos incluyen un maniquí, una silla y una sombrilla (p. 2).</p>
 <p>Estos valores sirven como condiciones de referencia para diseñar ensayos; todavía no se ha demostrado que el prototipo los supere. Permanecen por definir el presupuesto, masa, dimensiones útiles del depósito, autonomía académica, distancia de detección y metas de desempeño de recolección y clasificación.</p>
@@ -190,7 +191,7 @@
 </tbody>
 </table>
 <p>La justificación comunicada por el equipo se centra en la movilidad por orugas y en una rampa abierta que limite la superficie sólida que se enfrenta a la arena. Las cerdas pasan entre las barras y elevan las latas hacia el compartimento. No se dispone de medidas de costo, consumo, velocidad o desempeño que permitan afirmar superioridad cuantitativa sobre la alternativa con ruedas y garra.</p>
-<p>El <strong>sensor infrarrojo</strong> se destina a detectar objetos. Un <strong>sensor de color colocado sobre el compartimento</strong> identifica el tipo de lata para decidir el depósito de destino; su modelo, calibración y comunicación con el operador están por documentar. La entrega académica se controla por Bluetooth mediante mini ESP32 y Arduino Bluetooth.</p>
+<p>El <strong>sensor infrarrojo E18-D80NK</strong> se destina a detectar objetos. El <strong>sensor TCS230</strong>, colocado sobre el compartimento, se utilizará para identificar el tipo de lata y decidir el depósito de destino. Su calibración, la comunicación de la clasificación y la acción de descarga están por integrar. La entrega académica se controla por Bluetooth con Arduino Bluetooth; el modelo físico de las placas requiere confirmar la discrepancia entre la descripción del equipo (ESP32-S3) y el diagrama V8 (ESP32-C3).</p>
 <h2 id="referencias">Referencias</h2>
 <p><a href="assets/reglamento-tmr-2026.pdf">Reglamento TMR 2026 aportado por el equipo</a>: páginas impresas 1–5 (la portada no lleva número). Información de proyecto y bocetos comunicados por el equipo el 1 de diciembre de 2026.</p><section class="evidence-section"><h2 id="evidencias">Evidencias para la evaluación</h2><p>Espacios para documentar cada requisito con los archivos y resultados del robot.</p><section class="evidence-item" id="B01"><div class="evidence-heading"><span class="criterion-id">B01</span><h3>Problema, objetivos y requisitos</h3><span class="pending">Definición documentada; metas pendientes</span></div><p>Contexto de la playa o superficie de prueba; objetivos acordados; límites de tamaño, costo y operación; metas medibles.</p><p class="available">Problema, objetivos, alcance remoto y requisitos TMR documentados. Faltan umbrales de desempeño y restricciones finales. <a href="concepto.html#requisitos-y-verificacion">Consultar documentación</a></p></section><section class="evidence-item" id="B02"><div class="evidence-heading"><span class="criterion-id">B02</span><h3>Bocetos de la solución</h3><span class="pending">Bocetos disponibles</span></div><p>Bocetos del robot con ubicación de orugas, rampa, eje y depósito; autor y fecha.</p><p class="available">Lámina original aportada por el equipo e incorporada el 01/12/2026; autor individual y fecha de elaboración por confirmar. <a href="concepto.html#bocetos-originales">Consultar documentación</a></p></section><section class="evidence-item" id="B03"><div class="evidence-heading"><span class="criterion-id">B03</span><h3>Alternativas y selección</h3><span class="pending">Alternativas documentadas; comparación cualitativa</span></div><p>Opciones que el equipo realmente evaluó; razones de elección y limitaciones del mecanismo seleccionado.</p><p class="available">Se documentaron ruedas grandes y anchas con garra frente a orugas con rampa y cerdas; faltan ensayos comparativos. <a href="concepto.html#alternativas-y-seleccion">Consultar documentación</a></p></section></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="index.html"><small>Anterior</small><span>Inicio</span></a><a href="arquitectura.html"><small>Siguiente</small><span>Arquitectura</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#problema-y-contexto">Problema y contexto</a><a href="#objetivo-general">Objetivo general</a><a href="#objetivos-especificos">Objetivos específicos</a><a href="#alcance-de-la-entrega">Alcance de la entrega</a><a href="#clasificacion-de-los-residuos">Clasificación de los residuos</a><a href="#requisitos-y-verificacion">Requisitos y verificación</a><a href="#condiciones-de-referencia-y-restricciones">Condiciones de referencia y restricciones</a><a href="#bocetos-originales">Bocetos originales</a><a href="#alternativas-y-seleccion">Alternativas y selección</a><a href="#referencias">Referencias</a><a href="#evidencias">Evidencias por criterio</a></nav></div></div>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. recolección, electrónica, B16" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

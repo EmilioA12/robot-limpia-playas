@@ -3,9 +3,9 @@
 <body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html" aria-current="page">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 2 diciembre 2026</div></aside>
 <div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Arquitectura</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a href="#B04">B04</a></div><article><h1 id="arquitectura-general">Arquitectura general</h1>
 <h2 id="organizacion-funcional">Organización funcional</h2>
-<p>La arquitectura reúne las decisiones comunicadas por el equipo para una versión física teleoperada. El mando llega desde Arduino Bluetooth a la placa mini ESP32. Las etapas de potencia, alimentación y detalles de conexión se completarán al recibir las especificaciones electrónicas.</p>
+<p>La arquitectura reúne las decisiones comunicadas por el equipo para una versión física teleoperada. El mando se enviará desde Arduino Bluetooth por Bluetooth al controlador de tracción. El equipo reporta dos placas SuperMini ESP32-S3; el diagrama V8, en cambio, identifica dos ESP32-C3 HW-466AB. Hasta confirmar el modelo físico, el pinout del diagrama no se considera definitivo.</p>
 <p><img alt="Diagrama funcional del robot teleoperado, con módulos confirmados y módulos pendientes" src="assets/arquitectura-funcional.svg" /></p>
-<p>El diagrama representa relaciones funcionales, no un esquemático eléctrico ni conexiones de pines. Se confirma un sensor de color sobre el compartimento; su modelo y la descarga siguen por definir.</p>
+<p>El diagrama representa relaciones funcionales, no un esquemático eléctrico ni conexiones de pines. El equipo reporta un sensor de color TCS230 sobre el compartimento. La descarga de las latas sigue por definir.</p>
 <h2 id="subsistemas-e-interfaces">Subsistemas e interfaces</h2>
 <table>
 <thead>
@@ -20,26 +20,26 @@
 <tr>
 <td>Operador e interfaz</td>
 <td>Enviar órdenes desde Arduino Bluetooth</td>
-<td>Enlace Bluetooth con mini ESP32</td>
-<td>Aplicación indicada; versión y comandos pendientes</td>
+<td>Enlace Bluetooth con el controlador de tracción</td>
+<td>Aplicación indicada; versión, tipo de Bluetooth y comandos pendientes</td>
 </tr>
 <tr>
 <td>Procesamiento</td>
 <td>Interpretar órdenes y coordinar las acciones</td>
-<td>Mini ESP32 conectado a percepción y etapas de accionamiento</td>
-<td>Familia de placa indicada; modelo, protocolo y firmware pendientes</td>
+<td>Dos placas reportadas; el V8 propone una para tracción/Bluetooth y otra para sensores/recolector, comunicadas por UART</td>
+<td>Arquitectura del PDF; modelo físico y firmware por confirmar</td>
 </tr>
 <tr>
 <td>Movilidad</td>
 <td>Desplazar el robot en arena</td>
-<td>Accionamientos de tracción y orugas</td>
-<td>Orugas seleccionadas; motores y drivers pendientes</td>
+<td>Dos motores de tracción, driver y orugas</td>
+<td>Motores reportados; modelo exacto y pruebas pendientes</td>
 </tr>
 <tr>
 <td>Detección de obstáculos</td>
-<td>Detectar objetos</td>
-<td>Sensor infrarrojo hacia el sistema de control</td>
-<td>Modelo, ubicación y comportamiento de evasión pendientes</td>
+<td>Detectar objetos y apoyar la evasión</td>
+<td>Sensor infrarrojo E18-D80NK hacia el sistema de control</td>
+<td>Modelo reportado; ubicación, lógica de evasión y pruebas pendientes</td>
 </tr>
 <tr>
 <td>Recolección</td>
@@ -56,8 +56,8 @@
 <tr>
 <td>Clasificación de color</td>
 <td>Distinguir las dos clases de latas</td>
-<td>Percepción y decisión de destino</td>
-<td>Sensor sobre el compartimento confirmado; modelo y pruebas pendientes</td>
+<td>Sensor TCS230 reportado sobre el compartimento y decisión de destino</td>
+<td>Modelo y posición reportados; calibración, integración y pruebas pendientes</td>
 </tr>
 <tr>
 <td>Descarga</td>
@@ -68,8 +68,8 @@
 <tr>
 <td>Alimentación</td>
 <td>Suministrar energía a lógica y actuadores</td>
-<td>Fuente, regulación y distribución</td>
-<td>Componentes pendientes</td>
+<td>Batería LiPo 3S y XL4015 reportados; el esquema de regulación debe aclararse</td>
+<td>Componentes reportados; V8 y lista actual no coinciden en cantidad/salidas de convertidores</td>
 </tr>
 <tr>
 <td>Estructura</td>
@@ -93,24 +93,24 @@
 </thead>
 <tbody>
 <tr>
-<td>Aplicación y mini ESP32</td>
-<td>Enlace de la aplicación, modelo exacto de placa, tipo de Bluetooth, emparejamiento y comandos</td>
+<td>Aplicación y placas</td>
+<td>Arduino Bluetooth y placas SuperMini; discrepancia ESP32-S3 reportado frente a ESP32-C3 HW-466AB indicado en V8; falta confirmar variante, tipo de Bluetooth, emparejamiento y comandos</td>
 </tr>
 <tr>
-<td>Mini ESP32 y motores</td>
-<td>Drivers, número de canales, señales, tensiones lógicas y pinout</td>
+<td>Placas y motores</td>
+<td>Drivers TB6612FNG reportados; falta confirmar modelo de motores, corrientes, señales y pinout físico</td>
 </tr>
 <tr>
 <td>Sensor infrarrojo y control</td>
-<td>Modelo, alimentación, señal, alcance y lógica de respuesta</td>
+<td>E18-D80NK reportado; confirmar montaje, señal y respuesta de evasión</td>
 </tr>
 <tr>
 <td>Identificación de color y decisión</td>
-<td>Modelo del sensor situado sobre el compartimento, distancia, soporte y calibración</td>
+<td>TCS230 reportado sobre el compartimento; faltan distancia, soporte y calibración</td>
 </tr>
 <tr>
 <td>Alimentación y cargas</td>
-<td>Batería, regulación, corrientes, protecciones y distribución</td>
+<td>Batería Gens Ace 3S y XL4015 reportados; faltan salidas reales, corrientes, protecciones y distribución</td>
 </tr>
 <tr>
 <td>Compartimento y descarga</td>
@@ -118,5 +118,5 @@
 </tr>
 </tbody>
 </table>
-<p><strong>B04:</strong> arquitectura funcional documentada con los datos disponibles. <strong>B13:</strong> el diagrama electrónico con alimentación y conexiones reales se completará cuando se reciban los componentes.</p><section class="evidence-section"><h2 id="evidencias">Evidencias para la evaluación</h2><p>Espacios para documentar cada requisito con los archivos y resultados del robot.</p><section class="evidence-item" id="B04"><div class="evidence-heading"><span class="criterion-id">B04</span><h3>Arquitectura general</h3><span class="pending">Arquitectura funcional documentada</span></div><p>Diagrama confirmado del robot que relacione estructura, movilidad, recolección, energía y control.</p><p class="available">Diagrama y relaciones funcionales disponibles; modelos electrónicos e interfaces de detalle pendientes. <a href="arquitectura.html#organizacion-funcional">Consultar documentación</a></p></section></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="concepto.html"><small>Anterior</small><span>Concepto y requisitos</span></a><a href="mecanica.html"><small>Siguiente</small><span>Diseño mecánico y CAD</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#organizacion-funcional">Organización funcional</a><a href="#subsistemas-e-interfaces">Subsistemas e interfaces</a><a href="#flujo-de-material">Flujo de material</a><a href="#alcance-del-control">Alcance del control</a><a href="#interfaces-por-completar">Interfaces por completar</a><a href="#evidencias">Evidencias por criterio</a></nav></div></div>
+<p><strong>B04:</strong> arquitectura funcional documentada con los datos disponibles. <strong>B13:</strong> falta ajustar el diagrama electrónico para que represente los componentes y conexiones del montaje real.</p><section class="evidence-section"><h2 id="evidencias">Evidencias para la evaluación</h2><p>Espacios para documentar cada requisito con los archivos y resultados del robot.</p><section class="evidence-item" id="B04"><div class="evidence-heading"><span class="criterion-id">B04</span><h3>Arquitectura general</h3><span class="pending">Arquitectura funcional documentada</span></div><p>Diagrama confirmado del robot que relacione estructura, movilidad, recolección, energía y control.</p><p class="available">Diagrama y relaciones funcionales disponibles; modelos electrónicos e interfaces de detalle pendientes. <a href="arquitectura.html#organizacion-funcional">Consultar documentación</a></p></section></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="concepto.html"><small>Anterior</small><span>Concepto y requisitos</span></a><a href="mecanica.html"><small>Siguiente</small><span>Diseño mecánico y CAD</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Los resultados y las evidencias se incorporan a partir del trabajo del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#organizacion-funcional">Organización funcional</a><a href="#subsistemas-e-interfaces">Subsistemas e interfaces</a><a href="#flujo-de-material">Flujo de material</a><a href="#alcance-del-control">Alcance del control</a><a href="#interfaces-por-completar">Interfaces por completar</a><a href="#evidencias">Evidencias por criterio</a></nav></div></div>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. recolección, electrónica, B16" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

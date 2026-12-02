@@ -1,12 +1,12 @@
 id,componente,numero_parte,cantidad,observaciones
-EL-01,Controlador SuperMini,C3 HW-466AB / S3 por confirmar,2,Modelo discrepante entre PDF y anuncio
-EL-02,Motor oruga,Referencia pendiente,2,12 V nominal; 6–12 V; 170–350 rpm; 100 mA sin carga; 100 g
-EL-03,Motorreductor recolector,Amarillo,1,12 V reportados; V8 indica TT 3–6 V
+EL-01,Controlador SuperMini,ESP32-S3 reportado / ESP32-C3 HW-466AB en diagrama V8,2,Confirmar la variante en las placas físicas antes de fijar el pinout
+EL-02,Motor oruga,Referencia pendiente,2,12 V nominal; rango reportado 6–12 V; 170–350 rpm sin carga; 100 mA sin carga; 100 g
+EL-03,Motorreductor recolector,Amarillo,1,12 V reportados; V8 representa un motor TT de 3–6 V
 EL-04,Driver,TB6612FNG,2,Corriente de bloqueo de motores pendiente
 EL-05,Sensor infrarrojo,E18-D80NK,1,Referencia de imagen y V8
 EL-06,Sensor color,TCS230,1,Sobre compartimento
 EL-07,Batería,Gens Ace 3S1P XT60,1,3300 mAh; 11.1 V; 50C reportados
-EL-08,Step down,XL4015,1,Anuncio 50 W 5 A; ajuste pendiente
+EL-08,Step down,XL4015,1,Un módulo reportado; V8 dibuja dos DC/DC (5 V y 6 V); confirmar montaje y salidas
 EL-09,Transistor,2N3904,1,Q1 V8
 EL-10,Resistencia UART,220 ohm,2,Según diagrama V8; montaje pendiente de evidencia
 EL-11,Resistencia STBY y color,10 kohm,3,Según diagrama V8; montaje pendiente de evidencia

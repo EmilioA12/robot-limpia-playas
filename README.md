@@ -6,11 +6,11 @@ Base documental v0.1 para un proyecto de Integración Mecatrónica, alineada con
 
 ![Vista del CAD recibido](docs/assets/modelo-cad.png)
 
-## Datos del equipo y alcance · 01/12/2026
+## Datos del equipo y alcance · 02/12/2026
 
 Emilio Acuña, Joel Riovalle y Alonso Cruz. Universidad Iberoamericana, Integración Mecatrónica. Docentes: Huber Giron y Janet Lopez.
 
-Una versión física, teleoperada desde Arduino Bluetooth mediante mini ESP32, con orugas, detección infrarroja de objetos y recolección mediante rampa y eje con cerdas. Sensor de color sobre el compartimento con capacidad reportada de dos latas ajustadas; modelo y descarga pendientes. Fecha de entrega confirmada: 2 de diciembre de 2026. El reglamento TMR exige autonomía para competir; la entrega académica utiliza control remoto. Bocetos y reglamento disponibles en la página.
+Una versión física con hardware orientado a la competencia: orugas, sensor infrarrojo E18-D80NK, recolección mediante rampa y eje con cerdas, y sensor TCS230 sobre el compartimento para clasificar latas. El compartimento admite dos latas ajustadas, según el equipo. La operación académica será teleoperada desde Arduino Bluetooth. Se reportan dos placas SuperMini ESP32-S3, pero el diagrama V8 identifica ESP32-C3 HW-466AB; falta confirmar la variante física antes de fijar el pinout. Fecha de entrega: 2 de diciembre de 2026. Bocetos y reglamento disponibles en la página.
 
 ## Datos confirmados el 30/11/2026
 

@@ -2,7 +2,7 @@
 
 ## Estructura del robot
 
-El equipo reporta una **estructura fabricada mediante impresión 3D en PLA**. Se distinguen las piezas impresas —carrocería, base y componentes del recolector— del **chasis comercial de orugas**, cuyo panel se describe en la ficha proporcionada como aluminio de 2 mm. Los materiales individuales de rampa y eje se confirmarán en el registro de fabricación.
+El equipo reporta una **estructura fabricada mediante impresión 3D en PLA**. En el conjunto también se utiliza un chasis de orugas con panel de aluminio de 2 mm, según la ficha del producto. Se distinguen así las piezas propias impresas del conjunto de movilidad. Los materiales individuales de la rampa y el eje se confirmarán en el registro de fabricación.
 
 El robot integra una rampa de seis barras, un eje con cerdas de escoba y un compartimento interior. El equipo indica que este compartimento admite **dos latas ajustadas** y que el sensor de color se sitúa encima de él. Las tolerancias reales y la retención se verificarán en el prototipo.
 
@@ -68,7 +68,7 @@ Estas dimensiones se registran como **medidas globales del producto**. No se pre
 | Color descrito | Gris | Plateado |
 | Tamaño comunicado | 50 × 33 mm | 50 × 35 mm |
 | Apertura indicada en la ficha | M3 | M4 |
-| Diámetro de acoplamiento | Opciones 4 / 5 / 6 mm; opción instalada pendiente | No indicado |
+| Diámetro interior / acoplamiento indicado | Opciones 4 / 5 / 6 mm; opción instalada pendiente | No indicado |
 | Tipo | Con conectores | No indicado |
 
 Las designaciones M3/M4 y las medidas de las ruedas se transcriben de la información del equipo. No se infiere el diámetro de un taladro de paso ni se selecciona una variante de acoplamiento sin revisar la pieza real.

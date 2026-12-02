@@ -4,7 +4,7 @@
 <div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Sistema de recolección</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><article><h1 id="sistema-de-recoleccion">Sistema de recolección</h1>
 <h2 id="funcionamiento-del-mecanismo">Funcionamiento del mecanismo</h2>
 <p>La recolección utiliza una <strong>rampa de barras separadas</strong> y un <strong>eje situado sobre ella</strong>. El motorreductor amarillo hace girar el eje de manera que las cerdas se muevan <strong>hacia la parte alta de la rampa en la zona de contacto con la lata</strong>. Las cerdas pasan entre los espacios de las barras, empujan y elevan la lata hasta el compartimento interior del robot.</p>
-<p>El equipo describe las cerdas como la <strong>unión de dos cerdas de una escoba regular</strong>. Falta registrar su longitud final, número de conjuntos, forma de unión y método de sujeción al eje. La marca, reducción, tensión, velocidad y par del motor siguen pendientes.</p>
+<p>El equipo describe cada elemento recolector como la <strong>unión de dos cerdas de una escoba convencional</strong>. Falta registrar su longitud final, cuántos conjuntos se instalaron, cómo se unieron y cómo se sujetaron al eje. El motorreductor se reporta como amarillo y de 12 V; su modelo, velocidad y par siguen pendientes.</p>
 <h2 id="por-que-se-eligio-una-rampa-de-barras">Por qué se eligió una rampa de barras</h2>
 <p>La rampa se diseñó abierta para <strong>limitar la superficie sólida que se enfrenta a la arena</strong>. Frente a una placa continua, los espacios entre barras ofrecen pasos por los que puede desplazarse parte del material cuando el robot encuentra una irregularidad o un montículo. La intención del equipo es reducir el efecto de pala: evitar que una superficie frontal amplia acumule o empuje toda la arena que encuentra.</p>
 <p>Al limitar ese bloqueo se busca reducir la resistencia al avance y las fuerzas que podrían levantar el frente, favorecer un vuelco o detener el robot. Las barras conservan puntos de apoyo para la lata y, a la vez, <strong>dejan pasar las cerdas</strong>, de modo que estas pueden impulsarla a lo largo de la rampa. La geometría resuelve así dos necesidades: interacción con el terreno y paso del elemento recolector.</p>
@@ -48,14 +48,14 @@
 </tr>
 <tr>
 <td>Sensor de color</td>
-<td>Colocado encima del compartimento; modelo y calibración pendientes</td>
+<td>TCS230 reportado, colocado encima del compartimento; calibración pendiente</td>
 </tr>
 </tbody>
 </table>
 <p>Las dimensiones del CAD se detallan en <a href="mecanica.html#piezas-y-dimensiones-del-cad">Diseño mecánico</a>. La disposición final de cerdas y holguras debe comprobarse con fotografías y pruebas del mecanismo armado.</p>
 <h2 id="almacenamiento-e-identificacion-de-color">Almacenamiento e identificación de color</h2>
 <p>Después de subir la rampa, las latas se alojan dentro de la carrocería. El equipo reporta que <strong>caben dos latas ajustadas</strong>. Esta capacidad se registra como observación del equipo; faltan fotografías y un ensayo que verifique entrada, retención y salida sin atascos.</p>
-<p>Un <strong>sensor de color sobre el compartimento</strong> identifica la apariencia de la lata para determinar el depósito al que debe dirigirse el robot. Falta especificar cómo se presenta cada lata ante el sensor, cómo se evita que una lata oculte a la otra y cómo se observa la franja amarilla cuando cambia la orientación.</p>
+<p>El equipo reporta un <strong>sensor de color TCS230 sobre el compartimento</strong> para identificar la apariencia de la lata y determinar el depósito al que debe dirigirse el robot. Falta especificar cómo se presenta cada lata ante el sensor, cómo se evita que una lata oculte a la otra y cómo se observa la franja amarilla cuando cambia la orientación. La clasificación aún requiere calibración y pruebas.</p>
 <table>
 <thead>
 <tr>
@@ -77,7 +77,7 @@
 </tr>
 </tbody>
 </table>
-<p>La operación académica sigue siendo remota por Bluetooth. Aún se debe documentar cómo se comunica la clasificación al operador o cómo interviene en el programa. <strong>El mecanismo de descarga al depósito externo no se ha descrito todavía.</strong> El compartimento de transporte dentro del robot y los aros rojo y verde del escenario son elementos distintos.</p>
+<p>La operación académica será remota por Bluetooth. Aún se debe documentar cómo se comunica la clasificación al operador o cómo interviene en el programa. <strong>El mecanismo de descarga al depósito externo no se ha descrito todavía.</strong> El compartimento de transporte dentro del robot y los aros rojo y verde del escenario son elementos distintos.</p>
 <h2 id="fabricacion-y-ajustes-por-documentar">Fabricación y ajustes por documentar</h2>
 <ul>
 <li>Proceso, material y parámetros de impresión de rampa y eje.</li>

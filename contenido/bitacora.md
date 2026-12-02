@@ -16,13 +16,13 @@
 - Las especificaciones del motor y de los demás componentes se recibirán posteriormente.
 - Repositorio remoto creado; documentación preparada para publicar desde `main` y `/docs`.
 
-## Siguiente información del equipo
+## Pendientes actuales
 
-1. Datos del punto 3: piezas, dimensiones finales, materiales, fabricación y montaje.
-2. Modelos exactos de placa, sensor infrarrojo, motores, drivers y batería.
-3. Modelo del sensor de color, lectura sobre el compartimento y mecanismo de descarga.
-4. Firmware, capturas de la aplicación y pruebas reales.
-5. Aclarar el alcance de B29 con una versión física.
+1. Fotografías de las piezas impresas, del montaje completo y de la electrónica instalada; parámetros reales de impresión.
+2. Confirmar con fotografías el modelo de las placas y aclarar la diferencia entre el hardware reportado y el diagrama V8; documentar motores y alimentación del montaje.
+3. Esquemático final, conexiones verificadas, firmware, capturas de la aplicación y procedimiento de operación.
+4. Calibración del TCS230, lógica de evasión, mecanismo de descarga y pruebas del robot.
+5. Aclarar con los docentes cómo aplicar B29 si se solicita una sola versión física.
 
 ## 30/11/2026 · Estructura de la página
 
@@ -36,10 +36,10 @@
 - Integrantes: Emilio Acuña, Joel Riovalle y Alonso Cruz; Universidad Iberoamericana.
 - Materia: Integración Mecatrónica. Docentes: Huber Giron y Janet Lopez.
 - Fecha comunicada inicialmente como 12/2/2026; confirmada el 02/12 como 2 de diciembre de 2026.
-- Se solicita una versión física con hardware orientado a las tareas TMR; la entrega se controla por Bluetooth con Arduino Bluetooth y mini ESP32.
+- En la comunicación inicial se indicó control por Bluetooth y una placa mini ESP32. La configuración reportada el 02/12 y su discrepancia con el diagrama V8 se documentan en la sección de electrónica.
 - Se documentaron orugas, sensor infrarrojo para objetos y elevación de latas por rampa y cerdas.
 - Se incorporaron los bocetos originales y el reglamento aportados.
-- Clasificación de color, descarga y detección del borde permanecen por especificar.
+- En esa fecha, el modelo del sensor de color, la descarga y la detección del borde seguían por especificar; el equipo reportó después el TCS230, pero la descarga y detección del borde siguen pendientes.
 
 ## 02/12/2026 · Mecánica, fabricación y alternativas
 
@@ -55,4 +55,4 @@
 
 ## Electrónica recibida — 2 de diciembre de 2026
 
-Se incorporan el diagrama V8, la referencia E18-D80NK y la BOM. Se registran diferencias C3/S3 y motor recolector 3–6 V/12 V, pendientes de confirmación.
+El equipo reporta dos placas SuperMini ESP32-S3, dos motores de tracción, un motorreductor amarillo de 12 V, dos TB6612FNG, sensores E18-D80NK y TCS230, batería LiPo Gens Ace 3S y un XL4015. El PDF V8 identifica las placas como ESP32-C3 HW-466AB y muestra un motor TT de 3–6 V con dos convertidores DC/DC. Las diferencias se mantienen explícitas hasta confirmar las placas y el cableado físicos.

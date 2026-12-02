@@ -8,21 +8,22 @@ El terreno irregular, los obstáculos y las diferencias de iluminación condicio
 
 ## Objetivo general
 
-Diseñar, fabricar e integrar una versión física de un robot limpia playas con hardware orientado al desplazamiento sobre arena, detección de obstáculos, recolección de latas y clasificación para su depósito, y demostrar su operación mediante control remoto por Bluetooth en la entrega de Integración Mecatrónica.
+Diseñar y fabricar una versión física de un robot limpia playas con hardware destinado a desplazarse sobre arena, detectar obstáculos, recolectar latas y distinguirlas por color para dirigirlas al depósito correspondiente. Para la entrega de Integración Mecatrónica, el prototipo se operará mediante control remoto por Bluetooth.
 
 ## Objetivos específicos
 
 - Integrar una plataforma de orugas y comprobar su movilidad en arena.
-- Incorporar un sensor infrarrojo para detectar objetos y definir su intervención en la evasión de obstáculos.
+- Incorporar el sensor infrarrojo E18-D80NK para detectar objetos; la respuesta de control que permitirá evadirlos debe implementarse y probarse.
 - Implementar una rampa y un eje con cerdas que eleven las latas al girar.
 - Transportar las latas en el compartimento interior del robot.
-- Identificar el color con un sensor sobre el compartimento y definir la descarga en los depósitos correspondientes; modelo del sensor y mecanismo de descarga pendientes.
-- Controlar la entrega escolar desde Arduino Bluetooth, mediante el Bluetooth de la placa mini ESP32; variante exacta y protocolo por confirmar.
+- Identificar las latas negras mate y las negras con franja amarilla mediante el sensor TCS230 situado sobre el compartimento.
+- Dirigir cada tipo de lata al depósito rojo o verde, respectivamente; la integración de la clasificación y el mecanismo de descarga están pendientes.
+- Controlar la entrega escolar desde Arduino Bluetooth mediante Bluetooth. El equipo reporta dos placas SuperMini ESP32-S3, pero el diagrama V8 muestra ESP32-C3 HW-466AB; el modelo instalado debe verificarse antes de confirmar el pinout.
 - Registrar diseño, fabricación, conexiones, código y pruebas de la versión presentada.
 
 ## Alcance de la entrega
 
-El equipo indica que se solicita **una versión física**, con hardware orientado a resolver las tareas de la competencia. La operación de este proyecto será **teleoperada**, mediante una aplicación denominada Arduino Bluetooth.
+El equipo indica que debe fabricar **una versión física** con el hardware necesario para realizar las tareas de la competencia. En la entrega académica, el robot se controlará a distancia desde la aplicación Arduino Bluetooth.
 
 El reglamento TMR exige un robot **autónomo**, sin comunicación directa con teléfonos, computadoras o dispositivos externos durante la prueba (p. 3 del documento). Por tanto, el control Bluetooth corresponde a la demostración académica y la autonomía queda fuera de la implementación confirmada para esta entrega. La preparación del hardware no equivale por sí sola a estar listo para competir.
 
@@ -45,16 +46,16 @@ La tabla de puntuación permite también depositar una lata negra-amarilla en el
 | R02 | Recoger latas con la rampa y el eje de cerdas | Equipo | P02: latas colocadas, elevadas y recogidas; registrar atascos | Funcionamiento descrito; prueba pendiente |
 | R03 | Retener las latas durante el transporte | Equipo | P03: contenido antes y después de un recorrido con giros | Dos latas ajustadas según el equipo; retención por ensayar |
 | R04 | Alimentar el robot durante una secuencia completa | Equipo; rondas TMR de hasta 5 min | P04: duración, tensión y corriente bajo carga; meta académica por confirmar | Batería y consumo pendientes |
-| R05 | Ejecutar órdenes de movimiento y paro por Bluetooth | Alcance académico | P05: comandos desde la aplicación, respuesta y pérdida de enlace | Placa y aplicación indicadas; código pendiente |
+| R05 | Ejecutar órdenes de movimiento y paro por Bluetooth | Alcance académico | P05: comandos desde la aplicación, respuesta y pérdida de enlace | Aplicación indicada; confirmar placa, comandos y código |
 | R06 | Documentar la construcción de una versión física reproducible | Equipo y evaluación | Revisar CAD, piezas, materiales, montaje, electrónica y firmware finales | En desarrollo |
 | R07 | Operar en modo remoto durante la entrega | Equipo | P06: secuencia completa mediante Arduino Bluetooth | Modo definido; demostración pendiente |
-| R08 | Detectar objetos y apoyar la evasión de obstáculos | Equipo y escenario TMR | P07: distancias, respuesta del sensor y maniobra; definir si interviene el operador o el programa | Sensor infrarrojo indicado; modelo y lógica pendientes |
-| R09 | Distinguir latas negras de negras con franja amarilla | Equipo y modalidad con separación | P08: clasificación por tipo, orientación e iluminación | Sensor sobre el compartimento confirmado; modelo y validación pendientes |
-| R10 | Descargar cada tipo en su depósito correspondiente | Equipo y modalidad con separación | P09: tipo de lata, destino y permanencia tras descarga | Mecanismo pendiente |
+| R08 | Detectar objetos y apoyar la evasión de obstáculos | Equipo y escenario TMR | P07: distancias, respuesta del sensor y maniobra; definir si interviene el operador o el programa | E18-D80NK reportado; estrategia y prueba pendientes |
+| R09 | Distinguir latas negras de negras con franja amarilla | Equipo y modalidad con separación | P08: clasificación por tipo, orientación e iluminación | TCS230 reportado sobre el compartimento; calibración y prueba pendientes |
+| R10 | Descargar cada tipo en su depósito correspondiente | Equipo y modalidad con separación | P09: tipo de lata, destino y permanencia tras descarga | Destinos definidos; mecanismo e integración pendientes |
 | R11 | Caber inicialmente en 50 × 50 × 50 cm | Reglamento TMR, p. 3 | Medir el prototipo físico completo en posición inicial | Verificación física pendiente |
 | R12 | Reconocer y evitar abandonar la zona de arena | Reglamento TMR, pp. 1, 3 y 5 | P10: identificación del borde y respuesta; hardware por definir | Requisito identificado, solución pendiente |
 
-La detección de un obstáculo no demuestra por sí sola su evasión. Del mismo modo, el sensor infrarrojo indicado para objetos no se considera un sistema de clasificación de color sin especificación y pruebas.
+La detección de un obstáculo no demuestra por sí sola su evasión. El sensor infrarrojo E18-D80NK se destina a detectar objetos; la clasificación de color corresponde al TCS230. Ambos subsistemas necesitan integración y pruebas en el robot.
 
 ## Condiciones de referencia y restricciones
 
@@ -84,7 +85,7 @@ El equipo consideró **un coche con ruedas de gran diámetro y ancho, equipado c
 
 La justificación comunicada por el equipo se centra en la movilidad por orugas y en una rampa abierta que limite la superficie sólida que se enfrenta a la arena. Las cerdas pasan entre las barras y elevan las latas hacia el compartimento. No se dispone de medidas de costo, consumo, velocidad o desempeño que permitan afirmar superioridad cuantitativa sobre la alternativa con ruedas y garra.
 
-El **sensor infrarrojo** se destina a detectar objetos. Un **sensor de color colocado sobre el compartimento** identifica el tipo de lata para decidir el depósito de destino; su modelo, calibración y comunicación con el operador están por documentar. La entrega académica se controla por Bluetooth mediante mini ESP32 y Arduino Bluetooth.
+El **sensor infrarrojo E18-D80NK** se destina a detectar objetos. El **sensor TCS230**, colocado sobre el compartimento, se utilizará para identificar el tipo de lata y decidir el depósito de destino. Su calibración, la comunicación de la clasificación y la acción de descarga están por integrar. La entrega académica se controla por Bluetooth con Arduino Bluetooth; el modelo físico de las placas requiere confirmar la discrepancia entre la descripción del equipo (ESP32-S3) y el diagrama V8 (ESP32-C3).
 
 ## Referencias
 

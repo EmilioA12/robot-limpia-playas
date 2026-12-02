@@ -2,16 +2,16 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del robot limpia playas: diseño mecánico, electrónica, programación, integración y evidencias de evaluación."><meta name="theme-color" content="#175b59"><title>Inicio · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
 <body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html" aria-current="page">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 2 diciembre 2026</div></aside>
 <div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Inicio</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><article><h1 id="robot-limpia-playas">Robot limpia playas</h1>
-<p class="lead">Diseño e integración de un robot sobre orugas para recolectar latas y almacenarlas en un compartimento dentro de la carrocería.</p>
+<p class="lead">Diseño e integración de un robot limpia playas con movilidad por orugas y un mecanismo de rampa y cerdas para recoger latas y transportarlas en un compartimento interior.</p>
 
 <div class="hero-actions"><a class="button" href="mecanica.html">Explorar el diseño 3D</a><a class="button secondary" href="evaluacion.html">Consultar los 31 criterios</a></div>
 
 <figure class="cover"><img src="assets/modelo-cad.png" alt="Vista del ensamble CAD del robot con orugas, carrocería y mecanismo recolector"><figcaption>Ensamble CAD del proyecto. Representación digital; no es una fotografía del prototipo.</figcaption></figure>
 
 <h2 id="acerca-del-proyecto">Acerca del proyecto</h2>
-<p>El equipo desarrolla una <strong>versión física teleoperada por Bluetooth</strong>, desde la aplicación <strong>Arduino Bluetooth</strong> hacia una placa descrita como <strong>mini ESP32</strong>. El diseño utiliza orugas para desplazarse en arena, un sensor infrarrojo previsto para detectar obstáculos y una rampa con eje de cerdas que eleva las latas al girar.</p>
-<p>La preparación del hardware toma como referencia la categoría Robots Limpiadores de Playa del TMR 2026: recoger latas negras mate y distinguirlas de las negras con franja amarilla, para entregarlas en los depósitos rojo y verde. El sensor de color se sitúa sobre el compartimento interior, que admite dos latas ajustadas según el equipo. El modelo del sensor y el mecanismo de descarga están por especificar. La estructura propia se fabrica en PLA y se monta sobre el chasis de orugas con panel de aluminio.</p>
-<p><strong>Alcance académico:</strong> demostrar el prototipo bajo control remoto. <strong>Referencia de competencia:</strong> completar la tarea de forma autónoma, sin comunicación con teléfonos u otros dispositivos externos durante la prueba. La teleoperación de esta entrega no demuestra todavía ese requisito de participación.</p>
+<p>El proyecto desarrolla hardware para una tarea de recolección y separación de latas en arena. Para la entrega académica, el robot se operará <strong>a distancia mediante Bluetooth</strong> desde la aplicación Arduino Bluetooth. El equipo reporta dos placas SuperMini ESP32-S3; sin embargo, el diagrama V8 identifica las placas como ESP32-C3 HW-466AB. El modelo físico queda pendiente de confirmar antes de fijar el pinout del sistema.</p>
+<p>El diseño contempla orugas para desplazarse sobre arena, un sensor infrarrojo E18-D80NK para detectar objetos y un sensor de color TCS230 sobre el compartimento. La recolección se realiza con una rampa de barras y un eje con cerdas que gira para subir las latas; el compartimento admite dos latas ajustadas, según el equipo. La clasificación y el mecanismo de descarga todavía requieren integración y pruebas. La estructura impresa se reporta en PLA y se monta con un chasis de orugas cuyo panel es de aluminio.</p>
+<p><strong>Alcance académico:</strong> demostrar la operación teleoperada del prototipo. <strong>Objetivo de diseño:</strong> preparar hardware para desplazarse en arena, detectar obstáculos, recolectar y clasificar latas. La detección no demuestra por sí sola evasión, y la teleoperación no demuestra autonomía para competir.</p>
 <div class="notice"><strong>Documentación en desarrollo.</strong> La estructura contempla los 31 criterios de la evaluación. Los espacios pendientes indican qué información o evidencia falta; no representan resultados ni criterios acreditados.</div>
 
 <h2 id="contenido-del-proyecto">Contenido del proyecto</h2>
@@ -58,7 +58,7 @@
 <td>Pendiente de indicar</td>
 </tr>
 <tr>
-<td>Fecha de entrega comunicada</td>
+<td>Fecha de entrega</td>
 <td>2 de diciembre de 2026</td>
 </tr>
 <tr>
@@ -66,13 +66,13 @@
 <td>Una versión física con hardware orientado a las tareas de la competencia</td>
 </tr>
 <tr>
-<td>Operación de esta entrega</td>
-<td>Control remoto por Bluetooth con Arduino Bluetooth y mini ESP32</td>
+<td>Operación académica</td>
+<td>Control remoto por Bluetooth con Arduino Bluetooth</td>
 </tr>
 </tbody>
 </table>
 <h2 id="avance-mecanico">Avance mecánico</h2>
-<p>Ya están disponibles las <a href="mecanica.html#catalogo-de-piezas">cuatro piezas con vistas CAD, medidas y descargas STEP/STL</a>. La <a href="recoleccion.html#por-que-se-eligio-una-rampa-de-barras">descripción del recolector</a> explica la elección de barras separadas, el paso de las cerdas y el almacenamiento de dos latas.</p>
+<p>Ya están disponibles las <a href="mecanica.html#catalogo-de-piezas">cuatro piezas con vistas CAD, medidas y descargas STEP/STL</a>. La <a href="recoleccion.html#por-que-se-eligio-una-rampa-de-barras">descripción del recolector</a> explica la función de la rampa abierta, el paso de las cerdas y el almacenamiento de dos latas. El <a href="electronica.html">apartado de electrónica</a> distingue el hardware reportado por el equipo de las diferencias que aún deben resolverse con el diagrama V8.</p>
 <h2 id="referencias-del-proyecto">Referencias del proyecto</h2>
 <ul>
 <li><a href="assets/reglamento-tmr-2026.pdf">Reglamento de Robots Limpiadores de Playa, TMR 2026</a>. Documento aportado por el equipo.</li>

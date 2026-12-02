@@ -32,9 +32,9 @@ Los **31 criterios** de la rúbrica cuentan con un apartado en esta página. La 
 
 | Criterio | Apartado | Peso | Evidencia |
 |---|---|---|---|
-| B13 | [Diagrama de bloques electrónico](electronica.html#B13) | 3 | Pendiente de validación |
-| B14 | [Lista de materiales electrónicos](electronica.html#B14) | 3 | Pendiente de validación |
-| B15 | [Esquemático completo y editable](electronica.html#B15) | 4 | Pendiente de validación |
+| B13 | [Diagrama de bloques electrónico](electronica.html#B13) | 3 | Diagrama V8 disponible; configuración real por confirmar |
+| B14 | [Lista de materiales electrónicos](electronica.html#B14) | 3 | BOM preliminar; modelos y cantidades por confirmar |
+| B15 | [Esquemático completo y editable](electronica.html#B15) | 4 | Diagrama V8 disponible; esquemático final pendiente |
 | B16 | [Diseño de tarjeta y archivos de fabricación](electronica.html#B16) | 4 | Pendiente de validación |
 | B17 | [Manufactura y montaje electrónico](electronica.html#B17) | 3 | Pendiente de validación |
 | B18 | [Pruebas electrónicas por bloques](electronica.html#B18) | 3 | Pendiente de validación |

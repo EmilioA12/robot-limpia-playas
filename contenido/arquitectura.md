@@ -2,25 +2,25 @@
 
 ## Organización funcional
 
-La arquitectura reúne las decisiones comunicadas por el equipo para una versión física teleoperada. El mando llega desde Arduino Bluetooth a la placa mini ESP32. Las etapas de potencia, alimentación y detalles de conexión se completarán al recibir las especificaciones electrónicas.
+La arquitectura reúne las decisiones comunicadas por el equipo para una versión física teleoperada. El mando se enviará desde Arduino Bluetooth por Bluetooth al controlador de tracción. El equipo reporta dos placas SuperMini ESP32-S3; el diagrama V8, en cambio, identifica dos ESP32-C3 HW-466AB. Hasta confirmar el modelo físico, el pinout del diagrama no se considera definitivo.
 
 ![Diagrama funcional del robot teleoperado, con módulos confirmados y módulos pendientes](assets/arquitectura-funcional.svg)
 
-El diagrama representa relaciones funcionales, no un esquemático eléctrico ni conexiones de pines. Se confirma un sensor de color sobre el compartimento; su modelo y la descarga siguen por definir.
+El diagrama representa relaciones funcionales, no un esquemático eléctrico ni conexiones de pines. El equipo reporta un sensor de color TCS230 sobre el compartimento. La descarga de las latas sigue por definir.
 
 ## Subsistemas e interfaces
 
 | Subsistema | Función | Relación con el resto del robot | Estado documental |
 |---|---|---|---|
-| Operador e interfaz | Enviar órdenes desde Arduino Bluetooth | Enlace Bluetooth con mini ESP32 | Aplicación indicada; versión y comandos pendientes |
-| Procesamiento | Interpretar órdenes y coordinar las acciones | Mini ESP32 conectado a percepción y etapas de accionamiento | Familia de placa indicada; modelo, protocolo y firmware pendientes |
-| Movilidad | Desplazar el robot en arena | Accionamientos de tracción y orugas | Orugas seleccionadas; motores y drivers pendientes |
-| Detección de obstáculos | Detectar objetos | Sensor infrarrojo hacia el sistema de control | Modelo, ubicación y comportamiento de evasión pendientes |
+| Operador e interfaz | Enviar órdenes desde Arduino Bluetooth | Enlace Bluetooth con el controlador de tracción | Aplicación indicada; versión, tipo de Bluetooth y comandos pendientes |
+| Procesamiento | Interpretar órdenes y coordinar las acciones | Dos placas reportadas; el V8 propone una para tracción/Bluetooth y otra para sensores/recolector, comunicadas por UART | Arquitectura del PDF; modelo físico y firmware por confirmar |
+| Movilidad | Desplazar el robot en arena | Dos motores de tracción, driver y orugas | Motores reportados; modelo exacto y pruebas pendientes |
+| Detección de obstáculos | Detectar objetos y apoyar la evasión | Sensor infrarrojo E18-D80NK hacia el sistema de control | Modelo reportado; ubicación, lógica de evasión y pruebas pendientes |
 | Recolección | Elevar las latas mediante cerdas y rampa | Motorreductor amarillo, eje transversal y rampa | Principio confirmado; especificaciones y pruebas pendientes |
 | Almacenamiento | Retener las latas durante el transporte | Compartimento interior de la carrocería | Ubicación confirmada; dos latas ajustadas según el equipo |
-| Clasificación de color | Distinguir las dos clases de latas | Percepción y decisión de destino | Sensor sobre el compartimento confirmado; modelo y pruebas pendientes |
+| Clasificación de color | Distinguir las dos clases de latas | Sensor TCS230 reportado sobre el compartimento y decisión de destino | Modelo y posición reportados; calibración, integración y pruebas pendientes |
 | Descarga | Entregar las latas al depósito rojo o verde | Compartimento y mecanismo de entrega | Función requerida; mecanismo pendiente |
-| Alimentación | Suministrar energía a lógica y actuadores | Fuente, regulación y distribución | Componentes pendientes |
+| Alimentación | Suministrar energía a lógica y actuadores | Batería LiPo 3S y XL4015 reportados; el esquema de regulación debe aclararse | Componentes reportados; V8 y lista actual no coinciden en cantidad/salidas de convertidores |
 | Estructura | Soportar y unir los subsistemas | Base, carrocería, chasis, soportes y fijaciones | CAD y bocetos disponibles; montaje final pendiente |
 
 ## Flujo de material
@@ -35,11 +35,11 @@ En la entrega académica se utiliza mando remoto por Bluetooth. Falta precisar s
 
 | Interfaz | Información pendiente |
 |---|---|
-| Aplicación y mini ESP32 | Enlace de la aplicación, modelo exacto de placa, tipo de Bluetooth, emparejamiento y comandos |
-| Mini ESP32 y motores | Drivers, número de canales, señales, tensiones lógicas y pinout |
-| Sensor infrarrojo y control | Modelo, alimentación, señal, alcance y lógica de respuesta |
-| Identificación de color y decisión | Modelo del sensor situado sobre el compartimento, distancia, soporte y calibración |
-| Alimentación y cargas | Batería, regulación, corrientes, protecciones y distribución |
+| Aplicación y placas | Arduino Bluetooth y placas SuperMini; discrepancia ESP32-S3 reportado frente a ESP32-C3 HW-466AB indicado en V8; falta confirmar variante, tipo de Bluetooth, emparejamiento y comandos |
+| Placas y motores | Drivers TB6612FNG reportados; falta confirmar modelo de motores, corrientes, señales y pinout físico |
+| Sensor infrarrojo y control | E18-D80NK reportado; confirmar montaje, señal y respuesta de evasión |
+| Identificación de color y decisión | TCS230 reportado sobre el compartimento; faltan distancia, soporte y calibración |
+| Alimentación y cargas | Batería Gens Ace 3S y XL4015 reportados; faltan salidas reales, corrientes, protecciones y distribución |
 | Compartimento y descarga | Accionamiento, geometría y procedimiento de vaciado |
 
-**B04:** arquitectura funcional documentada con los datos disponibles. **B13:** el diagrama electrónico con alimentación y conexiones reales se completará cuando se reciban los componentes.
+**B04:** arquitectura funcional documentada con los datos disponibles. **B13:** falta ajustar el diagrama electrónico para que represente los componentes y conexiones del montaje real.

@@ -47,7 +47,7 @@ Los siguientes ensayos complementan P01–P06. Son un plan, no resultados obteni
 | ID | Función | Datos a registrar |
 |---|---|---|
 | P07 | Detección y evasión de objetos | Distancia, iluminación, señal infrarroja, intervención del operador o del programa y contacto con obstáculo |
-| P08 | Clasificación | Tipo de lata, orientación, iluminación, clase detectada y aciertos; sensor sobre el compartimento, modelo pendiente |
+| P08 | Clasificación | Tipo de lata, orientación, iluminación, clase detectada y aciertos; TCS230 reportado sobre el compartimento |
 | P09 | Descarga | Tipo de lata, depósito de destino, mecanismo empleado y permanencia tras la entrega |
 | P10 | Borde del escenario | Detección de la transición arena/lona y respuesta; hardware pendiente |
 

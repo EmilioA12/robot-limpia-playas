@@ -60,6 +60,20 @@ Antes de terminar el proyecto preparamos en KiCad dos propuestas de PCB para ree
 | [Tracción C3 V8](assets/evidencias/Traccion_C3_V8.zip) | Control de los motores izquierdo y derecho de las orugas mediante señales para un TB6612FNG | Proyecto KiCad (`.kicad_pro`), esquemático (`.kicad_sch`), diseño de PCB (`.kicad_pcb`), lista de materiales, mapa pin a pin y datos JSON |
 | [Recolección C3 V8](assets/evidencias/Recoleccion_C3_V8.zip) | Lectura prevista del E18-D80NK y TCS230, comunicación UART y control del motor del recolector mediante señales para un TB6612FNG | Proyecto KiCad (`.kicad_pro`), esquemático (`.kicad_sch`), diseño de PCB (`.kicad_pcb`), lista de materiales, mapa pin a pin y datos JSON |
 
+### Vistas de los diseños
+
+Las siguientes vistas vectoriales se generaron a partir de los diseños `.kicad_pcb` incluidos en cada ZIP. Muestran la distribución de las pistas, los pads y los componentes; no son fotografías de placas fabricadas.
+
+<figure class="cover">
+  <img src="assets/evidencias/pcb-traccion-c3-v8.svg" alt="Vista superior del diseño KiCad de la PCB de tracción para controlar las orugas">
+  <figcaption>Diseño KiCad de la PCB de tracción. Es una propuesta digital; no alcanzamos a fabricarla.</figcaption>
+</figure>
+
+<figure class="cover">
+  <img src="assets/evidencias/pcb-recoleccion-c3-v8.svg" alt="Vista superior del diseño KiCad de la PCB de recolección para sensores y motor del eje con cerdas">
+  <figcaption>Diseño KiCad de la PCB de recolección. Es una propuesta digital; no alcanzamos a fabricarla.</figcaption>
+</figure>
+
 Estos archivos describen un diseño preliminar, no dos tarjetas terminadas. Los proyectos indican placas **ESP32-C3** y sus GPIO; nuestro hardware confirmado para el prototipo usa **SuperMini ESP32-S3**. Por eso no presentamos esos pinouts como conexiones verificadas ni afirmamos que las PCBs sean directamente compatibles con las placas instaladas. Antes de retomarlas debemos revisar el diseño para el controlador real, comprobar el esquemático y las huellas, y generar los archivos de fabricación que falten. En los ZIP no incluimos Gerber ni archivos de perforación, y no hicimos pruebas eléctricas de estas PCBs.
 
 Este trabajo quedó incompleto: alcanzamos a diseñar las placas, pero no a fabricarlas ni integrarlas al robot. Por lo tanto, el montaje físico documentado sigue usando tarjetas perforadas y cableado de prueba donde corresponde; los diseños KiCad son evidencia de trabajo realizado, no evidencia de funcionamiento de las PCBs.

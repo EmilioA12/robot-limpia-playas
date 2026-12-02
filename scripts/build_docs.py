@@ -3,6 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 import json, html, shutil, csv, re
 import markdown
+from render_pcb_previews import render_previews
 ROOT=Path(__file__).resolve().parents[1]
 pages=json.loads((ROOT/'datos/navegacion.json').read_text())
 criteria=json.loads((ROOT/'datos/criterios.json').read_text())
@@ -42,6 +43,7 @@ for src,name in [
   'prueba-control-orugas.jpg','prueba-recoleccion-lata.jpg'
  ]]
 ]:shutil.copyfile(ROOT/src,evidence_assets/name)
+render_previews(evidence_assets)
 class PlainText(HTMLParser):
  def __init__(self): super().__init__();self.parts=[]
  def handle_data(self,data): self.parts.append(data)

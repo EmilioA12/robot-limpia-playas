@@ -28,10 +28,10 @@ El reglamento TMR exige un robot **autónomo**. En este curso el robot se entreg
 | ID | Requisito | Origen | Verificación | Estado |
 |---|---|---|---|---|
 | R01 | Avanzar sobre arena seca e irregular | TMR | Recorrido de 2 m en arena; sin atasco durante 30 s | Pendiente con V1 |
-| R02 | Levantar una lata de 355 ml desde el suelo | Proyecto | Captura de lata en mesa y en arena | Cumplido en mesa |
+| R02 | Levantar una lata de 355 ml desde el suelo | Proyecto | Captura de lata en mesa y en arena | No cumplido; el mecanismo sube papel |
 | R03 | Almacenar dos latas durante el recorrido | Proyecto | Recorrido con giros y dos latas cargadas | Capacidad verificada |
-| R04 | Detectar y contar cada lata recogida | Proyecto | 10 latas: conteo `TOTAL` frente a latas reales | Pendiente |
-| R05 | Distinguir lata negra de lata con franja amarilla | TMR (modalidad con separación) | 10 lecturas por tipo; porcentaje de acierto | Pendiente de calibrar |
+| R04 | Detectar y contar cada lata recogida | Proyecto | Conteo `TOTAL` frente a los objetos que pasan | Cumplido en banco |
+| R05 | Distinguir dos tipos de lata por color | TMR (modalidad con separación) | 10 lecturas por tipo; porcentaje de acierto | Parcial: calibrado con gris y rojo; acierto sin medir |
 | R06 | Operar por BLE con paro inmediato | Curso | Respuesta a cada orden y paro al desconectar | Parcial (banco) |
 | R07 | Autonomía de batería ≥ 5 min (duración de una ronda TMR) | TMR | Ronda continua con batería cargada | Pendiente |
 | R08 | Caber en un cubo de 50 cm | TMR | Medición del prototipo | Cumplido en CAD (28 × 23 × 19 cm) |

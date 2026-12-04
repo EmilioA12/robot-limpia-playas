@@ -115,9 +115,9 @@
   "peso": 3,
   "seccion": "pruebas",
   "estado": "Parcial",
-  "evidencia": "Ensayos de movilidad en arena (con video) y de captura de lata, con sus ajustes.",
+  "evidencia": "Seis ensayos registrados con video: movilidad en arena (V0), captura de lata (falló) y de papel (correcto), con sus ajustes.",
   "enlace": "pruebas.html#resultados-de-pruebas",
-  "falta": "Prueba de movilidad en arena con la versión V1."
+  "falta": "Prueba de movilidad en arena con la V1."
  },
  {
   "id": "B13",
@@ -174,10 +174,10 @@
   "criterio": "Pruebas electrónicas por bloques",
   "peso": 3,
   "seccion": "electronica",
-  "estado": "Pendiente",
-  "evidencia": "Protocolo de pruebas por bloque definido.",
+  "estado": "Parcial",
+  "evidencia": "Protocolo por bloques; bloque de sensores IR + color + enlace UART probado en banco (video 3).",
   "enlace": "electronica.html#pruebas-por-bloques",
-  "falta": "Mediciones registradas."
+  "falta": "Mediciones de voltaje y corriente registradas."
  },
  {
   "id": "B19",
@@ -205,9 +205,9 @@
   "peso": 3,
   "seccion": "software",
   "estado": "Parcial",
-  "evidencia": "Configuración de la app, calibración y procedimiento de operación.",
+  "evidencia": "Configuración, calibración y procedimiento de operación; panel de la app en video y cuadros.",
   "enlace": "software.html#interfaz-y-operacion",
-  "falta": "Capturas de pantalla de la app."
+  "falta": "Capturas nítidas de la configuración de la app."
  },
  {
   "id": "B22",
@@ -255,9 +255,9 @@
   "peso": 3,
   "seccion": "pruebas",
   "estado": "Parcial",
-  "evidencia": "Tabla orden → acción para tracción, escobilla, conteo y calibración; tracción verificada en banco.",
+  "evidencia": "Tracción desde la app, conteo, clasificación y calibración verificados en banco con video.",
   "enlace": "pruebas.html#integracion-electronica-y-software",
-  "falta": "Verificar escobilla, IR y color en el robot."
+  "falta": "Escobilla accionada desde la app en el robot."
  },
  {
   "id": "B27",
@@ -265,9 +265,9 @@
   "peso": 4,
   "seccion": "pruebas",
   "estado": "Parcial",
-  "evidencia": "Modo teleoperado probado en banco.",
+  "evidencia": "Videos de recolección (papel) y de conteo/clasificación; tracción en banco.",
   "enlace": "pruebas.html#modos-de-operacion",
-  "falta": "Video de cada modo enlazado."
+  "falta": "Video de la conducción desde la app."
  },
  {
   "id": "B28",
@@ -275,9 +275,9 @@
   "peso": 3,
   "seccion": "pruebas",
   "estado": "Pendiente",
-  "evidencia": "Protocolo definido.",
+  "evidencia": "Protocolo definido; no se pudo hacer con latas porque la escobilla no las levanta.",
   "enlace": "pruebas.html#prueba-funcional-completa",
-  "falta": "Video continuo: avance, captura y almacenamiento."
+  "falta": "Prueba completa en un video continuo."
  },
  {
   "id": "B29",

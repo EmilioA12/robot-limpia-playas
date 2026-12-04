@@ -1,5 +1,11 @@
 # Cambios
 
+## 2026-12-04 · Pruebas de recolección y sensado
+
+- P-04 corregida: la escobilla no levanta la lata. Nueva P-05: el mecanismo sube papel arrugado (video).
+- Nueva P-06: conteo con IR y clasificación gris (A) / rojo (B) mostrados en la app (video y cuadros del panel).
+- Requisitos, conclusiones y autoevaluación actualizados con estos resultados.
+
 ## 2026-12-04 · Planos, código de la placa B y video V0
 
 - Planos acotados (ensamble y 4 piezas) generados desde los STEP con `scripts/draw_planos.py`; PDF en `cad/planos/`.

@@ -46,7 +46,7 @@ El eje gira sobre la rampa con haces de cerdas de escoba. En la zona de contacto
 | Cerdas | Haces de 2 cerdas de escoba | Flexibles: se deforman al pasar entre barras sin trabar el eje |
 | Accionamiento | Motorreductor TT, encendido/apagado | No requiere control de posición |
 
-**Ajuste realizado.** En la primera prueba las cerdas no levantaron la lata por falta de agarre; se añadieron más haces al eje y en la segunda prueba la lata subió a la tolva (ver [pruebas](pruebas.html#resultados-de-pruebas)).
+**Resultado.** En la primera prueba las cerdas no levantaron la lata por falta de agarre y se añadieron más haces al eje. Aun así, la lata no sube a la tolva (P-04). El mecanismo sí sube objetos ligeros como papel arrugado (P-05, [video](pruebas.html#resultados-de-pruebas)). Para levantar latas falta más empuje en la zona de contacto; las alternativas se listan en las [conclusiones](conclusiones.html#limitaciones-y-trabajo-futuro).
 
 ## Almacenamiento y sensor de color
 

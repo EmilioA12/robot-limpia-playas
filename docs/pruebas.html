@@ -52,17 +52,39 @@
 <td>02/12/2026</td>
 <td>Captura de lata con cerdas corregidas</td>
 <td>Mesa, 1 lata</td>
-<td><strong>Correcto:</strong> la lata sube a la tolva</td>
-<td>—</td>
+<td><strong>Falló:</strong> la escobilla no logró subir la lata a la tolva</td>
+<td>Se probó con un objeto ligero (P-05)</td>
+</tr>
+<tr>
+<td>P-05</td>
+<td>04/12/2026</td>
+<td>Captura de papel arrugado</td>
+<td>Mesa, escobilla girando</td>
+<td><strong>Correcto:</strong> el papel sube por la rampa y cae en la tolva</td>
+<td>El mecanismo funciona con objetos ligeros</td>
+</tr>
+<tr>
+<td>P-06</td>
+<td>04/12/2026</td>
+<td>Conteo y clasificación en banco</td>
+<td>Sensores en la mano; referencias gris (A) y roja (B)</td>
+<td><strong>Parcial:</strong> el contador subió de 29 a 36 con cada paso frente al IR; la app mostró A, B y varias veces U</td>
+<td>Fijar la posición de los sensores y medir el acierto</td>
 </tr>
 </tbody>
 </table>
 <figure class="diagram"><video controls preload="metadata" poster="assets/evidencias/v0-atascado-arena.jpg" style="width:100%;border-radius:8px"><source src="assets/evidencias/v0-prueba-arena.mp4" type="video/mp4"></video><figcaption>Video 1. P-01: el prototipo V0 en arena seca. Las orugas giran pero el robot no avanza sin ayuda; se concluyó que los motores no tenían par suficiente (17 s).</figcaption></figure>
 
+<figure class="diagram"><video controls preload="metadata" poster="assets/evidencias/v1-recoleccion-papel.jpg" style="width:100%;max-height:520px;border-radius:8px;background:#000"><source src="assets/evidencias/v1-recoleccion-papel.mp4" type="video/mp4"></video><figcaption>Video 2. P-05: la escobilla sube papel arrugado por la rampa hasta la tolva (prueba de banco, 3 s).</figcaption></figure>
+
+<figure class="diagram"><video controls preload="metadata" poster="assets/evidencias/v1-sensado-latas.jpg" style="width:100%;border-radius:8px;background:#000"><source src="assets/evidencias/v1-sensado-latas.mp4" type="video/mp4"></video><figcaption>Video 3. P-06: sensado en banco. Al pasar un objeto frente al sensor IR, el contador de la app aumenta y "Última lata" muestra el tipo clasificado (17 s).</figcaption></figure>
+
+<figure class="cover"><img src="assets/evidencias/app-panel-conteo.jpg" alt="Tres cuadros del panel de la app: Última lata A con 31 latas, B con 34 y A con 36"><figcaption>Figura 28. Panel de la app durante P-06: "Última lata" y "Latas recogidas" (A con 31, B con 34, A con 36).</figcaption></figure>
+
 <p><a href="assets/resultados_pruebas.csv">Descargar resultados (CSV)</a> · <a href="assets/evidencias/Integracion_y_Pruebas_Robot_Limpiaplayas.pdf">Reporte de integración (PDF)</a></p>
 <div class="gallery">
-<figure><img src="assets/evidencias/prueba-control-orugas.jpg" alt="Control de las orugas desde la app del teléfono en banco"><figcaption>Figura 28. P-03: control de orugas desde el teléfono.</figcaption></figure>
-<figure><img src="assets/evidencias/prueba-recoleccion-lata.jpg" alt="Lata sobre la rampa durante la prueba de captura"><figcaption>Figura 29. P-04: captura de lata.</figcaption></figure>
+<figure><img src="assets/evidencias/prueba-control-orugas.jpg" alt="Control de las orugas desde la app del teléfono en banco"><figcaption>Figura 29. P-03: control de orugas desde el teléfono.</figcaption></figure>
+<figure><img src="assets/evidencias/prueba-recoleccion-lata.jpg" alt="Lata sobre la rampa durante la prueba de captura"><figcaption>Figura 30. P-04: intento de captura de lata.</figcaption></figure>
 </div>
 
 <h2 id="integracion-electronica-y-software">Integración electrónica y software</h2>
@@ -99,25 +121,25 @@
 <td>Pendiente</td>
 </tr>
 <tr>
-<td>Lata frente al IR</td>
+<td>Objeto frente al IR</td>
 <td>E18 → divisor → B → A</td>
-<td><code>IR:1</code>; <code>TOTAL</code> + 1</td>
-<td>Conteo en la app</td>
-<td>Pendiente</td>
+<td><code>TOTAL</code> + 1</td>
+<td>"Latas recogidas" en la app</td>
+<td>Verificado en banco (P-06)</td>
 </tr>
 <tr>
-<td>Lata frente al TCS230</td>
+<td>Objeto frente al TCS230</td>
 <td>TCS230 → Q1 → B → A</td>
-<td><code>TIPO</code>; conteo <code>A</code>, <code>B</code> o <code>U</code></td>
-<td>Tipo en la app</td>
-<td>Pendiente</td>
+<td><code>ULT</code>: <code>A</code>, <code>B</code> o <code>U</code></td>
+<td>"Última lata" en la app</td>
+<td>Verificado en banco, con varias lecturas <code>U</code> (P-06)</td>
 </tr>
 <tr>
 <td><code>CAL:A;</code> / <code>CAL:B;</code></td>
 <td>App → A → OP → B</td>
-<td>Referencia guardada en flash</td>
-<td><code>MSG:CAL_A_OK</code></td>
-<td>Pendiente</td>
+<td>Referencias en <code>calibracion_latas_v8.json</code></td>
+<td>Gris = A, rojo = B</td>
+<td>Verificado (referencias guardadas)</td>
 </tr>
 <tr>
 <td>Mando soltado o desconexión BLE</td>
@@ -142,17 +164,17 @@
 <tr>
 <td>Conducción (8 direcciones, velocidad 0–100 %)</td>
 <td>Flechas <code>D:…;</code> y botones <code>V:…;</code></td>
-<td>Prueba de banco P-03 (figura 28); video pendiente de subir</td>
+<td>Prueba de banco P-03 (figura 29); video pendiente de subir</td>
 </tr>
 <tr>
 <td>Recolección (escobilla)</td>
 <td>Botones <code>B:1;</code> / <code>B:0;</code></td>
-<td>Pendiente</td>
+<td>Video 2 (P-05, con papel)</td>
 </tr>
 <tr>
 <td>Calibración de color y conteo</td>
 <td>Botones <code>CAL:A;</code>, <code>CAL:B;</code>, <code>RESET;</code></td>
-<td>Pendiente</td>
+<td>Video 3 (P-06)</td>
 </tr>
 <tr>
 <td>Paro total</td>
@@ -162,6 +184,7 @@
 </tbody>
 </table>
 <h2 id="prueba-funcional-completa">Prueba funcional completa</h2>
+<p><strong>Estado.</strong> No se ha podido realizar con latas porque la escobilla todavía no las levanta (P-04). Con el mecanismo actual se demostró por separado la recolección de un objeto ligero (P-05) y el conteo y la clasificación (P-06).</p>
 <p>Protocolo: en una superficie de arena de 2 × 1 m, colocar dos latas (una de cada tipo) a 1 m del robot. Con un solo video continuo: conducir hasta la primera lata, encender la escobilla, capturarla, leer su color en la app; repetir con la segunda y recorrer 1 m con giros. Registrar tiempo total, latas capturadas, latas retenidas, clasificación mostrada y atascos.</p>
 <table>
 <thead>
@@ -230,16 +253,16 @@
 <td>Pendiente de medir</td>
 </tr>
 <tr>
-<td>Captura de lata</td>
+<td>Captura de objetos</td>
 <td>—</td>
-<td>1/1 en mesa (P-04)</td>
+<td>Lata: no (P-04) · papel: sí (P-05)</td>
 </tr>
 </tbody>
 </table>
 <div class="gallery">
-<figure><img src="assets/evidencias/v0-prototipo-arena.jpg" alt="Prototipo V0 con carcasa roja sobre orugas pequeñas"><figcaption>Figura 30. V0 · prototipo de movilidad.</figcaption></figure>
-<figure><img src="assets/evidencias/ensamble-en-laboratorio.jpg" alt="Versión V1 con carrocería blanca, rampa y escobilla"><figcaption>Figura 31. V1 · versión entregada.</figcaption></figure>
+<figure><img src="assets/evidencias/v0-prototipo-arena.jpg" alt="Prototipo V0 con carcasa roja sobre orugas pequeñas"><figcaption>Figura 31. V0 · prototipo de movilidad.</figcaption></figure>
+<figure><img src="assets/evidencias/ensamble-en-laboratorio.jpg" alt="Versión V1 con carrocería blanca, rampa y escobilla"><figcaption>Figura 32. V1 · versión entregada.</figcaption></figure>
 </div>
 
-<p>La V1 corrige la falta de par de la V0. La comparación quedará completa al medir la V1 en la misma arena que la V0.</p><section class="criteria-box"><h2 id="criterios">Criterios de evaluación de esta sección</h2><table><thead><tr><th>ID</th><th>Criterio</th><th>Estado</th><th>Evidencia</th></tr></thead><tbody><tr id="B12"><td><span class="criterion-id">B12</span></td><td>Pruebas mecánicas</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#resultados-de-pruebas">Ensayos de movilidad en arena (con video) y de captura de lata, con sus ajustes.</a><br><small>Falta: Prueba de movilidad en arena con la versión V1.</small></td></tr><tr id="B25"><td><span class="criterion-id">B25</span></td><td>Integración física de subsistemas</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#integracion-fisica">Fotografías del cableado en la tolva y del montaje.</a><br><small>Falta: Foto con batería, placas y drivers instalados.</small></td></tr><tr id="B26"><td><span class="criterion-id">B26</span></td><td>Integración entre electrónica y software</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#integracion-electronica-y-software">Tabla orden → acción para tracción, escobilla, conteo y calibración; tracción verificada en banco.</a><br><small>Falta: Verificar escobilla, IR y color en el robot.</small></td></tr><tr id="B27"><td><span class="criterion-id">B27</span></td><td>Pruebas de los modos de operación</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#modos-de-operacion">Modo teleoperado probado en banco.</a><br><small>Falta: Video de cada modo enlazado.</small></td></tr><tr id="B28"><td><span class="criterion-id">B28</span></td><td>Prueba funcional completa</td><td><span class="estado pendiente">Pendiente</span></td><td><a href="pruebas.html#prueba-funcional-completa">Protocolo definido.</a><br><small>Falta: Video continuo: avance, captura y almacenamiento.</small></td></tr><tr id="B29"><td><span class="criterion-id">B29</span></td><td>Comparación de las versiones fabricadas</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#comparacion-de-versiones">Comparación V0 y V1 con fotografías y video de la prueba de la V0.</a><br><small>Falta: Medir la V1 en la misma arena.</small></td></tr></tbody></table></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="software.html"><small>Anterior</small><span>4. Programación e interfaz</span></a><a href="conclusiones.html"><small>Siguiente</small><span>6. Conclusiones</span></a></nav><footer>Robot limpia playas · Emilio Acuña, Joel Riovalle y Alonso Cruz · Universidad Iberoamericana, 2026.<br>Documentación redactada con apoyo de IA para organizar el texto y generar diagramas; el contenido técnico y las evidencias son del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#integracion-fisica">Integración física</a><a href="#resultados-de-pruebas">Resultados de pruebas</a><a href="#integracion-electronica-y-software">Integración electrónica y software</a><a href="#modos-de-operacion">Modos de operación</a><a href="#prueba-funcional-completa">Prueba funcional completa</a><a href="#comparacion-de-versiones">Comparación de versiones</a><a href="#criterios">Criterios de evaluación</a></nav></div></div>
+<p>La V1 corrige la falta de par de la V0. La comparación quedará completa al medir la V1 en la misma arena que la V0.</p><section class="criteria-box"><h2 id="criterios">Criterios de evaluación de esta sección</h2><table><thead><tr><th>ID</th><th>Criterio</th><th>Estado</th><th>Evidencia</th></tr></thead><tbody><tr id="B12"><td><span class="criterion-id">B12</span></td><td>Pruebas mecánicas</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#resultados-de-pruebas">Seis ensayos registrados con video: movilidad en arena (V0), captura de lata (falló) y de papel (correcto), con sus ajustes.</a><br><small>Falta: Prueba de movilidad en arena con la V1.</small></td></tr><tr id="B25"><td><span class="criterion-id">B25</span></td><td>Integración física de subsistemas</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#integracion-fisica">Fotografías del cableado en la tolva y del montaje.</a><br><small>Falta: Foto con batería, placas y drivers instalados.</small></td></tr><tr id="B26"><td><span class="criterion-id">B26</span></td><td>Integración entre electrónica y software</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#integracion-electronica-y-software">Tracción desde la app, conteo, clasificación y calibración verificados en banco con video.</a><br><small>Falta: Escobilla accionada desde la app en el robot.</small></td></tr><tr id="B27"><td><span class="criterion-id">B27</span></td><td>Pruebas de los modos de operación</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#modos-de-operacion">Videos de recolección (papel) y de conteo/clasificación; tracción en banco.</a><br><small>Falta: Video de la conducción desde la app.</small></td></tr><tr id="B28"><td><span class="criterion-id">B28</span></td><td>Prueba funcional completa</td><td><span class="estado pendiente">Pendiente</span></td><td><a href="pruebas.html#prueba-funcional-completa">Protocolo definido; no se pudo hacer con latas porque la escobilla no las levanta.</a><br><small>Falta: Prueba completa en un video continuo.</small></td></tr><tr id="B29"><td><span class="criterion-id">B29</span></td><td>Comparación de las versiones fabricadas</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#comparacion-de-versiones">Comparación V0 y V1 con fotografías y video de la prueba de la V0.</a><br><small>Falta: Medir la V1 en la misma arena.</small></td></tr></tbody></table></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="software.html"><small>Anterior</small><span>4. Programación e interfaz</span></a><a href="conclusiones.html"><small>Siguiente</small><span>6. Conclusiones</span></a></nav><footer>Robot limpia playas · Emilio Acuña, Joel Riovalle y Alonso Cruz · Universidad Iberoamericana, 2026.<br>Documentación redactada con apoyo de IA para organizar el texto y generar diagramas; el contenido técnico y las evidencias son del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#integracion-fisica">Integración física</a><a href="#resultados-de-pruebas">Resultados de pruebas</a><a href="#integracion-electronica-y-software">Integración electrónica y software</a><a href="#modos-de-operacion">Modos de operación</a><a href="#prueba-funcional-completa">Prueba funcional completa</a><a href="#comparacion-de-versiones">Comparación de versiones</a><a href="#criterios">Criterios de evaluación</a></nav></div></div>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. TB6612FNG, escobilla, B15" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

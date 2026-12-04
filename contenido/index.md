@@ -8,7 +8,7 @@
 
 ## Resumen
 
-El proyecto toma como escenario de referencia la categoría *Robots Limpiadores de Playa* del Torneo Mexicano de Robótica 2026: una isla de arena con latas de 355 ml pintadas de negro (inorgánicas) o negro con franja amarilla (orgánicas). El robot avanza sobre arena con un chasis de orugas, levanta las latas con una escobilla que gira sobre una rampa de seis barras y las guarda en una tolva con capacidad para dos latas. Un sensor infrarrojo detecta cada lata para contarla y un sensor de color, calibrado con latas reales, la clasifica.
+El proyecto toma como escenario de referencia la categoría *Robots Limpiadores de Playa* del Torneo Mexicano de Robótica 2026: una isla de arena con latas de 355 ml pintadas de negro (inorgánicas) o negro con franja amarilla (orgánicas). El robot avanza con un chasis de orugas, sube objetos con una escobilla que gira sobre una rampa de seis barras y los guarda en una tolva con capacidad para dos latas. Un sensor infrarrojo detecta cada objeto para contarlo y un sensor de color calibrado lo clasifica; la app muestra el total y el tipo del último. En las pruebas el mecanismo subió papel pero todavía no una lata.
 
 El control se reparte entre dos ESP32-C3 SuperMini: la **placa A** recibe las órdenes de la app *Arduino Bluetooth Control* y mueve las orugas; la **placa B** acciona la escobilla y lee los sensores. Ambas se comunican por UART.
 

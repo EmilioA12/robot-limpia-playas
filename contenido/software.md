@@ -119,7 +119,7 @@ La interfaz es la app **Arduino Bluetooth Control** en modo BLE. Se conecta al d
 
 **Configuración (una vez).** En el mando de flechas, asignar `D:F;`, `D:B;`, `D:L;` y `D:R;`, y `S;` al soltar, con repetición mientras se mantiene presionado. Crear los botones `B:1;`, `B:0;`, `STOP;`, `CAL:A;`, `CAL:B;`, `RESET;`, `V:50;` y `V:95;`.
 
-**Calibración (una vez por lugar de prueba).** Colocar una lata del tipo A frente al sensor de color y enviar `CAL:A;`; repetir con el tipo B y `CAL:B;`. La app muestra `MSG:CAL_A_OK` y `MSG:CAL_B_OK`, y después `REFS:3` cuando hay dos referencias guardadas.
+**Calibración (una vez por lugar de prueba).** Colocar una lata del tipo A frente al sensor de color y enviar `CAL:A;`; repetir con el tipo B y `CAL:B;`. En las pruebas se calibró con dos colores que simulan los dos tipos de lata: **gris (A)** y **rojo (B)**; las frecuencias quedaron guardadas en `calibracion_latas_v8.json` en la placa B. La app muestra `MSG:CAL_A_OK` y `MSG:CAL_B_OK`, y después `REFS:3` cuando hay dos referencias guardadas.
 
 **Operación.**
 
@@ -132,7 +132,9 @@ La interfaz es la app **Arduino Bluetooth Control** en modo BLE. Se conecta al d
 7. Apagar la escobilla (`B:0;`). Ante cualquier problema, enviar `STOP;`.
 8. Al terminar, apagar el interruptor y desconectar la batería.
 
-Pendiente: capturas de pantalla de la app configurada.
+**Panel de la app.** El panel muestra, entre otros datos, "Última lata" (A, B o U) y "Latas recogidas" (`TOTAL`), como se ve en la [figura 28](pruebas.html#resultados-de-pruebas) y en el video 3.
+
+Pendiente: capturas de pantalla nítidas de la configuración de la app.
 
 ## Código fuente
 

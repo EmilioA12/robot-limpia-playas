@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Robot limpia playas teleoperado: diseño mecánico, electrónica, programación, integración y pruebas. Integración Mecatrónica, Universidad Iberoamericana."><meta name="theme-color" content="#175b59"><title>3. Electrónica · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica · 2026</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">1. Concepto y arquitectura</a><a href="mecanica.html">2. Diseño mecánico</a><a href="fabricacion.html">2.1 Fabricación y ensamblaje</a><a href="electronica.html" aria-current="page">3. Electrónica</a><a href="software.html">4. Programación e interfaz</a><a href="pruebas.html">5. Integración y pruebas</a><a href="conclusiones.html">6. Conclusiones</a><a href="evaluacion.html">Autoevaluación</a></nav><div class="aside-bottom">Actualizado · 3 de diciembre de 2026<br><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a></div></aside>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica · 2026</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">1. Concepto y arquitectura</a><a href="mecanica.html">2. Diseño mecánico</a><a href="fabricacion.html">2.1 Fabricación y ensamblaje</a><a href="electronica.html" aria-current="page">3. Electrónica</a><a href="software.html">4. Programación e interfaz</a><a href="pruebas.html">5. Integración y pruebas</a><a href="conclusiones.html">6. Conclusiones</a><a href="evaluacion.html">Autoevaluación</a></nav><div class="aside-bottom">Actualizado · 4 de diciembre de 2026<br><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a></div></aside>
 <div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Robot limpia playas / <strong>3. Electrónica</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a class="cumple" href="#B13" title="Diagrama de bloques electrónico · Cumple">B13</a><a class="parcial" href="#B14" title="Lista de materiales electrónicos · Parcial">B14</a><a class="parcial" href="#B15" title="Esquemático completo y editable · Parcial">B15</a><a class="parcial" href="#B16" title="Diseño de tarjeta y archivos de fabricación · Parcial">B16</a><a class="parcial" href="#B17" title="Manufactura y montaje electrónico · Parcial">B17</a><a class="pendiente" href="#B18" title="Pruebas electrónicas por bloques · Pendiente">B18</a></div><article><h1 id="3-electronica">3. Electrónica</h1>
 <h2 id="diagrama-de-bloques">Diagrama de bloques</h2>
-<figure class="diagram"><a href="assets/diagramas/bloques.svg"><img src="assets/diagramas/bloques.svg" alt="Diagrama de bloques: batería, interruptor, XL4015, dos ESP32-C3, dos TB6612FNG, tres motores, sensor IR y sensor de color"></a><figcaption>Figura 13. Diagrama de bloques del hardware instalado. Clic para ampliar.</figcaption></figure>
+<figure class="diagram"><a href="assets/diagramas/bloques.svg"><img src="assets/diagramas/bloques.svg" alt="Diagrama de bloques: batería, interruptor, XL4015, dos ESP32-C3, dos TB6612FNG, tres motores, sensor IR y sensor de color"></a><figcaption>Figura 14. Diagrama de bloques del hardware instalado. Clic para ampliar.</figcaption></figure>
 
 <p>El sistema tiene dos nodos de control. La <strong>placa A</strong> recibe las órdenes BLE y controla los dos motores de oruga a través de <strong>TB1</strong>. La <strong>placa B</strong> habilita el motor de la escobilla a través de <strong>TB2</strong> y lee el sensor IR y el sensor de color. Las placas intercambian órdenes y estados por UART.</p>
 <h2 id="lista-de-materiales-electronicos">Lista de materiales electrónicos</h2>
@@ -100,7 +100,7 @@
 <p><a href="assets/bom_electronica.csv">Descargar BOM electrónica (CSV)</a></p>
 <p>El módulo reductor tiene serigrafiado <strong>HW-064</strong>, que es el código de placa del módulo XL4015 de 5 A; no se trata de un componente distinto.</p>
 <h2 id="alimentacion">Alimentación</h2>
-<figure class="diagram"><a href="assets/diagramas/alimentacion.svg"><img src="assets/diagramas/alimentacion.svg" alt="Distribución de alimentación: VBAT a TB1, TB2 y XL4015; 5 V a placas y sensores"></a><figcaption>Figura 14. Rutas de potencia (VBAT) y de lógica (5 V y 3.3 V).</figcaption></figure>
+<figure class="diagram"><a href="assets/diagramas/alimentacion.svg"><img src="assets/diagramas/alimentacion.svg" alt="Distribución de alimentación: VBAT a TB1, TB2 y XL4015; 5 V a placas y sensores"></a><figcaption>Figura 15. Rutas de potencia (VBAT) y de lógica (5 V y 3.3 V).</figcaption></figure>
 
 <table>
 <thead>
@@ -136,7 +136,7 @@
 <p><strong>Autonomía estimada.</strong> Con la capacidad útil de la batería (80 % de 3.3 Ah) y una corriente media supuesta de 2 A para todo el robot en marcha: t ≈ 0.8 · 3.3 Ah / 2 A ≈ <strong>1.3 h</strong>. Este valor es una estimación; la medición queda en la prueba E-04.</p>
 <p><strong>Procedimiento seguro.</strong> Ajustar el XL4015 a 5.0 V con multímetro <strong>antes</strong> de conectar las placas; desconectar la batería para programar por USB-C; cargar la LiPo con cargador balanceador.</p>
 <h2 id="conexiones-de-la-placa-a">Conexiones de la placa A</h2>
-<figure class="diagram"><a href="assets/diagramas/conexiones-traccion.svg"><img src="assets/diagramas/conexiones-traccion.svg" alt="Conexiones de la ESP32-C3 A con el TB6612FNG de tracción y los dos motores"></a><figcaption>Figura 15. Placa A: tracción, enlace UART y alimentación.</figcaption></figure>
+<figure class="diagram"><a href="assets/diagramas/conexiones-traccion.svg"><img src="assets/diagramas/conexiones-traccion.svg" alt="Conexiones de la ESP32-C3 A con el TB6612FNG de tracción y los dos motores"></a><figcaption>Figura 16. Placa A: tracción, enlace UART y alimentación.</figcaption></figure>
 
 <table>
 <thead>
@@ -234,7 +234,7 @@
 </table>
 <p>TB1 maneja el motor izquierdo con el canal A y el derecho con el canal B. Con STBY en bajo (por la resistencia de 10 kΩ a GND) los motores quedan libres hasta que el programa arranca. Las tierras de potencia (PGND) van con cable directo al negativo de la batería para que la corriente de los motores no circule por la placa perforada.</p>
 <h2 id="conexiones-de-la-placa-b">Conexiones de la placa B</h2>
-<figure class="diagram"><a href="assets/diagramas/conexiones-recoleccion.svg"><img src="assets/diagramas/conexiones-recoleccion.svg" alt="Conexiones de la ESP32-C3 B con el E18-D80NK, el TCS230 y el TB6612FNG de la escobilla"></a><figcaption>Figura 16. Placa B: sensores, escobilla y enlace UART.</figcaption></figure>
+<figure class="diagram"><a href="assets/diagramas/conexiones-recoleccion.svg"><img src="assets/diagramas/conexiones-recoleccion.svg" alt="Conexiones de la ESP32-C3 B con el E18-D80NK, el TCS230 y el TB6612FNG de la escobilla"></a><figcaption>Figura 17. Placa B: sensores, escobilla y enlace UART.</figcaption></figure>
 
 <table>
 <thead>
@@ -254,7 +254,7 @@
 <td>E18-D80NK</td>
 <td>OUT (negro)</td>
 <td>Entrada digital</td>
-<td>Por divisor R5/R6/R7; LOW = objeto detectado</td>
+<td>Por divisor R5/R6/R7; LOW = lata detectada</td>
 </tr>
 <tr>
 <td>GPIO1</td>
@@ -316,20 +316,20 @@
 </table>
 <p>La escobilla solo gira en un sentido, así que TB2 usa el canal A con AIN1 y PWMA fijos a 3.3 V y AIN2 a GND; la placa B la enciende o apaga con STBY. El TCS230 trabaja con escala de frecuencia del 2 % (S0 = GND, S1 = 3.3 V). Los pines de la placa B corresponden al diagrama V8 y deben confirmarse con su código.</p>
 <h2 id="adaptacion-de-senales">Adaptación de señales</h2>
-<figure class="diagram"><a href="assets/diagramas/adaptacion-senales.svg"><img src="assets/diagramas/adaptacion-senales.svg" alt="Divisor resistivo para el sensor IR y adaptador con transistor 2N3904 para el TCS230"></a><figcaption>Figura 17. Circuitos de adaptación de 5 V a 3.3 V.</figcaption></figure>
+<figure class="diagram"><a href="assets/diagramas/adaptacion-senales.svg"><img src="assets/diagramas/adaptacion-senales.svg" alt="Divisor resistivo para el sensor IR y adaptador con transistor 2N3904 para el TCS230"></a><figcaption>Figura 18. Circuitos de adaptación de 5 V a 3.3 V.</figcaption></figure>
 
 <p>Los dos sensores se alimentan a 5 V y sus salidas no pueden entrar directamente al ESP32-C3, cuyas entradas toleran 3.3 V.</p>
 <ul>
-<li><strong>E18-D80NK.</strong> Su salida es un transistor NPN de colector abierto. R5 la lleva a 5 V y el divisor R6–R7 baja el nivel alto a 5 · (250/260) · (150/250) ≈ <strong>2.88 V</strong>, que el ESP lee como HIGH. Al detectar un objeto la salida se va a ≈ 0 V (LOW).</li>
+<li><strong>E18-D80NK.</strong> Su salida es un transistor NPN de colector abierto. R5 la lleva a 5 V y el divisor R6–R7 baja el nivel alto a 5 · (250/260) · (150/250) ≈ <strong>2.88 V</strong>, que el ESP lee como HIGH. Al detectar una lata la salida se va a ≈ 0 V (LOW).</li>
 <li><strong>TCS230.</strong> Q1 (2N3904) funciona como interruptor: con 5 V en la base (por R2) satura y lleva la entrada a 0 V; con 0 V queda en corte y R3 eleva la entrada a 3.3 V. La señal llega invertida pero con la misma frecuencia, que es la magnitud medida. Con I<sub>B</sub> ≈ 84 µA e I<sub>C</sub> = 0.33 mA, Q1 satura con holgura (β mínimo ≈ 4).</li>
 </ul>
 <h2 id="tarjetas">Tarjetas</h2>
 <p>El circuito se soldó en <strong>tarjetas perforadas Steren</strong>: una para la placa A con TB1 y otra para la placa B con TB2, los adaptadores de señal y los conectores de los sensores. Antes se probó todo en protoboard.</p>
 <div class="gallery">
-<figure><img src="assets/evidencias/protoboard-dos-placas.jpg" alt="Protoboard con las dos placas de control y el cableado de prueba"><figcaption>Figura 18. Prueba inicial en protoboard.</figcaption></figure>
-<figure><img src="assets/evidencias/placa-perforada-alimentacion-driver.jpg" alt="XL4015 junto a la tarjeta perforada con TB6612FNG y ESP32-C3"><figcaption>Figura 19. Tarjeta perforada de tracción (ESP A + TB1) junto al XL4015.</figcaption></figure>
-<figure><img src="assets/evidencias/prueba-driver-placa-perforada.jpg" alt="Tarjeta perforada del driver conectada con caimanes para prueba de banco"><figcaption>Figura 20. Prueba de banco de la tarjeta de tracción.</figcaption></figure>
-<figure><img src="assets/evidencias/sensor-color-prueba.jpg" alt="Módulo TCS230 conectado a la protoboard para prueba"><figcaption>Figura 21. Prueba del sensor de color.</figcaption></figure>
+<figure><img src="assets/evidencias/protoboard-dos-placas.jpg" alt="Protoboard con las dos placas de control y el cableado de prueba"><figcaption>Figura 19. Prueba inicial en protoboard.</figcaption></figure>
+<figure><img src="assets/evidencias/placa-perforada-alimentacion-driver.jpg" alt="XL4015 junto a la tarjeta perforada con TB6612FNG y ESP32-C3"><figcaption>Figura 20. Tarjeta perforada de tracción (ESP A + TB1) junto al XL4015.</figcaption></figure>
+<figure><img src="assets/evidencias/prueba-driver-placa-perforada.jpg" alt="Tarjeta perforada del driver conectada con caimanes para prueba de banco"><figcaption>Figura 21. Prueba de banco de la tarjeta de tracción.</figcaption></figure>
+<figure><img src="assets/evidencias/sensor-color-prueba.jpg" alt="Módulo TCS230 conectado a la protoboard para prueba"><figcaption>Figura 22. Prueba del sensor de color.</figcaption></figure>
 </div>
 
 <h3 id="diseno-de-pcb-no-fabricado">Diseño de PCB (no fabricado)</h3>
@@ -340,7 +340,7 @@
 </div>
 
 <p>Cada ZIP contiene el proyecto (<code>.kicad_pro</code>), el esquemático (<code>.kicad_sch</code>), la PCB (<code>.kicad_pcb</code>), la lista de materiales y el mapa pin a pin. El <a href="assets/electronica/Diagrama_Conexion_Dos_ESP32_V8.pdf">diagrama de conexiones V8 (PDF)</a> corresponde a este mismo circuito, con dos diferencias respecto al robot: el motor de la escobilla se alimenta de la batería (no de un convertidor de 6 V) y el regulador de 5 V es el XL4015.</p>
-<p>Los pines de las figuras 15 y 16 se generan de <a href="assets/conexiones.csv"><code>conexiones.csv</code></a> y coinciden con el código de la placa A.</p>
+<p>Los pines de las figuras 16 y 17 se generan de <a href="assets/conexiones.csv"><code>conexiones.csv</code></a> y coinciden con el código de la placa A.</p>
 <h2 id="pruebas-por-bloques">Pruebas por bloques</h2>
 <p>Protocolo previo a la integración. Cada prueba se hace con el bloque aislado y se registra el valor medido.</p>
 <table>
@@ -372,7 +372,7 @@
 <td>E-03</td>
 <td>TB1 + motores</td>
 <td>Avance y giro desde la app; medir corriente en VM con oruga frenada</td>
-<td>Pico &lt; 3.2 A por canal; después <code>TRACCION_VALIDADA = True</code></td>
+<td>Pico &lt; 3.2 A por canal (confirma <code>TRACCION_VALIDADA = True</code>)</td>
 <td>Giro verificado en banco; corriente pendiente</td>
 </tr>
 <tr>
@@ -393,14 +393,14 @@
 <td>E-06</td>
 <td>E18-D80NK</td>
 <td>Acercar una lata y medir el GPIO</td>
-<td>2.9 V libre · &lt; 0.3 V con objeto</td>
+<td>2.9 V libre · &lt; 0.3 V con lata; <code>IR:1</code> en la app</td>
 <td>Pendiente</td>
 </tr>
 <tr>
 <td>E-07</td>
 <td>TCS230 + Q1</td>
-<td>Medir frecuencias R, G, B con cada tipo de lata</td>
-<td>Razón (R+G)/2B distinta entre tipos</td>
+<td><code>CAL:A;</code> y <code>CAL:B;</code> con cada tipo de lata; leer <code>FR</code> <code>FG</code> <code>FB</code> <code>FC</code></td>
+<td>Referencias separadas (sin <code>REF_PARECIDAS</code>)</td>
 <td>Pendiente</td>
 </tr>
 <tr>

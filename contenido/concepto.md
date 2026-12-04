@@ -15,7 +15,7 @@ Como escenario de referencia se usó el reglamento de la categoría *Robots Limp
 1. Desplazar el robot sobre arena con un chasis de orugas.
 2. Levantar latas mediante una rampa de barras y un eje con cerdas.
 3. Almacenar al menos dos latas durante el recorrido.
-4. Detectar objetos al frente con un sensor infrarrojo.
+4. Detectar y contar cada lata que entra con un sensor infrarrojo.
 5. Clasificar la lata almacenada (negra o con franja amarilla) con un sensor de color.
 6. Operar el robot desde un teléfono mediante BLE.
 
@@ -30,7 +30,7 @@ El reglamento TMR exige un robot **autónomo**. En este curso el robot se entreg
 | R01 | Avanzar sobre arena seca e irregular | TMR | Recorrido de 2 m en arena; sin atasco durante 30 s | Pendiente con V1 |
 | R02 | Levantar una lata de 355 ml desde el suelo | Proyecto | Captura de lata en mesa y en arena | Cumplido en mesa |
 | R03 | Almacenar dos latas durante el recorrido | Proyecto | Recorrido con giros y dos latas cargadas | Capacidad verificada |
-| R04 | Detectar objetos al frente | TMR (maniquí, silla) | Distancia de cambio de estado del IR | Pendiente |
+| R04 | Detectar y contar cada lata recogida | Proyecto | 10 latas: conteo `TOTAL` frente a latas reales | Pendiente |
 | R05 | Distinguir lata negra de lata con franja amarilla | TMR (modalidad con separación) | 10 lecturas por tipo; porcentaje de acierto | Pendiente de calibrar |
 | R06 | Operar por BLE con paro inmediato | Curso | Respuesta a cada orden y paro al desconectar | Parcial (banco) |
 | R07 | Autonomía de batería ≥ 5 min (duración de una ronda TMR) | TMR | Ronda continua con batería cargada | Pendiente |
@@ -69,6 +69,6 @@ Se eligió **B** porque reduce el número de actuadores, simplifica el control y
 | Movilidad | 2 motores de 12 V, TB6612FNG (TB1), orugas | PWM, sentido, VBAT | Avance y giro |
 | Recolección | Rampa, eje con cerdas, motor TT, TB6612FNG (TB2) | Habilitación (STBY), VBAT | Lata elevada hacia la tolva |
 | Almacenamiento | Tolva interior | Lata | Lata retenida |
-| Percepción | E18-D80NK, TCS230 | Luz reflejada | Objeto sí/no; frecuencias R, G, B |
+| Percepción | E18-D80NK, TCS230 | Luz reflejada | Lata presente sí/no; frecuencias R, G, B, C |
 | Energía | LiPo 3S, interruptor, XL4015 | — | VBAT a motores; 5 V a lógica y sensores |
 | Estructura | Piezas PLA y chasis de aluminio | — | Soporte y posición de todos los elementos |

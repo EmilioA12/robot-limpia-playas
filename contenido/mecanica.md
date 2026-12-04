@@ -16,7 +16,7 @@ El robot se compone de un **chasis comercial de orugas** (panel de aluminio de 2
 | Carrocería con tolva | 190 × 200 × 120 mm | Cubierta, tolva y soporte del eje |
 | Base hueca | 138 × 72 × 20 mm | Unión entre el chasis y la carrocería |
 | Rampa | 116.3 × 190 × 70 mm · 6 barras a 35° | Guía de la lata hacia la tolva |
-| Eje de la escobilla | Ø12 × 200 mm (apoyo Ø6 mm) | Soporte de las cerdas |
+| Eje de la escobilla | Ø12 × 200 mm (apoyo Ø6 × 10 mm; alojamiento doble D para el motor TT) | Soporte de las cerdas |
 
 ## Chasis y tracción
 
@@ -39,8 +39,9 @@ El eje gira sobre la rampa con haces de cerdas de escoba. En la zona de contacto
 
 | Parámetro | Valor | Criterio de diseño |
 |---|---|---|
-| Barras | 6 · ancho 10 mm | Rigidez suficiente en PLA y apoyo para la lata |
-| Separación libre | 25 mm (paso 35 mm) | Menor que el diámetro de la lata (≈ 66 mm): la lata siempre se apoya en al menos dos barras; la arena y las cerdas pasan |
+| Barras | 6 · ancho 8 mm en el tramo central (6.4 en la punta, 12 en la raíz) · espesor 8 mm | Rigidez suficiente en PLA y apoyo para la lata; la punta delgada entra bajo la lata |
+| Separación libre | 27 mm (paso 35 mm) | Menor que el diámetro de la lata (≈ 66 mm): la lata siempre se apoya en al menos dos barras; la arena y las cerdas pasan |
+| Montaje | Viga trasera de 12 mm y dos pestañas de 55 × 18 × 4 mm | Fijación a la carrocería |
 | Inclinación | 35° | Pendiente que la escobilla puede vencer con la lata |
 | Cerdas | Haces de 2 cerdas de escoba | Flexibles: se deforman al pasar entre barras sin trabar el eje |
 | Accionamiento | Motorreductor TT, encendido/apagado | No requiere control de posición |
@@ -86,4 +87,23 @@ Arrastrar para girar, rueda para acercar, clic derecho para desplazar. [Descarga
 
 ## Planos de fabricación
 
-Pendiente: planos acotados (vistas, cotas, material y tolerancias) de carrocería, base, rampa y eje, exportados en PDF desde el CAD.
+Los planos se generaron a partir de los STEP de cada pieza (proyección en tercer ángulo, cotas en mm, tolerancia general ±0.3 para impresión FDM). [Descargar los 5 planos en PDF](assets/planos/planos-robot-limpia-playas.pdf).
+
+| Código | Plano | Escala | Medidas principales | Masa sólida en PLA* |
+|---|---|---|---|---|
+| RLP-00 | [Ensamble general](assets/planos/RLP-00-ensamble.svg) | 1:4 | 280.6 × 230 × 185.4 | — |
+| RLP-01 | [Carrocería con tolva](assets/planos/RLP-01-carroceria.svg) | 1:3 | 190 × 200 × 120; pared 3, piso 5; frente a 55.2°, respaldo a 61.4° | 433 g |
+| RLP-02 | [Base hueca](assets/planos/RLP-02-base.svg) | 1:1 | 138 × 72 × 20; pared 2; un extremo abierto | 63 g |
+| RLP-03 | [Rampa de 6 barras](assets/planos/RLP-03-rampa.svg) | 1:2 | 116.26 × 190 × 70; barras a 35°, paso 35 | 95 g |
+| RLP-04 | [Eje de la escobilla](assets/planos/RLP-04-eje.svg) | 1:1 | Ø12 × 200; alojamiento doble D Ø6.03 / 4.4 × 9 | 26 g |
+
+\* Volumen CAD × 1.24 g/cm³ (100 % de relleno); la masa real depende del relleno usado.
+
+<div class="gallery contain">
+<figure><a href="assets/planos/RLP-01-carroceria.svg"><img src="assets/planos/RLP-01-carroceria.png" alt="Plano RLP-01 de la carrocería con vistas superior, lateral, posterior e isométrica"></a><figcaption>RLP-01 · Carrocería con tolva</figcaption></figure>
+<figure><a href="assets/planos/RLP-02-base.svg"><img src="assets/planos/RLP-02-base.png" alt="Plano RLP-02 de la base hueca"></a><figcaption>RLP-02 · Base hueca</figcaption></figure>
+<figure><a href="assets/planos/RLP-03-rampa.svg"><img src="assets/planos/RLP-03-rampa.png" alt="Plano RLP-03 de la rampa con detalle de la viga y pestañas"></a><figcaption>RLP-03 · Rampa de 6 barras a 35°</figcaption></figure>
+<figure><a href="assets/planos/RLP-04-eje.svg"><img src="assets/planos/RLP-04-eje.png" alt="Plano RLP-04 del eje con vista del alojamiento doble D y detalles de los extremos"></a><figcaption>RLP-04 · Eje de la escobilla</figcaption></figure>
+</div>
+
+<figure class="diagram"><a href="assets/planos/RLP-00-ensamble.svg"><img src="assets/planos/RLP-00-ensamble.png" alt="Plano de ensamble general con lista de piezas"></a><figcaption>RLP-00 · Ensamble general con lista de piezas.</figcaption></figure>

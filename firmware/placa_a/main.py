@@ -12,7 +12,7 @@
 
 # ---------------- CONFIGURACION QUE PUEDE AJUSTAR EL EQUIPO --------------------
 NOMBRE_BLE = 'PLAYA-C3-A'
-TRACCION_VALIDADA = False  # Falta confirmar corrientes de los 33GB-520-18.7F a 12 V.
+TRACCION_VALIDADA = True  # Falta confirmar corrientes de los 33GB-520-18.7F a 12 V.
 # Poner True solo al validar el driver con esos motores. La bandera no limita
 # corriente. El telefono, sensores, conteo y escobilla funcionan con False.
 PINES_IZQ = (0, 1, 3)       # AIN1, AIN2, PWMA. VCC del TB = 3.3 V.
@@ -20,11 +20,11 @@ PINES_DER = (5, 6, 10)      # BIN1, BIN2, PWMB.
 PIN_STBY = 4               # A:R2 10k a GND ya esta en la PCB.
 INVERTIR_IZQ = False
 INVERTIR_DER = False
-VELOCIDAD_INICIAL = 0.55    # Consigna maxima inicial: 55 %.
-GANANCIA_GIRO = 0.75
+VELOCIDAD_INICIAL = 0.95    # Consigna maxima inicial: 55 %.
+GANANCIA_GIRO = 0.88
 ZONA_MUERTA = 0.08
 ACELERACION = 0.85         # Consigna / segundo.
-DECELERACION = 1.80
+DECELERACION = 1
 PWM_HZ = 20000
 PAD_TIMEOUT_MS = 600       # El joystick D: debe repetir cada 80-100 ms al sostenerlo.
 FLECHAS_TIMEOUT_MS = 350

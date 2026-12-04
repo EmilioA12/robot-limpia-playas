@@ -21,9 +21,9 @@ Robot teleoperado sobre orugas que recoge latas de la arena con una rampa de bar
 |---|---|
 | `contenido/` | Texto del reporte en Markdown (una página por sección) |
 | `datos/` | Criterios de evaluación, BOM, conexiones (pines) y resultados de pruebas |
-| `cad/` | Ensamble STEP, piezas STEP/STL, vistas e inspección dimensional |
+| `cad/` | Ensamble STEP, piezas STEP/STL, vistas, inspección dimensional y planos (PDF) |
 | `electronica/` | Proyectos KiCad, diagrama V8 y hojas de datos |
-| `firmware/` | Código MicroPython de la placa A (la placa B por incorporar) |
+| `firmware/` | Código MicroPython de la placa A y la placa B |
 | `evidencias/` | Fotografías y reporte de integración |
 | `scripts/` | Generación del sitio y de los diagramas |
 | `docs/` | Sitio generado que publica GitHub Pages (no editar a mano) |
@@ -34,6 +34,7 @@ Robot teleoperado sobre orugas que recoge latas de la arena con una rampa de bar
 python -m pip install -r requirements-docs.txt
 python scripts/build_docs.py     # genera docs/ y los diagramas
 python scripts/check_links.py    # verifica enlaces internos
+python scripts/draw_planos.py     # planos desde los STEP (requiere cadquery y playwright)
 python -m http.server 8000 --directory docs   # vista local en http://localhost:8000
 ```
 

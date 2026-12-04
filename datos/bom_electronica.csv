@@ -3,7 +3,7 @@ EL-01,Placa de desarrollo,ESP32-C3 SuperMini (HW-466AB),2,"ESP32-C3 RISC-V 160 M
 EL-02,Motorreductor de tracción,33GB-520-18.7F 12 V,2,"6–12 V; 170–350 rpm y 100 mA en vacío; 100 g",Orugas izquierda y derecha,Incluido con el chasis de orugas
 EL-03,Motorreductor de escobilla,TT amarillo 12 V,1,"12 V según el equipo; caja reductora de plástico",Giro del eje con cerdas,Genérico
 EL-04,Puente H doble,TB6612FNG (módulo),2,"VM 4.5–13.5 V; VCC 2.7–5.5 V; 1.2 A continuos y 3.2 A pico por canal",TB1 tracción; TB2 escobilla,Genérico
-EL-05,Sensor infrarrojo,E18-D80NK,1,"5 V; detección 3–80 cm ajustable; salida NPN",Detección de objetos al frente,Genérico
+EL-05,Sensor infrarrojo,E18-D80NK,1,"5 V; detección 3–80 cm ajustable; salida NPN",Detección de cada lata para el conteo,Genérico
 EL-06,Sensor de color,TCS230 (módulo),1,"2.7–5.5 V; salida de frecuencia; filtros R G B y claro",Clasificación de latas en la tolva,Genérico
 EL-07,Batería,Gens Ace 3S1P 3300 mAh 50C,1,"LiPo 11.1 V nominal (9.0–12.6 V); conector XT60",Fuente de energía,Gens Ace
 EL-08,Convertidor reductor,XL4015 (módulo HW-064),1,"Entrada 8–36 V; salida ajustable 1.25–32 V; 5 A máx.; ajustado a 5.0 V",Riel de 5 V para placas y sensores,Genérico

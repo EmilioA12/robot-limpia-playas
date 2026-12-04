@@ -9,7 +9,7 @@ A07,ESP A,GPIO4,STBY,TB1,STBY,Salida digital,Habilita TB1; R 10 kΩ a GND (apaga
 A08,ESP A,GPIO21,TX,ESP B,GPIO20 (RX),UART1 115200 baud,R 220 Ω en serie
 A09,ESP A,GPIO20,RX,ESP B,GPIO21 (TX),UART1 115200 baud,R 220 Ω en serie (en la placa B)
 A10,ESP A,3V3,VCC lógica,TB1,VCC,Alimentación 3.3 V,Lógica del driver
-B01,ESP B,GPIO0,IR,E18-D80NK,OUT (negro),Entrada digital,Por divisor R5/R6/R7; LOW = objeto detectado
+B01,ESP B,GPIO0,IR,E18-D80NK,OUT (negro),Entrada digital,Por divisor R5/R6/R7; LOW = lata detectada
 B02,ESP B,GPIO1,COLOR,TCS230,OUT,Entrada de frecuencia,Por adaptador Q1; pulso invertido
 B03,ESP B,GPIO4,S2,TCS230,S2,Salida digital,Selección de filtro
 B04,ESP B,GPIO3,S3,TCS230,S3,Salida digital,Selección de filtro

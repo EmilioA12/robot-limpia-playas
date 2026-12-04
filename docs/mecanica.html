@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Robot limpia playas teleoperado: diseño mecánico, electrónica, programación, integración y pruebas. Integración Mecatrónica, Universidad Iberoamericana."><meta name="theme-color" content="#175b59"><title>2. Diseño mecánico · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica · 2026</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">1. Concepto y arquitectura</a><a href="mecanica.html" aria-current="page">2. Diseño mecánico</a><a href="fabricacion.html">2.1 Fabricación y ensamblaje</a><a href="electronica.html">3. Electrónica</a><a href="software.html">4. Programación e interfaz</a><a href="pruebas.html">5. Integración y pruebas</a><a href="conclusiones.html">6. Conclusiones</a><a href="evaluacion.html">Autoevaluación</a></nav><div class="aside-bottom">Actualizado · 3 de diciembre de 2026<br><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a></div></aside>
-<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Robot limpia playas / <strong>2. Diseño mecánico</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a class="parcial" href="#B05" title="Arquitectura y dimensiones mecánicas · Parcial">B05</a><a class="parcial" href="#B06" title="Lista de materiales mecánicos · Parcial">B06</a><a class="parcial" href="#B07" title="Archivos editables y de fabricación · Parcial">B07</a><a class="pendiente" href="#B08" title="Planos de fabricación · Pendiente">B08</a></div><article><h1 id="2-diseno-mecanico">2. Diseño mecánico</h1>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica · 2026</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">1. Concepto y arquitectura</a><a href="mecanica.html" aria-current="page">2. Diseño mecánico</a><a href="fabricacion.html">2.1 Fabricación y ensamblaje</a><a href="electronica.html">3. Electrónica</a><a href="software.html">4. Programación e interfaz</a><a href="pruebas.html">5. Integración y pruebas</a><a href="conclusiones.html">6. Conclusiones</a><a href="evaluacion.html">Autoevaluación</a></nav><div class="aside-bottom">Actualizado · 4 de diciembre de 2026<br><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a></div></aside>
+<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Robot limpia playas / <strong>2. Diseño mecánico</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a class="parcial" href="#B05" title="Arquitectura y dimensiones mecánicas · Parcial">B05</a><a class="parcial" href="#B06" title="Lista de materiales mecánicos · Parcial">B06</a><a class="parcial" href="#B07" title="Archivos editables y de fabricación · Parcial">B07</a><a class="cumple" href="#B08" title="Planos de fabricación · Cumple">B08</a></div><article><h1 id="2-diseno-mecanico">2. Diseño mecánico</h1>
 <h2 id="configuracion-general">Configuración general</h2>
 <p>El robot se compone de un <strong>chasis comercial de orugas</strong> (panel de aluminio de 2 mm) sobre el que se montan cuatro piezas impresas en PLA: la <strong>base</strong>, la <strong>carrocería con tolva</strong>, la <strong>rampa de barras</strong> y el <strong>eje de la escobilla</strong>. El ensamble CAD mide <strong>280.6 × 230.0 × 185.4 mm</strong>, dentro del cubo de 500 mm que exige el reglamento TMR.</p>
 <div class="gallery contain">
@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td>Eje de la escobilla</td>
-<td>Ø12 × 200 mm (apoyo Ø6 mm)</td>
+<td>Ø12 × 200 mm (apoyo Ø6 × 10 mm; alojamiento doble D para el motor TT)</td>
 <td>Soporte de las cerdas</td>
 </tr>
 </tbody>
@@ -94,13 +94,18 @@
 <tbody>
 <tr>
 <td>Barras</td>
-<td>6 · ancho 10 mm</td>
-<td>Rigidez suficiente en PLA y apoyo para la lata</td>
+<td>6 · ancho 8 mm en el tramo central (6.4 en la punta, 12 en la raíz) · espesor 8 mm</td>
+<td>Rigidez suficiente en PLA y apoyo para la lata; la punta delgada entra bajo la lata</td>
 </tr>
 <tr>
 <td>Separación libre</td>
-<td>25 mm (paso 35 mm)</td>
+<td>27 mm (paso 35 mm)</td>
 <td>Menor que el diámetro de la lata (≈ 66 mm): la lata siempre se apoya en al menos dos barras; la arena y las cerdas pasan</td>
+</tr>
+<tr>
+<td>Montaje</td>
+<td>Viga trasera de 12 mm y dos pestañas de 55 × 18 × 4 mm</td>
+<td>Fijación a la carrocería</td>
 </tr>
 <tr>
 <td>Inclinación</td>
@@ -224,5 +229,62 @@
 </table>
 <p><a href="assets/bom_mecanica.csv">Descargar BOM mecánica (CSV)</a> · <a href="assets/piezas/inspeccion-piezas.json">Inspección dimensional de las piezas (JSON)</a></p>
 <h2 id="planos-de-fabricacion">Planos de fabricación</h2>
-<p>Pendiente: planos acotados (vistas, cotas, material y tolerancias) de carrocería, base, rampa y eje, exportados en PDF desde el CAD.</p><section class="criteria-box"><h2 id="criterios">Criterios de evaluación de esta sección</h2><table><thead><tr><th>ID</th><th>Criterio</th><th>Estado</th><th>Evidencia</th></tr></thead><tbody><tr id="B05"><td><span class="criterion-id">B05</span></td><td>Arquitectura y dimensiones mecánicas</td><td><span class="estado parcial">Parcial</span></td><td><a href="mecanica.html#configuracion-general">Dimensiones CAD, geometría de la rampa, chasis y accionamiento.</a><br><small>Falta: Detalle de uniones y acople motor-eje.</small></td></tr><tr id="B06"><td><span class="criterion-id">B06</span></td><td>Lista de materiales mecánicos</td><td><span class="estado parcial">Parcial</span></td><td><a href="mecanica.html#lista-de-materiales-mecanicos">BOM con piezas, cantidades, material y dimensiones.</a><br><small>Falta: Proveedor y costo.</small></td></tr><tr id="B07"><td><span class="criterion-id">B07</span></td><td>Archivos editables y de fabricación</td><td><span class="estado parcial">Parcial</span></td><td><a href="mecanica.html#piezas-disenadas">STEP y STL de cuatro piezas y del ensamble.</a><br><small>Falta: Archivo CAD nativo y ensamble actualizado con el eje de 200 mm.</small></td></tr><tr id="B08"><td><span class="criterion-id">B08</span></td><td>Planos de fabricación</td><td><span class="estado pendiente">Pendiente</span></td><td><a href="mecanica.html#planos-de-fabricacion">Ver sección</a><br><small>Falta: Planos acotados de carrocería, base, rampa y eje.</small></td></tr></tbody></table></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="concepto.html"><small>Anterior</small><span>1. Concepto y arquitectura</span></a><a href="fabricacion.html"><small>Siguiente</small><span>2.1 Fabricación y ensamblaje</span></a></nav><footer>Robot limpia playas · Emilio Acuña, Joel Riovalle y Alonso Cruz · Universidad Iberoamericana, 2026.<br>Documentación redactada con apoyo de IA para organizar el texto y generar diagramas; el contenido técnico y las evidencias son del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#configuracion-general">Configuración general</a><a href="#chasis-y-traccion">Chasis y tracción</a><a href="#mecanismo-de-recoleccion">Mecanismo de recolección</a><a href="#almacenamiento-y-sensor-de-color">Almacenamiento y sensor de color</a><a href="#piezas-disenadas">Piezas diseñadas</a><a href="#modelo-3d">Modelo 3D</a><a href="#lista-de-materiales-mecanicos">Lista de materiales mecánicos</a><a href="#planos-de-fabricacion">Planos de fabricación</a><a href="#criterios">Criterios de evaluación</a></nav></div></div>
+<p>Los planos se generaron a partir de los STEP de cada pieza (proyección en tercer ángulo, cotas en mm, tolerancia general ±0.3 para impresión FDM). <a href="assets/planos/planos-robot-limpia-playas.pdf">Descargar los 5 planos en PDF</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Plano</th>
+<th>Escala</th>
+<th>Medidas principales</th>
+<th>Masa sólida en PLA*</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RLP-00</td>
+<td><a href="assets/planos/RLP-00-ensamble.svg">Ensamble general</a></td>
+<td>1:4</td>
+<td>280.6 × 230 × 185.4</td>
+<td>—</td>
+</tr>
+<tr>
+<td>RLP-01</td>
+<td><a href="assets/planos/RLP-01-carroceria.svg">Carrocería con tolva</a></td>
+<td>1:3</td>
+<td>190 × 200 × 120; pared 3, piso 5; frente a 55.2°, respaldo a 61.4°</td>
+<td>433 g</td>
+</tr>
+<tr>
+<td>RLP-02</td>
+<td><a href="assets/planos/RLP-02-base.svg">Base hueca</a></td>
+<td>1:1</td>
+<td>138 × 72 × 20; pared 2; un extremo abierto</td>
+<td>63 g</td>
+</tr>
+<tr>
+<td>RLP-03</td>
+<td><a href="assets/planos/RLP-03-rampa.svg">Rampa de 6 barras</a></td>
+<td>1:2</td>
+<td>116.26 × 190 × 70; barras a 35°, paso 35</td>
+<td>95 g</td>
+</tr>
+<tr>
+<td>RLP-04</td>
+<td><a href="assets/planos/RLP-04-eje.svg">Eje de la escobilla</a></td>
+<td>1:1</td>
+<td>Ø12 × 200; alojamiento doble D Ø6.03 / 4.4 × 9</td>
+<td>26 g</td>
+</tr>
+</tbody>
+</table>
+<p>* Volumen CAD × 1.24 g/cm³ (100 % de relleno); la masa real depende del relleno usado.</p>
+<div class="gallery contain">
+<figure><a href="assets/planos/RLP-01-carroceria.svg"><img src="assets/planos/RLP-01-carroceria.png" alt="Plano RLP-01 de la carrocería con vistas superior, lateral, posterior e isométrica"></a><figcaption>RLP-01 · Carrocería con tolva</figcaption></figure>
+<figure><a href="assets/planos/RLP-02-base.svg"><img src="assets/planos/RLP-02-base.png" alt="Plano RLP-02 de la base hueca"></a><figcaption>RLP-02 · Base hueca</figcaption></figure>
+<figure><a href="assets/planos/RLP-03-rampa.svg"><img src="assets/planos/RLP-03-rampa.png" alt="Plano RLP-03 de la rampa con detalle de la viga y pestañas"></a><figcaption>RLP-03 · Rampa de 6 barras a 35°</figcaption></figure>
+<figure><a href="assets/planos/RLP-04-eje.svg"><img src="assets/planos/RLP-04-eje.png" alt="Plano RLP-04 del eje con vista del alojamiento doble D y detalles de los extremos"></a><figcaption>RLP-04 · Eje de la escobilla</figcaption></figure>
+</div>
+
+<figure class="diagram"><a href="assets/planos/RLP-00-ensamble.svg"><img src="assets/planos/RLP-00-ensamble.png" alt="Plano de ensamble general con lista de piezas"></a><figcaption>RLP-00 · Ensamble general con lista de piezas.</figcaption></figure><section class="criteria-box"><h2 id="criterios">Criterios de evaluación de esta sección</h2><table><thead><tr><th>ID</th><th>Criterio</th><th>Estado</th><th>Evidencia</th></tr></thead><tbody><tr id="B05"><td><span class="criterion-id">B05</span></td><td>Arquitectura y dimensiones mecánicas</td><td><span class="estado parcial">Parcial</span></td><td><a href="mecanica.html#configuracion-general">Dimensiones medidas de cada pieza (CAD y planos), geometría de la rampa, chasis y accionamiento.</a><br><small>Falta: Detalle de uniones y del acople motor-eje en el robot.</small></td></tr><tr id="B06"><td><span class="criterion-id">B06</span></td><td>Lista de materiales mecánicos</td><td><span class="estado parcial">Parcial</span></td><td><a href="mecanica.html#lista-de-materiales-mecanicos">BOM con piezas, cantidades, material y dimensiones.</a><br><small>Falta: Proveedor y costo.</small></td></tr><tr id="B07"><td><span class="criterion-id">B07</span></td><td>Archivos editables y de fabricación</td><td><span class="estado parcial">Parcial</span></td><td><a href="mecanica.html#piezas-disenadas">STEP y STL de cuatro piezas y del ensamble; planos generados desde los STEP.</a><br><small>Falta: Archivo CAD nativo de cada pieza.</small></td></tr><tr id="B08"><td><span class="criterion-id">B08</span></td><td>Planos de fabricación</td><td><span class="estado cumple">Cumple</span></td><td><a href="mecanica.html#planos-de-fabricacion">Cinco planos acotados (ensamble y 4 piezas) con vistas, detalles, material, escala y tolerancias.</a></td></tr></tbody></table></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="concepto.html"><small>Anterior</small><span>1. Concepto y arquitectura</span></a><a href="fabricacion.html"><small>Siguiente</small><span>2.1 Fabricación y ensamblaje</span></a></nav><footer>Robot limpia playas · Emilio Acuña, Joel Riovalle y Alonso Cruz · Universidad Iberoamericana, 2026.<br>Documentación redactada con apoyo de IA para organizar el texto y generar diagramas; el contenido técnico y las evidencias son del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#configuracion-general">Configuración general</a><a href="#chasis-y-traccion">Chasis y tracción</a><a href="#mecanismo-de-recoleccion">Mecanismo de recolección</a><a href="#almacenamiento-y-sensor-de-color">Almacenamiento y sensor de color</a><a href="#piezas-disenadas">Piezas diseñadas</a><a href="#modelo-3d">Modelo 3D</a><a href="#lista-de-materiales-mecanicos">Lista de materiales mecánicos</a><a href="#planos-de-fabricacion">Planos de fabricación</a><a href="#criterios">Criterios de evaluación</a></nav></div></div>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. TB6612FNG, escobilla, B15" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

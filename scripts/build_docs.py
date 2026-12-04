@@ -14,7 +14,7 @@ criteria = json.loads((ROOT / 'datos/criterios.json').read_text(encoding='utf-8'
 assert len(criteria) == 31 and len({c['id'] for c in criteria}) == 31
 TOTAL = sum(c['peso'] for c in criteria)
 CLASS = {'Cumple': 'cumple', 'Parcial': 'parcial', 'Pendiente': 'pendiente'}
-UPDATED = '3 de diciembre de 2026'
+UPDATED = '4 de diciembre de 2026'
 
 
 def badge(estado):
@@ -70,8 +70,9 @@ def copy_assets():
     shutil.copyfile(ROOT / 'cad/vistas/inspeccion-piezas.json', ASSETS / 'piezas/inspeccion-piezas.json')
     for f in (ROOT / 'electronica/kicad').iterdir():
         shutil.copyfile(f, ASSETS / 'electronica' / f.name)
-    for f in (ROOT / 'evidencias/fotos-reporte').iterdir():
-        shutil.copyfile(f, ASSETS / 'evidencias' / f.name)
+    for carpeta in ('fotos-reporte', 'videos'):
+        for f in (ROOT / 'evidencias' / carpeta).iterdir():
+            shutil.copyfile(f, ASSETS / 'evidencias' / f.name)
     with zipfile.ZipFile(ASSETS / 'firmware/firmware-limpia-playas.zip', 'w', zipfile.ZIP_DEFLATED) as z:
         for f in sorted((ROOT / 'firmware').rglob('*')):
             if f.is_file():

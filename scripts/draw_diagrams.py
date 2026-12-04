@@ -420,18 +420,18 @@ def software():
     s.text(30, 40, 'Arquitectura del software (dos nodos)', 20, weight=700)
     s.box(30, 210, 180, 90, 'App Arduino', 'Bluetooth Control · BLE', fill='#eef5f9')
     s.box(290, 80, 360, 380, 'Placa A · firmware V8.2', fill='#eef4f4', ty=108, tsize=15)
-    s.box(790, 80, 280, 380, 'Placa B', 'código por incorporar', fill='#eef4f4', ty=108, tsize=15)
+    s.box(790, 80, 280, 380, 'Placa B · firmware V8.2', fill='#eef4f4', ty=108, tsize=15)
     for i, (t, sub) in enumerate([('EnlaceBLE', 'servicio FFE0 / FFE1 · 1 teléfono'),
                                   ('comando()', 'D:F; · B:1; · V:55; · STOP; …'),
                                   ('mezclar() + MotorSuave', 'conducción diferencial con rampas'),
                                   ('EnlaceUART', 'tramas @JSON*CRC16 · 115200'),
                                   ('estado()', 'resumen para la app cada 1 s')]):
         s.box(310, 135 + i * 62, 320, 52, t, sub, fill='#fff', tsize=13.5)
-    for i, (t, sub) in enumerate([('Receptor UART', 'latido H con orden de escobilla'),
-                                  ('Escobilla', 'STBY de TB2'),
-                                  ('Sensor IR', 'objeto al frente'),
-                                  ('Color y conteo', 'frecuencias R G B C · tipo'),
-                                  ('Calibración', 'CAL_A · CAL_B · RESET')]):
+    for i, (t, sub) in enumerate([('RobotB.recibir_a', 'latido H · operaciones OP'),
+                                  ('actualizar_motor', 'STBY de TB2 con latido < 1.5 s'),
+                                  ('ConteoLatas', 'flanco del IR → evento de lata'),
+                                  ('SensorColor + clasificar', 'R G B C → tipo A / B / U'),
+                                  ('Calibración', 'CAL_A · CAL_B en flash · RESET')]):
         s.box(810, 135 + i * 62, 240, 52, t, sub, fill='#fff', tsize=13.5)
     s.wire([(210, 240), (308, 161)], SIG, 2.2, dash='6 4', arrow=True)
     s.text(222, 190, 'órdenes', 12, weight=700, fill=SIG)
@@ -447,12 +447,9 @@ def software():
     s.save('arquitectura-software.svg')
 
 
-def flujo():
-    s = Svg(1000, 960, 'Diagrama de flujo de la placa A',
-            'Inicio y configuración; luego un lazo cada 2 ms: parar si cambia la conexión BLE, procesar órdenes, recibir tramas '
-            'de B, apagar la escobilla si B no está listo o no hay operador, enviar latido, controlar motores cada 10 ms y '
-            'publicar estado cada segundo.')
-    s.text(30, 40, 'Diagrama de flujo · placa A (RobotA.paso)', 20, weight=700)
+def _flujo(nombre, titulo, desc, inicio, steps, pie, H=960):
+    s = Svg(1000, H, titulo, desc)
+    s.text(30, 40, titulo, 20, weight=700)
 
     def term(x, y, t):
         s.add(f'<rect x="{x-100}" y="{y-20}" width="200" height="40" rx="20" fill="{ACCENT}"/>')
@@ -471,18 +468,12 @@ def flujo():
 
     X, X2 = 330, 760
     term(X, 90, 'Inicio')
-    proc(X, 160, 'Crear motores, UART, BLE y consola; STBY = 0')
+    proc(X, 160, inicio, 380)
     arrow([(X, 110), (X, 138)])
     arrow([(X, 182), (X, 233)])
-    steps = [('d', 270, '¿Cambio de conexión BLE o desborde?', 'Parar orugas y escobilla'),
-             ('p', 370, 'Procesar hasta 6 órdenes BLE y consola → comando()', None),
-             ('p', 450, 'Recibir tramas de B (estado S, ACK)', None),
-             ('d', 540, '¿B listo y operador conectado?', 'Escobilla deseada = 0'),
-             ('p', 640, 'Latido H a B cada 200 ms (orden de escobilla)', None),
-             ('d', 730, '¿Pasaron 10 ms?', 'Mezcla diferencial + rampas → TB1'),
-             ('d', 830, '¿Pasó 1 s?', 'Enviar estado a la app')]
     prev = None
-    for kind, y, t, side in steps:
+    y = 270
+    for kind, t, side, si in steps:
         if kind == 'd':
             dec(X, y, t)
             top, bot = y - 37, y + 37
@@ -493,17 +484,45 @@ def flujo():
             arrow([(X, prev), (X, top - 2)])
         prev = bot
         if side:
-            yes = side != 'Escobilla deseada = 0'
             proc(X2, y, side, 300)
             arrow([(X + 145, y), (X2 - 152, y)])
-            s.text(X + 175, y - 8, 'sí' if yes else 'no', 12, weight=700, fill=MUTED)
-            s.text(X + 12, y + 56, 'no' if yes else 'sí', 12, weight=700, fill=MUTED)
+            s.text(X + 175, y - 8, si, 12, weight=700, fill=MUTED)
+            s.text(X + 12, y + 56, 'no' if si == 'sí' else 'sí', 12, weight=700, fill=MUTED)
             s.wire([(X2, y + 22), (X2, y + 62), (X, y + 62)], INK, 1.8)
             s.dot(X, y + 62)
-    s.wire([(X, prev), (X, 900), (60, 900), (60, 233), (X - 2, 233)], INK, 1.8, arrow=True)
+        y += 118 if kind == 'd' else 80
+    s.wire([(X, prev), (X, y - 10), (60, y - 10), (60, 233), (X - 2, 233)], INK, 1.8, arrow=True)
     s.dot(X, 233)
-    s.text(70, 925, 'Pausa de 2 ms y repetir. Orugas bloqueadas mientras TRACCION_VALIDADA = False.', 12, fill=MUTED)
-    s.save('flujo-firmware.svg')
+    s.text(70, y + 15, pie, 12, fill=MUTED)
+    s.save(nombre)
+
+
+def flujo():
+    _flujo('flujo-firmware.svg', 'Diagrama de flujo · placa A (RobotA.paso)',
+           'Inicio y configuración; luego un lazo cada 2 ms: parar si cambia la conexión BLE, procesar órdenes, recibir tramas '
+           'de B, apagar la escobilla si B no está listo o no hay operador, enviar latido, controlar motores cada 10 ms y '
+           'publicar estado cada segundo.',
+           'Crear motores, UART, BLE y consola; STBY = 0',
+           [('d', '¿Cambio de conexión BLE o desborde?', 'Parar orugas y escobilla', 'sí'),
+            ('p', 'Procesar hasta 6 órdenes BLE y consola → comando()', None, None),
+            ('p', 'Recibir tramas de B (estado S, ACK)', None, None),
+            ('d', '¿B listo y operador conectado?', 'Escobilla deseada = 0', 'no'),
+            ('p', 'Latido H a B cada 200 ms (orden de escobilla)', None, None),
+            ('d', '¿Pasaron 10 ms?', 'Mezcla diferencial + rampas → TB1', 'sí'),
+            ('d', '¿Pasó 1 s?', 'Enviar estado a la app', 'sí')],
+           'Pausa de 2 ms y repetir.', H=1090)
+    _flujo('flujo-firmware-b.svg', 'Diagrama de flujo · placa B (RobotB.paso)',
+           'Inicio: leer la calibración guardada y apagar la escobilla. Lazo cada 2 ms: recibir latidos y operaciones de A, '
+           'actualizar la escobilla, contar latas con el IR, clasificar con el sensor de color o calibrar, cerrar eventos '
+           'vencidos y enviar el estado a A cada 400 ms.',
+           'Leer calibración de flash; escobilla OFF',
+           [('p', 'Recibir tramas de A (latido H, operación OP)', None, None),
+            ('d', '¿Latido < 1.5 s, orden = 1 y sin calibrar?', 'Escobilla ON (si no, OFF)', 'sí'),
+            ('d', '¿IR pasa de libre a ocupado (60 ms)?', 'TOTAL + 1; abrir evento de lata', 'sí'),
+            ('d', '¿Terminó ciclo de color R G B C?', 'Calibrar o clasificar (A / B)', 'sí'),
+            ('d', '¿Evento > 4 s o IR libre sin tipo?', 'Contar como U (desconocida)', 'sí'),
+            ('d', '¿Pasaron 400 ms?', 'Enviar estado S a la placa A', 'sí')],
+           'Pausa de 2 ms y repetir. Sin latido por 1.5 s, la escobilla se apaga.', H=1000)
 
 
 # ---------------------------------------------------------------- arquitectura general

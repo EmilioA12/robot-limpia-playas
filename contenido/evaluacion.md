@@ -4,12 +4,12 @@
 
 | Estado | Criterios | Peso |
 |---|---:|---:|
-| <span class="estado cumple">Cumple</span> | 7 | 21 |
-| <span class="estado parcial">Parcial</span> | 21 | 69 |
-| <span class="estado pendiente">Pendiente</span> | 3 | 10 |
+| <span class="estado cumple">Cumple</span> | 11 | 36 |
+| <span class="estado parcial">Parcial</span> | 18 | 58 |
+| <span class="estado pendiente">Pendiente</span> | 2 | 6 |
 | **Total** | **31** | **100** |
 
-Puntaje acreditable con la evidencia actual (solo criterios que cumplen): **21 / 100**.
+Puntaje acreditable con la evidencia actual (solo criterios que cumplen): **36 / 100**.
 
 [Descargar matriz en CSV](assets/matriz_evaluacion.csv)
 
@@ -26,14 +26,14 @@ Puntaje acreditable con la evidencia actual (solo criterios que cumplen): **21 /
 
 | ID | Criterio | Peso | Estado | Evidencia | Falta |
 |---|---|---:|---|---|---|
-| B05 | Arquitectura y dimensiones mecánicas | 3 | <span class="estado parcial">Parcial</span> | [Dimensiones CAD, geometría de la rampa, chasis y accionamiento.](mecanica.html#configuracion-general) | Detalle de uniones y acople motor-eje. |
+| B05 | Arquitectura y dimensiones mecánicas | 3 | <span class="estado parcial">Parcial</span> | [Dimensiones medidas de cada pieza (CAD y planos), geometría de la rampa, chasis y accionamiento.](mecanica.html#configuracion-general) | Detalle de uniones y del acople motor-eje en el robot. |
 | B06 | Lista de materiales mecánicos | 4 | <span class="estado parcial">Parcial</span> | [BOM con piezas, cantidades, material y dimensiones.](mecanica.html#lista-de-materiales-mecanicos) | Proveedor y costo. |
-| B07 | Archivos editables y de fabricación | 4 | <span class="estado parcial">Parcial</span> | [STEP y STL de cuatro piezas y del ensamble.](mecanica.html#piezas-disenadas) | Archivo CAD nativo y ensamble actualizado con el eje de 200 mm. |
-| B08 | Planos de fabricación | 4 | <span class="estado pendiente">Pendiente</span> | [Ver sección](mecanica.html#planos-de-fabricacion) | Planos acotados de carrocería, base, rampa y eje. |
-| B09 | Registro de fabricación por versión | 3 | <span class="estado parcial">Parcial</span> | [Proceso y material por pieza.](fabricacion.html#registro-de-fabricacion) | Impresora, parámetros, tiempos y ajustes. |
-| B10 | Secuencia de construcción y ensamblaje | 3 | <span class="estado parcial">Parcial</span> | [Secuencia de montaje en seis pasos con fotografías.](fabricacion.html#secuencia-de-ensamblaje) | Fotografía de cada paso. |
+| B07 | Archivos editables y de fabricación | 4 | <span class="estado parcial">Parcial</span> | [STEP y STL de cuatro piezas y del ensamble; planos generados desde los STEP.](mecanica.html#piezas-disenadas) | Archivo CAD nativo de cada pieza. |
+| B08 | Planos de fabricación | 4 | <span class="estado cumple">Cumple</span> | [Cinco planos acotados (ensamble y 4 piezas) con vistas, detalles, material, escala y tolerancias.](mecanica.html#planos-de-fabricacion) | — |
+| B09 | Registro de fabricación por versión | 3 | <span class="estado parcial">Parcial</span> | [Proceso y material por pieza; foto de las piezas impresas.](fabricacion.html#registro-de-fabricacion) | Impresora, parámetros, tiempos y ajustes. |
+| B10 | Secuencia de construcción y ensamblaje | 3 | <span class="estado parcial">Parcial</span> | [Secuencia de montaje en seis pasos con fotografías de las piezas y del armado.](fabricacion.html#secuencia-de-ensamblaje) | Fotografía de cada paso. |
 | B11 | Evidencia de las versiones ensambladas | 4 | <span class="estado parcial">Parcial</span> | [Fotografías del robot ensamblado, del chasis y del mecanismo.](fabricacion.html#evidencia-del-ensamble) | Foto final con batería y elementos señalados. |
-| B12 | Pruebas mecánicas | 3 | <span class="estado parcial">Parcial</span> | [Ensayos de movilidad en arena y de captura de lata con ajustes.](pruebas.html#resultados-de-pruebas) | Prueba de movilidad en arena con la versión actual. |
+| B12 | Pruebas mecánicas | 3 | <span class="estado parcial">Parcial</span> | [Ensayos de movilidad en arena (con video) y de captura de lata, con sus ajustes.](pruebas.html#resultados-de-pruebas) | Prueba de movilidad en arena con la versión V1. |
 
 ## 3. Electrónica
 
@@ -50,26 +50,26 @@ Puntaje acreditable con la evidencia actual (solo criterios que cumplen): **21 /
 
 | ID | Criterio | Peso | Estado | Evidencia | Falta |
 |---|---|---:|---|---|---|
-| B19 | Arquitectura del software | 3 | <span class="estado cumple">Cumple</span> | [Diagrama de módulos de ambas placas, protocolo de órdenes y enlace UART.](software.html#arquitectura) | — |
-| B20 | Diagrama de flujo | 3 | <span class="estado parcial">Parcial</span> | [Diagrama de flujo del lazo principal de la placa A.](software.html#diagrama-de-flujo) | Diagrama de la placa B. |
-| B21 | Interfaz y procedimiento de operación | 3 | <span class="estado parcial">Parcial</span> | [Configuración de la app, órdenes y procedimiento de operación.](software.html#interfaz-y-operacion) | Capturas de pantalla de la app. |
+| B19 | Arquitectura del software | 3 | <span class="estado cumple">Cumple</span> | [Diagrama de módulos de ambas placas, protocolo de órdenes y tramas UART.](software.html#arquitectura) | — |
+| B20 | Diagrama de flujo | 3 | <span class="estado cumple">Cumple</span> | [Diagramas de flujo de los lazos de la placa A y de la placa B.](software.html#diagramas-de-flujo) | — |
+| B21 | Interfaz y procedimiento de operación | 3 | <span class="estado parcial">Parcial</span> | [Configuración de la app, calibración y procedimiento de operación.](software.html#interfaz-y-operacion) | Capturas de pantalla de la app. |
 | B22 | Librerías y dependencias | 3 | <span class="estado cumple">Cumple</span> | [Tabla de herramientas, módulos y versiones.](software.html#librerias-y-herramientas) | — |
-| B23 | Organización en funciones | 4 | <span class="estado parcial">Parcial</span> | [Tabla de clases y funciones de la placa A.](software.html#organizacion-en-funciones) | Funciones de la placa B. |
-| B24 | Código fuente final descargable | 4 | <span class="estado parcial">Parcial</span> | [Código MicroPython de la placa A con instrucciones de carga.](software.html#codigo-fuente) | Código de la placa B. |
+| B23 | Organización en funciones | 4 | <span class="estado cumple">Cumple</span> | [Tablas de clases y funciones de ambas placas con entrada, salida y propósito.](software.html#organizacion-en-funciones) | — |
+| B24 | Código fuente final descargable | 4 | <span class="estado cumple">Cumple</span> | [Código MicroPython de ambas placas, descargable, con versiones e instrucciones de carga.](software.html#codigo-fuente) | — |
 
 ## 5. Integración y pruebas
 
 | ID | Criterio | Peso | Estado | Evidencia | Falta |
 |---|---|---:|---|---|---|
 | B25 | Integración física de subsistemas | 3 | <span class="estado parcial">Parcial</span> | [Fotografías del cableado en la tolva y del montaje.](pruebas.html#integracion-fisica) | Foto con batería, placas y drivers instalados. |
-| B26 | Integración entre electrónica y software | 3 | <span class="estado parcial">Parcial</span> | [Tabla orden → acción; control de orugas en banco verificado.](pruebas.html#integracion-electronica-y-software) | Verificar escobilla, IR y color en el robot. |
+| B26 | Integración entre electrónica y software | 3 | <span class="estado parcial">Parcial</span> | [Tabla orden → acción para tracción, escobilla, conteo y calibración; tracción verificada en banco.](pruebas.html#integracion-electronica-y-software) | Verificar escobilla, IR y color en el robot. |
 | B27 | Pruebas de los modos de operación | 4 | <span class="estado parcial">Parcial</span> | [Modo teleoperado probado en banco.](pruebas.html#modos-de-operacion) | Video de cada modo enlazado. |
 | B28 | Prueba funcional completa | 3 | <span class="estado pendiente">Pendiente</span> | [Protocolo definido.](pruebas.html#prueba-funcional-completa) | Video continuo: avance, captura y almacenamiento. |
-| B29 | Comparación de las versiones fabricadas | 3 | <span class="estado parcial">Parcial</span> | [Comparación V0 (prototipo de movilidad) y V1.](pruebas.html#comparacion-de-versiones) | Mediciones de V1 en las mismas condiciones. |
+| B29 | Comparación de las versiones fabricadas | 3 | <span class="estado parcial">Parcial</span> | [Comparación V0 y V1 con fotografías y video de la prueba de la V0.](pruebas.html#comparacion-de-versiones) | Medir la V1 en la misma arena. |
 
 ## 6. Conclusiones y entrega
 
 | ID | Criterio | Peso | Estado | Evidencia | Falta |
 |---|---|---:|---|---|---|
 | B30 | Conclusiones técnicas | 2 | <span class="estado parcial">Parcial</span> | [Conclusiones con requisitos, problemas y limitaciones.](conclusiones.html#conclusiones) | Actualizar con las pruebas finales. |
-| B31 | Evidencias coherentes con la entrega | 2 | <span class="estado parcial">Parcial</span> | [Índice de evidencias y archivos.](conclusiones.html#indice-de-evidencias) | Videos y fotos de la versión final. |
+| B31 | Evidencias coherentes con la entrega | 2 | <span class="estado parcial">Parcial</span> | [Índice de evidencias con planos, código, video y fotografías.](conclusiones.html#indice-de-evidencias) | Video de la prueba completa con la V1. |

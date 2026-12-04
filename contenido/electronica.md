@@ -2,7 +2,7 @@
 
 ## Diagrama de bloques
 
-<figure class="diagram"><a href="assets/diagramas/bloques.svg"><img src="assets/diagramas/bloques.svg" alt="Diagrama de bloques: batería, interruptor, XL4015, dos ESP32-C3, dos TB6612FNG, tres motores, sensor IR y sensor de color"></a><figcaption>Figura 13. Diagrama de bloques del hardware instalado. Clic para ampliar.</figcaption></figure>
+<figure class="diagram"><a href="assets/diagramas/bloques.svg"><img src="assets/diagramas/bloques.svg" alt="Diagrama de bloques: batería, interruptor, XL4015, dos ESP32-C3, dos TB6612FNG, tres motores, sensor IR y sensor de color"></a><figcaption>Figura 14. Diagrama de bloques del hardware instalado. Clic para ampliar.</figcaption></figure>
 
 El sistema tiene dos nodos de control. La **placa A** recibe las órdenes BLE y controla los dos motores de oruga a través de **TB1**. La **placa B** habilita el motor de la escobilla a través de **TB2** y lee el sensor IR y el sensor de color. Las placas intercambian órdenes y estados por UART.
 
@@ -28,7 +28,7 @@ El módulo reductor tiene serigrafiado **HW-064**, que es el código de placa de
 
 ## Alimentación
 
-<figure class="diagram"><a href="assets/diagramas/alimentacion.svg"><img src="assets/diagramas/alimentacion.svg" alt="Distribución de alimentación: VBAT a TB1, TB2 y XL4015; 5 V a placas y sensores"></a><figcaption>Figura 14. Rutas de potencia (VBAT) y de lógica (5 V y 3.3 V).</figcaption></figure>
+<figure class="diagram"><a href="assets/diagramas/alimentacion.svg"><img src="assets/diagramas/alimentacion.svg" alt="Distribución de alimentación: VBAT a TB1, TB2 y XL4015; 5 V a placas y sensores"></a><figcaption>Figura 15. Rutas de potencia (VBAT) y de lógica (5 V y 3.3 V).</figcaption></figure>
 
 | Riel | Origen | Cargas | Comprobación |
 |---|---|---|---|
@@ -44,7 +44,7 @@ El módulo reductor tiene serigrafiado **HW-064**, que es el código de placa de
 
 ## Conexiones de la placa A
 
-<figure class="diagram"><a href="assets/diagramas/conexiones-traccion.svg"><img src="assets/diagramas/conexiones-traccion.svg" alt="Conexiones de la ESP32-C3 A con el TB6612FNG de tracción y los dos motores"></a><figcaption>Figura 15. Placa A: tracción, enlace UART y alimentación.</figcaption></figure>
+<figure class="diagram"><a href="assets/diagramas/conexiones-traccion.svg"><img src="assets/diagramas/conexiones-traccion.svg" alt="Conexiones de la ESP32-C3 A con el TB6612FNG de tracción y los dos motores"></a><figcaption>Figura 16. Placa A: tracción, enlace UART y alimentación.</figcaption></figure>
 
 <!-- PINES:ESP A -->
 
@@ -52,7 +52,7 @@ TB1 maneja el motor izquierdo con el canal A y el derecho con el canal B. Con ST
 
 ## Conexiones de la placa B
 
-<figure class="diagram"><a href="assets/diagramas/conexiones-recoleccion.svg"><img src="assets/diagramas/conexiones-recoleccion.svg" alt="Conexiones de la ESP32-C3 B con el E18-D80NK, el TCS230 y el TB6612FNG de la escobilla"></a><figcaption>Figura 16. Placa B: sensores, escobilla y enlace UART.</figcaption></figure>
+<figure class="diagram"><a href="assets/diagramas/conexiones-recoleccion.svg"><img src="assets/diagramas/conexiones-recoleccion.svg" alt="Conexiones de la ESP32-C3 B con el E18-D80NK, el TCS230 y el TB6612FNG de la escobilla"></a><figcaption>Figura 17. Placa B: sensores, escobilla y enlace UART.</figcaption></figure>
 
 <!-- PINES:ESP B -->
 
@@ -60,11 +60,11 @@ La escobilla solo gira en un sentido, así que TB2 usa el canal A con AIN1 y PWM
 
 ## Adaptación de señales
 
-<figure class="diagram"><a href="assets/diagramas/adaptacion-senales.svg"><img src="assets/diagramas/adaptacion-senales.svg" alt="Divisor resistivo para el sensor IR y adaptador con transistor 2N3904 para el TCS230"></a><figcaption>Figura 17. Circuitos de adaptación de 5 V a 3.3 V.</figcaption></figure>
+<figure class="diagram"><a href="assets/diagramas/adaptacion-senales.svg"><img src="assets/diagramas/adaptacion-senales.svg" alt="Divisor resistivo para el sensor IR y adaptador con transistor 2N3904 para el TCS230"></a><figcaption>Figura 18. Circuitos de adaptación de 5 V a 3.3 V.</figcaption></figure>
 
 Los dos sensores se alimentan a 5 V y sus salidas no pueden entrar directamente al ESP32-C3, cuyas entradas toleran 3.3 V.
 
-- **E18-D80NK.** Su salida es un transistor NPN de colector abierto. R5 la lleva a 5 V y el divisor R6–R7 baja el nivel alto a 5 · (250/260) · (150/250) ≈ **2.88 V**, que el ESP lee como HIGH. Al detectar un objeto la salida se va a ≈ 0 V (LOW).
+- **E18-D80NK.** Su salida es un transistor NPN de colector abierto. R5 la lleva a 5 V y el divisor R6–R7 baja el nivel alto a 5 · (250/260) · (150/250) ≈ **2.88 V**, que el ESP lee como HIGH. Al detectar una lata la salida se va a ≈ 0 V (LOW).
 - **TCS230.** Q1 (2N3904) funciona como interruptor: con 5 V en la base (por R2) satura y lleva la entrada a 0 V; con 0 V queda en corte y R3 eleva la entrada a 3.3 V. La señal llega invertida pero con la misma frecuencia, que es la magnitud medida. Con I<sub>B</sub> ≈ 84 µA e I<sub>C</sub> = 0.33 mA, Q1 satura con holgura (β mínimo ≈ 4).
 
 ## Tarjetas
@@ -72,10 +72,10 @@ Los dos sensores se alimentan a 5 V y sus salidas no pueden entrar directamente 
 El circuito se soldó en **tarjetas perforadas Steren**: una para la placa A con TB1 y otra para la placa B con TB2, los adaptadores de señal y los conectores de los sensores. Antes se probó todo en protoboard.
 
 <div class="gallery">
-<figure><img src="assets/evidencias/protoboard-dos-placas.jpg" alt="Protoboard con las dos placas de control y el cableado de prueba"><figcaption>Figura 18. Prueba inicial en protoboard.</figcaption></figure>
-<figure><img src="assets/evidencias/placa-perforada-alimentacion-driver.jpg" alt="XL4015 junto a la tarjeta perforada con TB6612FNG y ESP32-C3"><figcaption>Figura 19. Tarjeta perforada de tracción (ESP A + TB1) junto al XL4015.</figcaption></figure>
-<figure><img src="assets/evidencias/prueba-driver-placa-perforada.jpg" alt="Tarjeta perforada del driver conectada con caimanes para prueba de banco"><figcaption>Figura 20. Prueba de banco de la tarjeta de tracción.</figcaption></figure>
-<figure><img src="assets/evidencias/sensor-color-prueba.jpg" alt="Módulo TCS230 conectado a la protoboard para prueba"><figcaption>Figura 21. Prueba del sensor de color.</figcaption></figure>
+<figure><img src="assets/evidencias/protoboard-dos-placas.jpg" alt="Protoboard con las dos placas de control y el cableado de prueba"><figcaption>Figura 19. Prueba inicial en protoboard.</figcaption></figure>
+<figure><img src="assets/evidencias/placa-perforada-alimentacion-driver.jpg" alt="XL4015 junto a la tarjeta perforada con TB6612FNG y ESP32-C3"><figcaption>Figura 20. Tarjeta perforada de tracción (ESP A + TB1) junto al XL4015.</figcaption></figure>
+<figure><img src="assets/evidencias/prueba-driver-placa-perforada.jpg" alt="Tarjeta perforada del driver conectada con caimanes para prueba de banco"><figcaption>Figura 21. Prueba de banco de la tarjeta de tracción.</figcaption></figure>
+<figure><img src="assets/evidencias/sensor-color-prueba.jpg" alt="Módulo TCS230 conectado a la protoboard para prueba"><figcaption>Figura 22. Prueba del sensor de color.</figcaption></figure>
 </div>
 
 ### Diseño de PCB (no fabricado)
@@ -89,7 +89,7 @@ Para sustituir las tarjetas perforadas se diseñaron en KiCad dos PCB de una car
 
 Cada ZIP contiene el proyecto (`.kicad_pro`), el esquemático (`.kicad_sch`), la PCB (`.kicad_pcb`), la lista de materiales y el mapa pin a pin. El [diagrama de conexiones V8 (PDF)](assets/electronica/Diagrama_Conexion_Dos_ESP32_V8.pdf) corresponde a este mismo circuito, con dos diferencias respecto al robot: el motor de la escobilla se alimenta de la batería (no de un convertidor de 6 V) y el regulador de 5 V es el XL4015.
 
-Los pines de las figuras 15 y 16 se generan de [`conexiones.csv`](assets/conexiones.csv) y coinciden con el código de la placa A.
+Los pines de las figuras 16 y 17 se generan de [`conexiones.csv`](assets/conexiones.csv) y coinciden con el código de la placa A.
 
 ## Pruebas por bloques
 
@@ -99,9 +99,9 @@ Protocolo previo a la integración. Cada prueba se hace con el bloque aislado y 
 |---|---|---|---|---|
 | E-01 | XL4015 | Medir OUT+ sin carga y con las dos placas conectadas | 5.0 ± 0.1 V | Pendiente |
 | E-02 | 3.3 V de cada placa | Medir pin 3V3 con la placa en marcha | 3.3 ± 0.1 V | Pendiente |
-| E-03 | TB1 + motores | Avance y giro desde la app; medir corriente en VM con oruga frenada | Pico < 3.2 A por canal; después `TRACCION_VALIDADA = True` | Giro verificado en banco; corriente pendiente |
+| E-03 | TB1 + motores | Avance y giro desde la app; medir corriente en VM con oruga frenada | Pico < 3.2 A por canal (confirma `TRACCION_VALIDADA = True`) | Giro verificado en banco; corriente pendiente |
 | E-04 | Batería | Medir VBAT al inicio y tras 5 min de operación | > 10.5 V tras 5 min | Pendiente |
 | E-05 | TB2 + escobilla | Órdenes `B:1;` y `B:0;` desde la app | Gira / se detiene | Pendiente |
-| E-06 | E18-D80NK | Acercar una lata y medir el GPIO | 2.9 V libre · < 0.3 V con objeto | Pendiente |
-| E-07 | TCS230 + Q1 | Medir frecuencias R, G, B con cada tipo de lata | Razón (R+G)/2B distinta entre tipos | Pendiente |
+| E-06 | E18-D80NK | Acercar una lata y medir el GPIO | 2.9 V libre · < 0.3 V con lata; `IR:1` en la app | Pendiente |
+| E-07 | TCS230 + Q1 | `CAL:A;` y `CAL:B;` con cada tipo de lata; leer `FR` `FG` `FB` `FC` | Referencias separadas (sin `REF_PARECIDAS`) | Pendiente |
 | E-08 | UART A ↔ B | Enviar `INFO;` y revisar `LINK_B:1` | Enlace activo con CRC válido | Pendiente |

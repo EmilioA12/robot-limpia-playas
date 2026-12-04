@@ -1,5 +1,12 @@
 # Cambios
 
+## 2026-12-04 · Planos, código de la placa B y video V0
+
+- Planos acotados (ensamble y 4 piezas) generados desde los STEP con `scripts/draw_planos.py`; PDF en `cad/planos/`.
+- Código de la placa B (sensores, escobilla, conteo y calibración) y versión actual de la placa A.
+- Diagrama de flujo de la placa B; tablas de funciones y protocolo UART completos.
+- Video de la prueba en arena de la V0, foto de piezas listas para ensamblar y medidas reales de la rampa (barra 8, separación 27).
+
 ## 2026-12-03 · Código real de la placa A
 
 - Se reemplazó el firmware de ejemplo por el código del equipo (placa A, integración V8.2) y se documentó su protocolo.

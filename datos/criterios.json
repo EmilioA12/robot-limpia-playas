@@ -45,9 +45,9 @@
   "peso": 3,
   "seccion": "mecanica",
   "estado": "Parcial",
-  "evidencia": "Dimensiones CAD, geometría de la rampa, chasis y accionamiento.",
+  "evidencia": "Dimensiones medidas de cada pieza (CAD y planos), geometría de la rampa, chasis y accionamiento.",
   "enlace": "mecanica.html#configuracion-general",
-  "falta": "Detalle de uniones y acople motor-eje."
+  "falta": "Detalle de uniones y del acople motor-eje en el robot."
  },
  {
   "id": "B06",
@@ -65,19 +65,19 @@
   "peso": 4,
   "seccion": "mecanica",
   "estado": "Parcial",
-  "evidencia": "STEP y STL de cuatro piezas y del ensamble.",
+  "evidencia": "STEP y STL de cuatro piezas y del ensamble; planos generados desde los STEP.",
   "enlace": "mecanica.html#piezas-disenadas",
-  "falta": "Archivo CAD nativo y ensamble actualizado con el eje de 200 mm."
+  "falta": "Archivo CAD nativo de cada pieza."
  },
  {
   "id": "B08",
   "criterio": "Planos de fabricación",
   "peso": 4,
   "seccion": "mecanica",
-  "estado": "Pendiente",
-  "evidencia": "",
+  "estado": "Cumple",
+  "evidencia": "Cinco planos acotados (ensamble y 4 piezas) con vistas, detalles, material, escala y tolerancias.",
   "enlace": "mecanica.html#planos-de-fabricacion",
-  "falta": "Planos acotados de carrocería, base, rampa y eje."
+  "falta": ""
  },
  {
   "id": "B09",
@@ -85,7 +85,7 @@
   "peso": 3,
   "seccion": "fabricacion",
   "estado": "Parcial",
-  "evidencia": "Proceso y material por pieza.",
+  "evidencia": "Proceso y material por pieza; foto de las piezas impresas.",
   "enlace": "fabricacion.html#registro-de-fabricacion",
   "falta": "Impresora, parámetros, tiempos y ajustes."
  },
@@ -95,7 +95,7 @@
   "peso": 3,
   "seccion": "fabricacion",
   "estado": "Parcial",
-  "evidencia": "Secuencia de montaje en seis pasos con fotografías.",
+  "evidencia": "Secuencia de montaje en seis pasos con fotografías de las piezas y del armado.",
   "enlace": "fabricacion.html#secuencia-de-ensamblaje",
   "falta": "Fotografía de cada paso."
  },
@@ -115,9 +115,9 @@
   "peso": 3,
   "seccion": "pruebas",
   "estado": "Parcial",
-  "evidencia": "Ensayos de movilidad en arena y de captura de lata con ajustes.",
+  "evidencia": "Ensayos de movilidad en arena (con video) y de captura de lata, con sus ajustes.",
   "enlace": "pruebas.html#resultados-de-pruebas",
-  "falta": "Prueba de movilidad en arena con la versión actual."
+  "falta": "Prueba de movilidad en arena con la versión V1."
  },
  {
   "id": "B13",
@@ -185,7 +185,7 @@
   "peso": 3,
   "seccion": "software",
   "estado": "Cumple",
-  "evidencia": "Diagrama de módulos de ambas placas, protocolo de órdenes y enlace UART.",
+  "evidencia": "Diagrama de módulos de ambas placas, protocolo de órdenes y tramas UART.",
   "enlace": "software.html#arquitectura",
   "falta": ""
  },
@@ -194,10 +194,10 @@
   "criterio": "Diagrama de flujo",
   "peso": 3,
   "seccion": "software",
-  "estado": "Parcial",
-  "evidencia": "Diagrama de flujo del lazo principal de la placa A.",
-  "enlace": "software.html#diagrama-de-flujo",
-  "falta": "Diagrama de la placa B."
+  "estado": "Cumple",
+  "evidencia": "Diagramas de flujo de los lazos de la placa A y de la placa B.",
+  "enlace": "software.html#diagramas-de-flujo",
+  "falta": ""
  },
  {
   "id": "B21",
@@ -205,7 +205,7 @@
   "peso": 3,
   "seccion": "software",
   "estado": "Parcial",
-  "evidencia": "Configuración de la app, órdenes y procedimiento de operación.",
+  "evidencia": "Configuración de la app, calibración y procedimiento de operación.",
   "enlace": "software.html#interfaz-y-operacion",
   "falta": "Capturas de pantalla de la app."
  },
@@ -224,20 +224,20 @@
   "criterio": "Organización en funciones",
   "peso": 4,
   "seccion": "software",
-  "estado": "Parcial",
-  "evidencia": "Tabla de clases y funciones de la placa A.",
+  "estado": "Cumple",
+  "evidencia": "Tablas de clases y funciones de ambas placas con entrada, salida y propósito.",
   "enlace": "software.html#organizacion-en-funciones",
-  "falta": "Funciones de la placa B."
+  "falta": ""
  },
  {
   "id": "B24",
   "criterio": "Código fuente final descargable",
   "peso": 4,
   "seccion": "software",
-  "estado": "Parcial",
-  "evidencia": "Código MicroPython de la placa A con instrucciones de carga.",
+  "estado": "Cumple",
+  "evidencia": "Código MicroPython de ambas placas, descargable, con versiones e instrucciones de carga.",
   "enlace": "software.html#codigo-fuente",
-  "falta": "Código de la placa B."
+  "falta": ""
  },
  {
   "id": "B25",
@@ -255,7 +255,7 @@
   "peso": 3,
   "seccion": "pruebas",
   "estado": "Parcial",
-  "evidencia": "Tabla orden → acción; control de orugas en banco verificado.",
+  "evidencia": "Tabla orden → acción para tracción, escobilla, conteo y calibración; tracción verificada en banco.",
   "enlace": "pruebas.html#integracion-electronica-y-software",
   "falta": "Verificar escobilla, IR y color en el robot."
  },
@@ -285,9 +285,9 @@
   "peso": 3,
   "seccion": "pruebas",
   "estado": "Parcial",
-  "evidencia": "Comparación V0 (prototipo de movilidad) y V1.",
+  "evidencia": "Comparación V0 y V1 con fotografías y video de la prueba de la V0.",
   "enlace": "pruebas.html#comparacion-de-versiones",
-  "falta": "Mediciones de V1 en las mismas condiciones."
+  "falta": "Medir la V1 en la misma arena."
  },
  {
   "id": "B30",
@@ -305,8 +305,8 @@
   "peso": 2,
   "seccion": "conclusiones",
   "estado": "Parcial",
-  "evidencia": "Índice de evidencias y archivos.",
+  "evidencia": "Índice de evidencias con planos, código, video y fotografías.",
   "enlace": "conclusiones.html#indice-de-evidencias",
-  "falta": "Videos y fotos de la versión final."
+  "falta": "Video de la prueba completa con la V1."
  }
 ]

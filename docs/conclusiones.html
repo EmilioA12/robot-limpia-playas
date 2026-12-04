@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Robot limpia playas teleoperado: diseño mecánico, electrónica, programación, integración y pruebas. Integración Mecatrónica, Universidad Iberoamericana."><meta name="theme-color" content="#175b59"><title>6. Conclusiones · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica · 2026</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">1. Concepto y arquitectura</a><a href="mecanica.html">2. Diseño mecánico</a><a href="fabricacion.html">2.1 Fabricación y ensamblaje</a><a href="electronica.html">3. Electrónica</a><a href="software.html">4. Programación e interfaz</a><a href="pruebas.html">5. Integración y pruebas</a><a href="conclusiones.html" aria-current="page">6. Conclusiones</a><a href="evaluacion.html">Autoevaluación</a></nav><div class="aside-bottom">Actualizado · 3 de diciembre de 2026<br><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a></div></aside>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica · 2026</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">1. Concepto y arquitectura</a><a href="mecanica.html">2. Diseño mecánico</a><a href="fabricacion.html">2.1 Fabricación y ensamblaje</a><a href="electronica.html">3. Electrónica</a><a href="software.html">4. Programación e interfaz</a><a href="pruebas.html">5. Integración y pruebas</a><a href="conclusiones.html" aria-current="page">6. Conclusiones</a><a href="evaluacion.html">Autoevaluación</a></nav><div class="aside-bottom">Actualizado · 4 de diciembre de 2026<br><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a></div></aside>
 <div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Robot limpia playas / <strong>6. Conclusiones</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a class="parcial" href="#B30" title="Conclusiones técnicas · Parcial">B30</a><a class="parcial" href="#B31" title="Evidencias coherentes con la entrega · Parcial">B31</a></div><article><h1 id="6-conclusiones">6. Conclusiones</h1>
 <h2 id="cumplimiento-de-requisitos">Cumplimiento de requisitos</h2>
 <table>
@@ -33,9 +33,9 @@
 </tr>
 <tr>
 <td>R04</td>
-<td>Detectar objetos al frente</td>
-<td>Sensor instalado; estado <code>IR</code> en la app; E-06</td>
-<td>Pendiente</td>
+<td>Detectar y contar cada lata</td>
+<td>Conteo por flanco del IR en la placa B; E-06</td>
+<td>Pendiente de probar</td>
 </tr>
 <tr>
 <td>R05</td>
@@ -66,9 +66,9 @@
 <h2 id="conclusiones">Conclusiones</h2>
 <ol>
 <li><strong>Movilidad.</strong> La prueba de la V0 mostró que el par era el factor limitante en arena (0.2 N·m frente a ≈ 1 N·m). La V1 usa un chasis de orugas con motores de 12 V, que reparte la carga y aumenta la tracción; su desempeño en arena aún debe medirse.</li>
-<li><strong>Recolección.</strong> La combinación de rampa de barras y escobilla levanta una lata con un solo actuador encendido/apagado. El agarre depende de la densidad de cerdas: con pocas cerdas la captura falló y con más haces funcionó. La separación de 25 mm entre barras deja pasar arena y cerdas sin que la lata (≈ 66 mm) se caiga.</li>
+<li><strong>Recolección.</strong> La combinación de rampa de barras y escobilla levanta una lata con un solo actuador encendido/apagado. El agarre depende de la densidad de cerdas: con pocas cerdas la captura falló y con más haces funcionó. La separación libre de 27 mm entre barras deja pasar arena y cerdas sin que la lata (≈ 66 mm) se caiga.</li>
 <li><strong>Electrónica.</strong> Repartir el control en dos ESP32-C3 separa la tracción (con BLE) de los sensores y la escobilla, y deja pines libres para añadir autonomía. Los adaptadores de nivel protegen las entradas de 3.3 V frente a sensores de 5 V.</li>
-<li><strong>Software.</strong> El firmware de la placa A prioriza la seguridad: rampas de aceleración, paro por pérdida del mando, escobilla condicionada a que haya operador y placa B lista, y tramas UART con CRC. La bandera <code>TRACCION_VALIDADA</code> impide mover las orugas hasta medir la corriente de los motores.</li>
+<li><strong>Software.</strong> El firmware prioriza la seguridad: rampas de aceleración, paro al soltar el mando o perder la conexión, escobilla condicionada a un latido reciente y a que haya operador, y tramas UART con CRC y número de secuencia. La clasificación por proporciones RGB/C con calibración guardada en flash tolera cambios de intensidad de luz, pero no de color de la luz ni de orientación de la lata.</li>
 </ol>
 <h2 id="limitaciones-y-trabajo-futuro">Limitaciones y trabajo futuro</h2>
 <ul>
@@ -77,7 +77,6 @@
 <li>Si el motorreductor amarillo fuera la versión común de 3–6 V, alimentado con VBAT trabajaría sobrevoltado; en ese caso conviene conectar PWMA de TB2 a un GPIO y limitar el ciclo útil al 50 %.</li>
 <li>Faltan fusible en VBAT y monitoreo de voltaje de la batería.</li>
 <li>Las PCB diseñadas en KiCad no se fabricaron; generar Gerber y ajustar la alimentación de TB2 (en el diseño V8 venía de un convertidor de 6 V, en el robot sale de la batería).</li>
-<li>Falta incorporar el código de la placa B al repositorio.</li>
 </ul>
 <h2 id="indice-de-evidencias">Índice de evidencias</h2>
 <table>
@@ -125,9 +124,19 @@
 <td>B16</td>
 </tr>
 <tr>
-<td>Firmware placa A</td>
-<td><a href="assets/firmware/placa_a_main.py">main.py</a></td>
+<td>Planos de fabricación</td>
+<td><a href="assets/planos/planos-robot-limpia-playas.pdf">planos-robot-limpia-playas.pdf</a></td>
+<td>B08</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td><a href="assets/firmware/placa_a_main.py">Placa A</a> · <a href="assets/firmware/placa_b_main.py">Placa B</a></td>
 <td>B19–B24</td>
+</tr>
+<tr>
+<td>Video prueba en arena V0</td>
+<td><a href="assets/evidencias/v0-prueba-arena.mp4">v0-prueba-arena.mp4</a></td>
+<td>B12, B29</td>
 </tr>
 <tr>
 <td>Reporte de integración</td>
@@ -143,12 +152,12 @@
 </table>
 <h2 id="pendientes-para-la-entrega-final">Pendientes para la entrega final</h2>
 <ul>
-<li>[ ] Subir el código de la placa B y registrar las pruebas E-01 a E-08.</li>
-<li>[ ] Medir la corriente de los motores y pasar <code>TRACCION_VALIDADA</code> a <code>True</code>.</li>
+<li>[ ] Registrar las pruebas E-01 a E-08, en especial la corriente de los motores (la bandera <code>TRACCION_VALIDADA</code> ya está en <code>True</code>).</li>
+<li>[ ] Calibrar A y B con latas reales y medir el acierto de clasificación.</li>
 <li>[ ] Prueba de movilidad en arena y prueba funcional completa en video.</li>
 <li>[ ] Capturas de la app configurada.</li>
 <li>[ ] Planos acotados en PDF y parámetros de impresión.</li>
 <li>[ ] Foto final de la integración con batería y elementos señalados.</li>
-<li>[ ] Enlazar los videos (<code>v01_orugas_app_control.mp4</code>, <code>v02_prueba_arena_fallida.mov</code>).</li>
-</ul><section class="criteria-box"><h2 id="criterios">Criterios de evaluación de esta sección</h2><table><thead><tr><th>ID</th><th>Criterio</th><th>Estado</th><th>Evidencia</th></tr></thead><tbody><tr id="B30"><td><span class="criterion-id">B30</span></td><td>Conclusiones técnicas</td><td><span class="estado parcial">Parcial</span></td><td><a href="conclusiones.html#conclusiones">Conclusiones con requisitos, problemas y limitaciones.</a><br><small>Falta: Actualizar con las pruebas finales.</small></td></tr><tr id="B31"><td><span class="criterion-id">B31</span></td><td>Evidencias coherentes con la entrega</td><td><span class="estado parcial">Parcial</span></td><td><a href="conclusiones.html#indice-de-evidencias">Índice de evidencias y archivos.</a><br><small>Falta: Videos y fotos de la versión final.</small></td></tr></tbody></table></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="pruebas.html"><small>Anterior</small><span>5. Integración y pruebas</span></a><a href="evaluacion.html"><small>Siguiente</small><span>Autoevaluación</span></a></nav><footer>Robot limpia playas · Emilio Acuña, Joel Riovalle y Alonso Cruz · Universidad Iberoamericana, 2026.<br>Documentación redactada con apoyo de IA para organizar el texto y generar diagramas; el contenido técnico y las evidencias son del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#cumplimiento-de-requisitos">Cumplimiento de requisitos</a><a href="#conclusiones">Conclusiones</a><a href="#limitaciones-y-trabajo-futuro">Limitaciones y trabajo futuro</a><a href="#indice-de-evidencias">Índice de evidencias</a><a href="#pendientes-para-la-entrega-final">Pendientes para la entrega final</a><a href="#criterios">Criterios de evaluación</a></nav></div></div>
+<li>[ ] Subir el video del control de orugas desde la app (<code>v01_orugas_app_control.mp4</code>).</li>
+</ul><section class="criteria-box"><h2 id="criterios">Criterios de evaluación de esta sección</h2><table><thead><tr><th>ID</th><th>Criterio</th><th>Estado</th><th>Evidencia</th></tr></thead><tbody><tr id="B30"><td><span class="criterion-id">B30</span></td><td>Conclusiones técnicas</td><td><span class="estado parcial">Parcial</span></td><td><a href="conclusiones.html#conclusiones">Conclusiones con requisitos, problemas y limitaciones.</a><br><small>Falta: Actualizar con las pruebas finales.</small></td></tr><tr id="B31"><td><span class="criterion-id">B31</span></td><td>Evidencias coherentes con la entrega</td><td><span class="estado parcial">Parcial</span></td><td><a href="conclusiones.html#indice-de-evidencias">Índice de evidencias con planos, código, video y fotografías.</a><br><small>Falta: Video de la prueba completa con la V1.</small></td></tr></tbody></table></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="pruebas.html"><small>Anterior</small><span>5. Integración y pruebas</span></a><a href="evaluacion.html"><small>Siguiente</small><span>Autoevaluación</span></a></nav><footer>Robot limpia playas · Emilio Acuña, Joel Riovalle y Alonso Cruz · Universidad Iberoamericana, 2026.<br>Documentación redactada con apoyo de IA para organizar el texto y generar diagramas; el contenido técnico y las evidencias son del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#cumplimiento-de-requisitos">Cumplimiento de requisitos</a><a href="#conclusiones">Conclusiones</a><a href="#limitaciones-y-trabajo-futuro">Limitaciones y trabajo futuro</a><a href="#indice-de-evidencias">Índice de evidencias</a><a href="#pendientes-para-la-entrega-final">Pendientes para la entrega final</a><a href="#criterios">Criterios de evaluación</a></nav></div></div>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. TB6612FNG, escobilla, B15" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

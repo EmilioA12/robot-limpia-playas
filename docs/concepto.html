@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Robot limpia playas teleoperado: diseño mecánico, electrónica, programación, integración y pruebas. Integración Mecatrónica, Universidad Iberoamericana."><meta name="theme-color" content="#175b59"><title>1. Concepto y arquitectura · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica · 2026</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html" aria-current="page">1. Concepto y arquitectura</a><a href="mecanica.html">2. Diseño mecánico</a><a href="fabricacion.html">2.1 Fabricación y ensamblaje</a><a href="electronica.html">3. Electrónica</a><a href="software.html">4. Programación e interfaz</a><a href="pruebas.html">5. Integración y pruebas</a><a href="conclusiones.html">6. Conclusiones</a><a href="evaluacion.html">Autoevaluación</a></nav><div class="aside-bottom">Actualizado · 3 de diciembre de 2026<br><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a></div></aside>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica · 2026</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html" aria-current="page">1. Concepto y arquitectura</a><a href="mecanica.html">2. Diseño mecánico</a><a href="fabricacion.html">2.1 Fabricación y ensamblaje</a><a href="electronica.html">3. Electrónica</a><a href="software.html">4. Programación e interfaz</a><a href="pruebas.html">5. Integración y pruebas</a><a href="conclusiones.html">6. Conclusiones</a><a href="evaluacion.html">Autoevaluación</a></nav><div class="aside-bottom">Actualizado · 4 de diciembre de 2026<br><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a></div></aside>
 <div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Robot limpia playas / <strong>1. Concepto y arquitectura</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a class="cumple" href="#B01" title="Problema, objetivos y requisitos · Cumple">B01</a><a class="cumple" href="#B02" title="Bocetos de la solución · Cumple">B02</a><a class="cumple" href="#B03" title="Alternativas y selección · Cumple">B03</a><a class="cumple" href="#B04" title="Arquitectura general · Cumple">B04</a></div><article><h1 id="1-concepto-y-arquitectura">1. Concepto y arquitectura</h1>
 <h2 id="problema">Problema</h2>
 <p>La basura sólida en las playas, en particular latas y envases, es difícil de recoger de forma manual en grandes extensiones. Se busca un vehículo pequeño capaz de desplazarse sobre arena suelta, levantar latas sin cargar arena en exceso y transportarlas a un punto de depósito.</p>
@@ -12,7 +12,7 @@
 <li>Desplazar el robot sobre arena con un chasis de orugas.</li>
 <li>Levantar latas mediante una rampa de barras y un eje con cerdas.</li>
 <li>Almacenar al menos dos latas durante el recorrido.</li>
-<li>Detectar objetos al frente con un sensor infrarrojo.</li>
+<li>Detectar y contar cada lata que entra con un sensor infrarrojo.</li>
 <li>Clasificar la lata almacenada (negra o con franja amarilla) con un sensor de color.</li>
 <li>Operar el robot desde un teléfono mediante BLE.</li>
 </ol>
@@ -53,9 +53,9 @@
 </tr>
 <tr>
 <td>R04</td>
-<td>Detectar objetos al frente</td>
-<td>TMR (maniquí, silla)</td>
-<td>Distancia de cambio de estado del IR</td>
+<td>Detectar y contar cada lata recogida</td>
+<td>Proyecto</td>
+<td>10 latas: conteo <code>TOTAL</code> frente a latas reales</td>
 <td>Pendiente</td>
 </tr>
 <tr>
@@ -178,7 +178,7 @@
 <td>Percepción</td>
 <td>E18-D80NK, TCS230</td>
 <td>Luz reflejada</td>
-<td>Objeto sí/no; frecuencias R, G, B</td>
+<td>Lata presente sí/no; frecuencias R, G, B, C</td>
 </tr>
 <tr>
 <td>Energía</td>

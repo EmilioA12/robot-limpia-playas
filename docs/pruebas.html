@@ -76,45 +76,45 @@
 </thead>
 <tbody>
 <tr>
-<td><code>F</code> / <code>B</code></td>
+<td><code>D:F;</code> / <code>D:B;</code></td>
 <td>App → BLE → A</td>
 <td>AIN/BIN y PWM en TB1</td>
 <td>Avance / retroceso</td>
 <td>Verificado en banco (P-03)</td>
 </tr>
 <tr>
-<td><code>L</code> / <code>R</code></td>
+<td><code>D:L;</code> / <code>D:R;</code></td>
 <td>App → BLE → A</td>
 <td>Canales en sentidos opuestos</td>
 <td>Giro sobre su eje</td>
 <td>Verificado en banco (P-03)</td>
 </tr>
 <tr>
-<td><code>C</code> / <code>c</code></td>
-<td>App → A → UART → B</td>
+<td><code>B:1;</code> / <code>B:0;</code></td>
+<td>App → A → latido UART → B</td>
 <td>STBY de TB2</td>
 <td>Escobilla gira / se detiene</td>
 <td>Pendiente</td>
 </tr>
 <tr>
 <td>Objeto frente al IR</td>
-<td>E18 → divisor → B</td>
-<td>Mensaje <code>IR:1</code></td>
+<td>E18 → divisor → B → A</td>
+<td>Campo <code>IR:1</code></td>
 <td>Aviso en la app</td>
 <td>Pendiente</td>
 </tr>
 <tr>
 <td>Lata en la tolva</td>
-<td>TCS230 → Q1 → B</td>
-<td>Mensaje <code>COL:N</code> / <code>COL:A</code></td>
-<td>Tipo en la app</td>
+<td>TCS230 → Q1 → B → A</td>
+<td>Campos <code>TIPO</code> y <code>TOTAL</code></td>
+<td>Tipo y conteo en la app</td>
 <td>Pendiente</td>
 </tr>
 <tr>
-<td>Desconexión BLE</td>
-<td>Evento BLE en A</td>
-<td>STBY bajo en TB1 y TB2</td>
-<td>Paro total</td>
+<td>Mando soltado o desconexión BLE</td>
+<td>Tiempo límite / evento BLE en A</td>
+<td>STBY bajo en TB1; latido <code>b=0</code></td>
+<td>Paro</td>
 <td>Pendiente</td>
 </tr>
 </tbody>
@@ -131,18 +131,23 @@
 </thead>
 <tbody>
 <tr>
-<td>Conducción (5 movimientos, 9 velocidades)</td>
-<td>Flechas y botones 1–9</td>
+<td>Conducción (8 direcciones, velocidad 0–100 %)</td>
+<td>Flechas <code>D:…;</code> y botones <code>V:…;</code></td>
 <td>Video <code>v01_orugas_app_control.mp4</code> (banco); falta enlazarlo</td>
 </tr>
 <tr>
 <td>Recolección (escobilla)</td>
-<td>Botones <code>C</code> / <code>c</code></td>
+<td>Botones <code>B:1;</code> / <code>B:0;</code></td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>Calibración de color</td>
+<td>Botones <code>CAL:A;</code> / <code>CAL:B;</code></td>
 <td>Pendiente</td>
 </tr>
 <tr>
 <td>Paro total</td>
-<td>Botón <code>X</code> o desconexión</td>
+<td>Botón <code>STOP;</code> o desconexión</td>
 <td>Pendiente</td>
 </tr>
 </tbody>
@@ -208,7 +213,7 @@
 <tr>
 <td>Electrónica</td>
 <td>Protoboard</td>
-<td>Placas perforadas, ESP32-S3</td>
+<td>Tarjetas perforadas Steren, ESP32-C3</td>
 </tr>
 <tr>
 <td>Movilidad en arena</td>
@@ -222,5 +227,5 @@
 </tr>
 </tbody>
 </table>
-<p>La V1 corrige la falta de par de la V0. La comparación quedará completa al medir la V1 en la misma arena que la V0.</p><section class="criteria-box"><h2 id="criterios">Criterios de evaluación de esta sección</h2><table><thead><tr><th>ID</th><th>Criterio</th><th>Estado</th><th>Evidencia</th></tr></thead><tbody><tr id="B12"><td><span class="criterion-id">B12</span></td><td>Pruebas mecánicas</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#resultados-de-pruebas">Ensayos de movilidad en arena y de captura de lata con ajustes.</a><br><small>Falta: Prueba de movilidad en arena con la versión actual.</small></td></tr><tr id="B25"><td><span class="criterion-id">B25</span></td><td>Integración física de subsistemas</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#integracion-fisica">Fotografías del cableado en la tolva y del montaje.</a><br><small>Falta: Foto con batería, placas y drivers instalados.</small></td></tr><tr id="B26"><td><span class="criterion-id">B26</span></td><td>Integración entre electrónica y software</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#integracion-electronica-y-software">Tabla orden → acción; control de orugas en banco verificado.</a><br><small>Falta: Verificar escobilla, IR y color con el firmware.</small></td></tr><tr id="B27"><td><span class="criterion-id">B27</span></td><td>Pruebas de los modos de operación</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#modos-de-operacion">Modo teleoperado probado en banco.</a><br><small>Falta: Video de cada modo enlazado.</small></td></tr><tr id="B28"><td><span class="criterion-id">B28</span></td><td>Prueba funcional completa</td><td><span class="estado pendiente">Pendiente</span></td><td><a href="pruebas.html#prueba-funcional-completa">Protocolo definido.</a><br><small>Falta: Video continuo: avance, captura y almacenamiento.</small></td></tr><tr id="B29"><td><span class="criterion-id">B29</span></td><td>Comparación de las versiones fabricadas</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#comparacion-de-versiones">Comparación V0 (prototipo de movilidad) y V1.</a><br><small>Falta: Mediciones de V1 en las mismas condiciones.</small></td></tr></tbody></table></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="software.html"><small>Anterior</small><span>4. Programación e interfaz</span></a><a href="conclusiones.html"><small>Siguiente</small><span>6. Conclusiones</span></a></nav><footer>Robot limpia playas · Emilio Acuña, Joel Riovalle y Alonso Cruz · Universidad Iberoamericana, 2026.<br>Documentación redactada con apoyo de IA para organizar el texto y generar diagramas; el contenido técnico y las evidencias son del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#integracion-fisica">Integración física</a><a href="#resultados-de-pruebas">Resultados de pruebas</a><a href="#integracion-electronica-y-software">Integración electrónica y software</a><a href="#modos-de-operacion">Modos de operación</a><a href="#prueba-funcional-completa">Prueba funcional completa</a><a href="#comparacion-de-versiones">Comparación de versiones</a><a href="#criterios">Criterios de evaluación</a></nav></div></div>
+<p>La V1 corrige la falta de par de la V0. La comparación quedará completa al medir la V1 en la misma arena que la V0.</p><section class="criteria-box"><h2 id="criterios">Criterios de evaluación de esta sección</h2><table><thead><tr><th>ID</th><th>Criterio</th><th>Estado</th><th>Evidencia</th></tr></thead><tbody><tr id="B12"><td><span class="criterion-id">B12</span></td><td>Pruebas mecánicas</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#resultados-de-pruebas">Ensayos de movilidad en arena y de captura de lata con ajustes.</a><br><small>Falta: Prueba de movilidad en arena con la versión actual.</small></td></tr><tr id="B25"><td><span class="criterion-id">B25</span></td><td>Integración física de subsistemas</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#integracion-fisica">Fotografías del cableado en la tolva y del montaje.</a><br><small>Falta: Foto con batería, placas y drivers instalados.</small></td></tr><tr id="B26"><td><span class="criterion-id">B26</span></td><td>Integración entre electrónica y software</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#integracion-electronica-y-software">Tabla orden → acción; control de orugas en banco verificado.</a><br><small>Falta: Verificar escobilla, IR y color en el robot.</small></td></tr><tr id="B27"><td><span class="criterion-id">B27</span></td><td>Pruebas de los modos de operación</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#modos-de-operacion">Modo teleoperado probado en banco.</a><br><small>Falta: Video de cada modo enlazado.</small></td></tr><tr id="B28"><td><span class="criterion-id">B28</span></td><td>Prueba funcional completa</td><td><span class="estado pendiente">Pendiente</span></td><td><a href="pruebas.html#prueba-funcional-completa">Protocolo definido.</a><br><small>Falta: Video continuo: avance, captura y almacenamiento.</small></td></tr><tr id="B29"><td><span class="criterion-id">B29</span></td><td>Comparación de las versiones fabricadas</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#comparacion-de-versiones">Comparación V0 (prototipo de movilidad) y V1.</a><br><small>Falta: Mediciones de V1 en las mismas condiciones.</small></td></tr></tbody></table></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="software.html"><small>Anterior</small><span>4. Programación e interfaz</span></a><a href="conclusiones.html"><small>Siguiente</small><span>6. Conclusiones</span></a></nav><footer>Robot limpia playas · Emilio Acuña, Joel Riovalle y Alonso Cruz · Universidad Iberoamericana, 2026.<br>Documentación redactada con apoyo de IA para organizar el texto y generar diagramas; el contenido técnico y las evidencias son del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#integracion-fisica">Integración física</a><a href="#resultados-de-pruebas">Resultados de pruebas</a><a href="#integracion-electronica-y-software">Integración electrónica y software</a><a href="#modos-de-operacion">Modos de operación</a><a href="#prueba-funcional-completa">Prueba funcional completa</a><a href="#comparacion-de-versiones">Comparación de versiones</a><a href="#criterios">Criterios de evaluación</a></nav></div></div>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. TB6612FNG, escobilla, B15" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

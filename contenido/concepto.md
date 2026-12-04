@@ -65,7 +65,7 @@ Se eligió **B** porque reduce el número de actuadores, simplifica el control y
 
 | Subsistema | Componentes | Entradas | Salidas |
 |---|---|---|---|
-| Control | ESP32-S3 A y B | Órdenes BLE, señales de sensores | PWM y sentido a los drivers, estado a la app |
+| Control | ESP32-C3 A y B | Órdenes BLE, señales de sensores | PWM y sentido a los drivers, estado a la app |
 | Movilidad | 2 motores de 12 V, TB6612FNG (TB1), orugas | PWM, sentido, VBAT | Avance y giro |
 | Recolección | Rampa, eje con cerdas, motor TT, TB6612FNG (TB2) | Habilitación (STBY), VBAT | Lata elevada hacia la tolva |
 | Almacenamiento | Tolva interior | Lata | Lata retenida |

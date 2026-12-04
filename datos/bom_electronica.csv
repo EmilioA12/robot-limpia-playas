@@ -1,6 +1,6 @@
 id,componente,numero_parte,cantidad,especificacion,funcion,referencia_compra
-EL-01,Placa de desarrollo,ESP32-S3 SuperMini,2,"ESP32-S3 doble núcleo 240 MHz; 4 MB flash; Wi-Fi 2.4 GHz; BLE 5.0; lógica 3.3 V",Control (placa A y placa B),Meshnology SuperMini ESP32-S3 (paquete de 3)
-EL-02,Motorreductor de tracción,CC 12 V,2,"6–12 V; 170–350 rpm y 100 mA en vacío; 100 g",Orugas izquierda y derecha,Incluido con el chasis de orugas
+EL-01,Placa de desarrollo,ESP32-C3 SuperMini (HW-466AB),2,"ESP32-C3 RISC-V 160 MHz; 4 MB flash; Wi-Fi 2.4 GHz; BLE 5.0; lógica 3.3 V",Control (placa A y placa B),Genérico
+EL-02,Motorreductor de tracción,33GB-520-18.7F 12 V,2,"6–12 V; 170–350 rpm y 100 mA en vacío; 100 g",Orugas izquierda y derecha,Incluido con el chasis de orugas
 EL-03,Motorreductor de escobilla,TT amarillo 12 V,1,"12 V según el equipo; caja reductora de plástico",Giro del eje con cerdas,Genérico
 EL-04,Puente H doble,TB6612FNG (módulo),2,"VM 4.5–13.5 V; VCC 2.7–5.5 V; 1.2 A continuos y 3.2 A pico por canal",TB1 tracción; TB2 escobilla,Genérico
 EL-05,Sensor infrarrojo,E18-D80NK,1,"5 V; detección 3–80 cm ajustable; salida NPN",Detección de objetos al frente,Genérico
@@ -15,4 +15,4 @@ EL-13,Resistencia,47 kΩ 1/4 W,1,R2,Base de Q1,Genérico
 EL-14,Resistencia,100 kΩ,2,R4 (base de Q1) y R6 1 % (divisor IR),Polarización y divisor,Genérico
 EL-15,Resistencia,150 kΩ 1 %,1,R7,Divisor del sensor IR,Genérico
 EL-16,Interruptor,Palanca o balancín ≥ 5 A,1,En serie con el positivo de la batería,Encendido general,Genérico
-EL-17,Placa perforada,Fenólica de 1 cara,2,Montaje de cada ESP con su driver,Tarjetas de control,Genérico
+EL-17,Tarjeta perforada,Steren de 1 cara,2,Montaje de cada ESP con su driver,Tarjetas de control,Steren

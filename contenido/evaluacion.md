@@ -4,12 +4,12 @@
 
 | Estado | Criterios | Peso |
 |---|---:|---:|
-| <span class="estado cumple">Cumple</span> | 9 | 28 |
-| <span class="estado parcial">Parcial</span> | 19 | 62 |
+| <span class="estado cumple">Cumple</span> | 7 | 21 |
+| <span class="estado parcial">Parcial</span> | 21 | 69 |
 | <span class="estado pendiente">Pendiente</span> | 3 | 10 |
 | **Total** | **31** | **100** |
 
-Puntaje acreditable con la evidencia actual (solo criterios que cumplen): **28 / 100**.
+Puntaje acreditable con la evidencia actual (solo criterios que cumplen): **21 / 100**.
 
 [Descargar matriz en CSV](assets/matriz_evaluacion.csv)
 
@@ -41,28 +41,28 @@ Puntaje acreditable con la evidencia actual (solo criterios que cumplen): **28 /
 |---|---|---:|---|---|---|
 | B13 | Diagrama de bloques electrónico | 3 | <span class="estado cumple">Cumple</span> | [Diagrama de bloques con alimentación, control, entradas y salidas.](electronica.html#diagrama-de-bloques) | — |
 | B14 | Lista de materiales electrónicos | 3 | <span class="estado parcial">Parcial</span> | [BOM con número de parte, cantidad y especificación.](electronica.html#lista-de-materiales-electronicos) | Referencias de compra de cada componente. |
-| B15 | Esquemático completo y editable | 4 | <span class="estado parcial">Parcial</span> | [Diagramas de conexión generados desde un CSV editable y esquemático KiCad V8.](electronica.html#conexiones-de-la-placa-a) | Pasar el esquemático KiCad a ESP32-S3. |
-| B16 | Diseño de tarjeta y archivos de fabricación | 4 | <span class="estado parcial">Parcial</span> | [Proyectos KiCad de dos tarjetas con vistas de PCB.](electronica.html#tarjetas) | Gerber y adaptación a ESP32-S3. |
-| B17 | Manufactura y montaje electrónico | 3 | <span class="estado parcial">Parcial</span> | [Fotografías del montaje en placa perforada.](electronica.html#tarjetas) | Foto de la placa B terminada y correcciones. |
+| B15 | Esquemático completo y editable | 4 | <span class="estado parcial">Parcial</span> | [Diagramas de conexión del circuito instalado (generados de un CSV) y esquemático KiCad V8.](electronica.html#conexiones-de-la-placa-a) | Actualizar en KiCad la alimentación de TB2 desde la batería. |
+| B16 | Diseño de tarjeta y archivos de fabricación | 4 | <span class="estado parcial">Parcial</span> | [Proyectos KiCad de las dos tarjetas con vistas de PCB.](electronica.html#tarjetas) | Archivos Gerber y de perforación. |
+| B17 | Manufactura y montaje electrónico | 3 | <span class="estado parcial">Parcial</span> | [Fotografías de las tarjetas perforadas Steren y pruebas de banco.](electronica.html#tarjetas) | Foto de la tarjeta B terminada y correcciones hechas. |
 | B18 | Pruebas electrónicas por bloques | 3 | <span class="estado pendiente">Pendiente</span> | [Protocolo de pruebas por bloque definido.](electronica.html#pruebas-por-bloques) | Mediciones registradas. |
 
 ## 4. Programación e interfaz
 
 | ID | Criterio | Peso | Estado | Evidencia | Falta |
 |---|---|---:|---|---|---|
-| B19 | Arquitectura del software | 3 | <span class="estado cumple">Cumple</span> | [Diagrama de módulos de ambas placas y protocolo de comandos.](software.html#arquitectura) | — |
-| B20 | Diagrama de flujo | 3 | <span class="estado cumple">Cumple</span> | [Diagrama de flujo del lazo principal de cada placa.](software.html#diagrama-de-flujo) | — |
-| B21 | Interfaz y procedimiento de operación | 3 | <span class="estado parcial">Parcial</span> | [Configuración de la app y procedimiento de operación.](software.html#interfaz-y-operacion) | Capturas de pantalla de la app. |
+| B19 | Arquitectura del software | 3 | <span class="estado cumple">Cumple</span> | [Diagrama de módulos de ambas placas, protocolo de órdenes y enlace UART.](software.html#arquitectura) | — |
+| B20 | Diagrama de flujo | 3 | <span class="estado parcial">Parcial</span> | [Diagrama de flujo del lazo principal de la placa A.](software.html#diagrama-de-flujo) | Diagrama de la placa B. |
+| B21 | Interfaz y procedimiento de operación | 3 | <span class="estado parcial">Parcial</span> | [Configuración de la app, órdenes y procedimiento de operación.](software.html#interfaz-y-operacion) | Capturas de pantalla de la app. |
 | B22 | Librerías y dependencias | 3 | <span class="estado cumple">Cumple</span> | [Tabla de herramientas, módulos y versiones.](software.html#librerias-y-herramientas) | — |
-| B23 | Organización en funciones | 4 | <span class="estado cumple">Cumple</span> | [Tabla de clases y funciones de cada archivo.](software.html#organizacion-en-funciones) | — |
-| B24 | Código fuente final descargable | 4 | <span class="estado parcial">Parcial</span> | [Firmware MicroPython de ambas placas con instrucciones de carga.](software.html#codigo-fuente) | Validar el firmware en el robot y registrar la versión probada. |
+| B23 | Organización en funciones | 4 | <span class="estado parcial">Parcial</span> | [Tabla de clases y funciones de la placa A.](software.html#organizacion-en-funciones) | Funciones de la placa B. |
+| B24 | Código fuente final descargable | 4 | <span class="estado parcial">Parcial</span> | [Código MicroPython de la placa A con instrucciones de carga.](software.html#codigo-fuente) | Código de la placa B. |
 
 ## 5. Integración y pruebas
 
 | ID | Criterio | Peso | Estado | Evidencia | Falta |
 |---|---|---:|---|---|---|
 | B25 | Integración física de subsistemas | 3 | <span class="estado parcial">Parcial</span> | [Fotografías del cableado en la tolva y del montaje.](pruebas.html#integracion-fisica) | Foto con batería, placas y drivers instalados. |
-| B26 | Integración entre electrónica y software | 3 | <span class="estado parcial">Parcial</span> | [Tabla orden → acción; control de orugas en banco verificado.](pruebas.html#integracion-electronica-y-software) | Verificar escobilla, IR y color con el firmware. |
+| B26 | Integración entre electrónica y software | 3 | <span class="estado parcial">Parcial</span> | [Tabla orden → acción; control de orugas en banco verificado.](pruebas.html#integracion-electronica-y-software) | Verificar escobilla, IR y color en el robot. |
 | B27 | Pruebas de los modos de operación | 4 | <span class="estado parcial">Parcial</span> | [Modo teleoperado probado en banco.](pruebas.html#modos-de-operacion) | Video de cada modo enlazado. |
 | B28 | Prueba funcional completa | 3 | <span class="estado pendiente">Pendiente</span> | [Protocolo definido.](pruebas.html#prueba-funcional-completa) | Video continuo: avance, captura y almacenamiento. |
 | B29 | Comparación de las versiones fabricadas | 3 | <span class="estado parcial">Parcial</span> | [Comparación V0 (prototipo de movilidad) y V1.](pruebas.html#comparacion-de-versiones) | Mediciones de V1 en las mismas condiciones. |

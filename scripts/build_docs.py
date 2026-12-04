@@ -76,8 +76,8 @@ def copy_assets():
         for f in sorted((ROOT / 'firmware').rglob('*')):
             if f.is_file():
                 z.write(f, f.relative_to(ROOT))
-    for placa in ('placa_a', 'placa_b'):
-        shutil.copyfile(ROOT / f'firmware/{placa}/main.py', ASSETS / f'firmware/{placa}_main.py')
+    for codigo in sorted((ROOT / 'firmware').glob('placa_*/main.py')):
+        shutil.copyfile(codigo, ASSETS / f'firmware/{codigo.parent.name}_main.py')
     render_previews(ASSETS / 'electronica')
     draw_diagrams.main()
 

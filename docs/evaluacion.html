@@ -15,13 +15,13 @@
 <tbody>
 <tr>
 <td><span class="estado cumple">Cumple</span></td>
-<td style="text-align: right;">9</td>
-<td style="text-align: right;">28</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">21</td>
 </tr>
 <tr>
 <td><span class="estado parcial">Parcial</span></td>
-<td style="text-align: right;">19</td>
-<td style="text-align: right;">62</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">69</td>
 </tr>
 <tr>
 <td><span class="estado pendiente">Pendiente</span></td>
@@ -35,7 +35,7 @@
 </tr>
 </tbody>
 </table>
-<p>Puntaje acreditable con la evidencia actual (solo criterios que cumplen): <strong>28 / 100</strong>.</p>
+<p>Puntaje acreditable con la evidencia actual (solo criterios que cumplen): <strong>21 / 100</strong>.</p>
 <p><a href="assets/matriz_evaluacion.csv">Descargar matriz en CSV</a></p>
 <h2 id="1-concepto-y-definicion">1. Concepto y definición</h2>
 <table>
@@ -197,24 +197,24 @@
 <td>Esquemático completo y editable</td>
 <td style="text-align: right;">4</td>
 <td><span class="estado parcial">Parcial</span></td>
-<td><a href="electronica.html#conexiones-de-la-placa-a">Diagramas de conexión generados desde un CSV editable y esquemático KiCad V8.</a></td>
-<td>Pasar el esquemático KiCad a ESP32-S3.</td>
+<td><a href="electronica.html#conexiones-de-la-placa-a">Diagramas de conexión del circuito instalado (generados de un CSV) y esquemático KiCad V8.</a></td>
+<td>Actualizar en KiCad la alimentación de TB2 desde la batería.</td>
 </tr>
 <tr>
 <td>B16</td>
 <td>Diseño de tarjeta y archivos de fabricación</td>
 <td style="text-align: right;">4</td>
 <td><span class="estado parcial">Parcial</span></td>
-<td><a href="electronica.html#tarjetas">Proyectos KiCad de dos tarjetas con vistas de PCB.</a></td>
-<td>Gerber y adaptación a ESP32-S3.</td>
+<td><a href="electronica.html#tarjetas">Proyectos KiCad de las dos tarjetas con vistas de PCB.</a></td>
+<td>Archivos Gerber y de perforación.</td>
 </tr>
 <tr>
 <td>B17</td>
 <td>Manufactura y montaje electrónico</td>
 <td style="text-align: right;">3</td>
 <td><span class="estado parcial">Parcial</span></td>
-<td><a href="electronica.html#tarjetas">Fotografías del montaje en placa perforada.</a></td>
-<td>Foto de la placa B terminada y correcciones.</td>
+<td><a href="electronica.html#tarjetas">Fotografías de las tarjetas perforadas Steren y pruebas de banco.</a></td>
+<td>Foto de la tarjeta B terminada y correcciones hechas.</td>
 </tr>
 <tr>
 <td>B18</td>
@@ -244,23 +244,23 @@
 <td>Arquitectura del software</td>
 <td style="text-align: right;">3</td>
 <td><span class="estado cumple">Cumple</span></td>
-<td><a href="software.html#arquitectura">Diagrama de módulos de ambas placas y protocolo de comandos.</a></td>
+<td><a href="software.html#arquitectura">Diagrama de módulos de ambas placas, protocolo de órdenes y enlace UART.</a></td>
 <td>—</td>
 </tr>
 <tr>
 <td>B20</td>
 <td>Diagrama de flujo</td>
 <td style="text-align: right;">3</td>
-<td><span class="estado cumple">Cumple</span></td>
-<td><a href="software.html#diagrama-de-flujo">Diagrama de flujo del lazo principal de cada placa.</a></td>
-<td>—</td>
+<td><span class="estado parcial">Parcial</span></td>
+<td><a href="software.html#diagrama-de-flujo">Diagrama de flujo del lazo principal de la placa A.</a></td>
+<td>Diagrama de la placa B.</td>
 </tr>
 <tr>
 <td>B21</td>
 <td>Interfaz y procedimiento de operación</td>
 <td style="text-align: right;">3</td>
 <td><span class="estado parcial">Parcial</span></td>
-<td><a href="software.html#interfaz-y-operacion">Configuración de la app y procedimiento de operación.</a></td>
+<td><a href="software.html#interfaz-y-operacion">Configuración de la app, órdenes y procedimiento de operación.</a></td>
 <td>Capturas de pantalla de la app.</td>
 </tr>
 <tr>
@@ -275,17 +275,17 @@
 <td>B23</td>
 <td>Organización en funciones</td>
 <td style="text-align: right;">4</td>
-<td><span class="estado cumple">Cumple</span></td>
-<td><a href="software.html#organizacion-en-funciones">Tabla de clases y funciones de cada archivo.</a></td>
-<td>—</td>
+<td><span class="estado parcial">Parcial</span></td>
+<td><a href="software.html#organizacion-en-funciones">Tabla de clases y funciones de la placa A.</a></td>
+<td>Funciones de la placa B.</td>
 </tr>
 <tr>
 <td>B24</td>
 <td>Código fuente final descargable</td>
 <td style="text-align: right;">4</td>
 <td><span class="estado parcial">Parcial</span></td>
-<td><a href="software.html#codigo-fuente">Firmware MicroPython de ambas placas con instrucciones de carga.</a></td>
-<td>Validar el firmware en el robot y registrar la versión probada.</td>
+<td><a href="software.html#codigo-fuente">Código MicroPython de la placa A con instrucciones de carga.</a></td>
+<td>Código de la placa B.</td>
 </tr>
 </tbody>
 </table>
@@ -316,7 +316,7 @@
 <td style="text-align: right;">3</td>
 <td><span class="estado parcial">Parcial</span></td>
 <td><a href="pruebas.html#integracion-electronica-y-software">Tabla orden → acción; control de orugas en banco verificado.</a></td>
-<td>Verificar escobilla, IR y color con el firmware.</td>
+<td>Verificar escobilla, IR y color en el robot.</td>
 </tr>
 <tr>
 <td>B27</td>

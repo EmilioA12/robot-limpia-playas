@@ -10,7 +10,7 @@ Robot teleoperado sobre orugas que recoge latas de la arena con una rampa de bar
 |---|---|
 | Equipo | Emilio Acuña, Joel Riovalle y Alonso Cruz |
 | Docentes | Huber Giron y Janet Lopez |
-| Control | 2 × ESP32-S3 SuperMini (MicroPython), enlace UART |
+| Control | 2 × ESP32-C3 SuperMini (MicroPython), enlace UART |
 | Mando | App *Arduino Bluetooth Control* por BLE |
 | Potencia | 2 × TB6612FNG, LiPo 3S 3300 mAh, XL4015 a 5 V |
 | Sensores | IR E18-D80NK, color TCS230 |
@@ -23,7 +23,7 @@ Robot teleoperado sobre orugas que recoge latas de la arena con una rampa de bar
 | `datos/` | Criterios de evaluación, BOM, conexiones (pines) y resultados de pruebas |
 | `cad/` | Ensamble STEP, piezas STEP/STL, vistas e inspección dimensional |
 | `electronica/` | Proyectos KiCad, diagrama V8 y hojas de datos |
-| `firmware/` | Código MicroPython de la placa A y la placa B |
+| `firmware/` | Código MicroPython de la placa A (la placa B por incorporar) |
 | `evidencias/` | Fotografías y reporte de integración |
 | `scripts/` | Generación del sitio y de los diagramas |
 | `docs/` | Sitio generado que publica GitHub Pages (no editar a mano) |

@@ -101,11 +101,11 @@ def pin_row(s, x, y, label, side, color=SIG):
 # ---------------------------------------------------------------- bloques
 def bloques():
     s = Svg(1060, 640, 'Diagrama de bloques electrónico',
-            'Batería LiPo 3S, interruptor y regulador XL4015 a 5 V; dos ESP32-S3 SuperMini enlazadas por UART; '
+            'Batería LiPo 3S, interruptor y regulador XL4015 a 5 V; dos ESP32-C3 SuperMini enlazadas por UART; '
             'la placa A recibe órdenes BLE y controla el TB6612FNG de tracción; la placa B lee el sensor IR y el TCS230 '
             'y habilita el TB6612FNG de la escobilla.')
     s.text(30, 40, 'Diagrama de bloques', 20, weight=700)
-    s.text(30, 62, 'Hardware instalado (ESP32-S3)', 12.5, fill=MUTED)
+    s.text(30, 62, 'Hardware instalado (ESP32-C3)', 12.5, fill=MUTED)
     # energía
     s.box(30, 150, 190, 70, 'Batería LiPo 3S', '11.1 V · 3300 mAh · XT60', fill='#fdf0ee')
     s.box(30, 258, 190, 46, 'Interruptor general', fill='#fdf0ee')
@@ -131,12 +131,12 @@ def bloques():
     s.wire([(440, 78), (440, 148)], SIG, 2, dash='6 4', arrow=True)
     s.text(448, 100, 'BLE 5.0', 12, fill=SIG, weight=600)
     # placas
-    s.box(318, 150, 200, 92, 'ESP32-S3 A', 'Tracción + enlace BLE', fill=ACCENT, stroke=ACCENT, tfill='#fff')
-    s.box(598, 150, 200, 92, 'ESP32-S3 B', 'Sensores + escobilla', fill=ACCENT, stroke=ACCENT, tfill='#fff')
+    s.box(318, 150, 200, 92, 'ESP32-C3 A', 'Tracción + enlace BLE', fill=ACCENT, stroke=ACCENT, tfill='#fff')
+    s.box(598, 150, 200, 92, 'ESP32-C3 B', 'Sensores + escobilla', fill=ACCENT, stroke=ACCENT, tfill='#fff')
     s.wire([(518, 180), (596, 180)], SIG, 2.2, arrow=True)
     s.wire([(598, 212), (520, 212)], SIG, 2.2, arrow=True)
     s.text(558, 173, 'UART', 12, 'middle', 700, SIG)
-    s.text(558, 232, '9600 baud', 11, 'middle', fill=MUTED)
+    s.text(558, 232, '115200 baud', 11, 'middle', fill=MUTED)
     # drivers
     s.box(318, 318, 200, 70, 'TB6612FNG · TB1', 'Puente H doble', fill='#eef4f4')
     s.box(598, 318, 200, 70, 'TB6612FNG · TB2', 'Puente H (canal A)', fill='#eef4f4')
@@ -170,7 +170,7 @@ def bloques():
 def alimentacion():
     s = Svg(1100, 560, 'Distribución de alimentación',
             'La batería LiPo 3S pasa por el interruptor general y alimenta directamente los pines VM de los dos TB6612FNG '
-            'y la entrada del XL4015, ajustado a 5 V para las dos ESP32-S3 y los sensores. Todas las tierras se unen en un punto común.')
+            'y la entrada del XL4015, ajustado a 5 V para las dos ESP32-C3 y los sensores. Todas las tierras se unen en un punto común.')
     s.text(30, 40, 'Alimentación · rutas de potencia y lógica', 20, weight=700)
     s.box(30, 90, 170, 80, 'Batería LiPo 3S', 'Gens Ace 3300 mAh 50C', fill='#fdf0ee')
     s.text(115, 190, 'Conector XT60', 12, 'middle', fill=MUTED)
@@ -193,7 +193,7 @@ def alimentacion():
     s.wire([(720, 470), (790, 470)], V5, 3.2)
     s.dot(790, 470, V5)
     s.text(732, 462, '+5 V', 13, weight=700, fill=V5)
-    ys = [(150, 'ESP32-S3 A · pin 5V'), (230, 'ESP32-S3 B · pin 5V'), (310, 'TCS230 · VCC'), (390, 'E18-D80NK · marrón')]
+    ys = [(150, 'ESP32-C3 A · pin 5V'), (230, 'ESP32-C3 B · pin 5V'), (310, 'TCS230 · VCC'), (390, 'E18-D80NK · marrón')]
     s.wire([(790, 470), (790, 150)], V5, 3.2)
     for y, lab in ys:
         s.wire([(790, y), (850, y)], V5, 3.2, arrow=True)
@@ -209,19 +209,19 @@ def alimentacion():
         s.text(30, 326 + i * 20, t, 12.5, fill=MUTED)
     s.ground(115, 460)
     s.text(115, 505, 'Punto común', 12, 'middle', fill=MUTED)
-    s.text(30, 540, 'Lógica 3.3 V: cada ESP32-S3 entrega su 3V3 al VCC de su TB6612FNG. Los 3V3 de las dos placas no se unen entre sí.', 12.5, fill=V33)
+    s.text(30, 540, 'Lógica 3.3 V: cada ESP32-C3 entrega su 3V3 al VCC de su TB6612FNG. Los 3V3 de las dos placas no se unen entre sí.', 12.5, fill=V33)
     s.save('alimentacion.svg')
 
 
 # ---------------------------------------------------------------- tracción
 def traccion(p):
     s = Svg(1120, 640, 'Conexiones de la placa A (tracción)',
-            'Conexión de la ESP32-S3 A con el TB6612FNG de tracción y los dos motores de oruga, incluido el enlace UART con la placa B.')
+            'Conexión de la ESP32-C3 A con el TB6612FNG de tracción y los dos motores de oruga, incluido el enlace UART con la placa B.')
     s.text(30, 40, 'Placa A · tracción y enlace BLE', 20, weight=700)
     s.text(30, 62, 'Conectar por número de GPIO impreso en la placa, no por la posición del dibujo.', 12.5, fill=MUTED)
     ex, ey, ew, eh = 300, 110, 220, 440
     tx, tw = 650, 210
-    s.box(ex, ey, ew, eh, 'ESP32-S3 SuperMini A', fill='#eef4f4', ty=ey + 28, tsize=14)
+    s.box(ex, ey, ew, eh, 'ESP32-C3 SuperMini A', fill='#eef4f4', ty=ey + 28, tsize=14)
     s.box(tx, ey, tw, eh, 'TB6612FNG · TB1', fill='#fff', ty=ey + 28, tsize=14)
     rows = ['AIN1', 'AIN2', 'PWMA', 'BIN1', 'BIN2', 'PWMB', 'STBY']
     y0 = 165
@@ -279,11 +279,11 @@ def traccion(p):
 # ---------------------------------------------------------------- recolección
 def recoleccion(p):
     s = Svg(1160, 640, 'Conexiones de la placa B (sensores y escobilla)',
-            'Conexión de la ESP32-S3 B con el sensor infrarrojo E18-D80NK, el sensor de color TCS230 y el TB6612FNG que acciona el motor de la escobilla.')
+            'Conexión de la ESP32-C3 B con el sensor infrarrojo E18-D80NK, el sensor de color TCS230 y el TB6612FNG que acciona el motor de la escobilla.')
     s.text(30, 40, 'Placa B · sensores y escobilla', 20, weight=700)
     s.text(30, 62, 'Las salidas de 5 V de los sensores entran al ESP por adaptadores (ver figura de adaptación de señales).', 12.5, fill=MUTED)
     ex, ey, ew, eh = 470, 100, 220, 440
-    s.box(ex, ey, ew, eh, 'ESP32-S3 SuperMini B', fill='#eef4f4', ty=ey + 28, tsize=14)
+    s.box(ex, ey, ew, eh, 'ESP32-C3 SuperMini B', fill='#eef4f4', ty=ey + 28, tsize=14)
     s.text(ex + 30, ey - 22, '+5 V (XL4015)', 12, fill=V5, weight=700)
     s.wire([(ex + 40, ey - 14), (ex + 40, ey)], V5, 3, arrow=True)
     # E18
@@ -413,108 +413,96 @@ def adaptacion(p):
 
 # ---------------------------------------------------------------- software
 def software():
-    s = Svg(1100, 520, 'Arquitectura del software',
-            'La aplicación envía comandos por BLE a la placa A. La placa A decodifica, mueve los motores de oruga y reenvía '
-            'por UART los comandos de la escobilla a la placa B. La placa B controla la escobilla, lee los sensores y devuelve su estado.')
+    s = Svg(1100, 540, 'Arquitectura del software',
+            'La app envía órdenes de texto por BLE (servicio HM-10 FFE0/FFE1) a la placa A. La placa A mezcla la conducción '
+            'diferencial, aplica rampas a los motores de TB1 y envía a la placa B un latido con la orden de escobilla por UART '
+            '(tramas JSON con CRC16). La placa B responde con su estado: sensor IR, escobilla, color y conteo de latas.')
     s.text(30, 40, 'Arquitectura del software (dos nodos)', 20, weight=700)
-    s.box(30, 200, 180, 90, 'App Arduino', 'Bluetooth Control', fill='#eef5f9')
-    s.box(290, 80, 340, 340, 'Firmware placa A', fill='#eef4f4', ty=108, tsize=15)
-    s.box(770, 80, 300, 340, 'Firmware placa B', fill='#eef4f4', ty=108, tsize=15)
-    for i, (t, sub) in enumerate([('Servidor BLE (UART)', 'recibe 1 carácter por orden'),
-                                  ('Decodificador de comandos', 'F B L R S · 1–9 · C c X'),
-                                  ('Control de tracción', 'sentido + PWM a TB1'),
-                                  ('Paro por desconexión', 'orden X al perder BLE')]):
-        s.box(310, 135 + i * 68, 300, 56, t, sub, fill='#fff', tsize=13.5)
-    for i, (t, sub) in enumerate([('Receptor UART', 'órdenes de la placa A'),
-                                  ('Control de escobilla', 'STBY de TB2'),
-                                  ('Lectura IR', 'objeto al frente'),
-                                  ('Lectura de color', 'frecuencias R G B → clase')]):
-        s.box(790, 135 + i * 68, 260, 56, t, sub, fill='#fff', tsize=13.5)
-    s.wire([(210, 230), (308, 163)], SIG, 2.2, dash='6 4', arrow=True)
-    s.text(222, 186, 'BLE', 12, weight=700, fill=SIG)
-    s.wire([(308, 400), (210, 270)], SIG, 2.2, dash='6 4', arrow=True)
-    s.text(205, 350, 'estado', 12, weight=600, fill=SIG)
-    s.wire([(630, 190), (768, 190)], SIG, 2.2, arrow=True)
-    s.text(700, 182, 'C · c · X', 12, 'middle', 700, SIG)
-    s.wire([(768, 330), (632, 330)], SIG, 2.2, arrow=True)
-    s.text(700, 322, 'IR:0/1 · COL:N/A', 12, 'middle', 700, SIG)
-    s.text(700, 350, 'UART 9600', 11, 'middle', fill=MUTED)
-    s.text(30, 470, 'Entradas: comandos BLE, sensor IR, sensor de color. Salidas: PWM y sentido de orugas, encendido de escobilla, mensajes de estado a la app.', 12.5, fill=MUTED)
+    s.box(30, 210, 180, 90, 'App Arduino', 'Bluetooth Control · BLE', fill='#eef5f9')
+    s.box(290, 80, 360, 380, 'Placa A · firmware V8.2', fill='#eef4f4', ty=108, tsize=15)
+    s.box(790, 80, 280, 380, 'Placa B', 'código por incorporar', fill='#eef4f4', ty=108, tsize=15)
+    for i, (t, sub) in enumerate([('EnlaceBLE', 'servicio FFE0 / FFE1 · 1 teléfono'),
+                                  ('comando()', 'D:F; · B:1; · V:55; · STOP; …'),
+                                  ('mezclar() + MotorSuave', 'conducción diferencial con rampas'),
+                                  ('EnlaceUART', 'tramas @JSON*CRC16 · 115200'),
+                                  ('estado()', 'resumen para la app cada 1 s')]):
+        s.box(310, 135 + i * 62, 320, 52, t, sub, fill='#fff', tsize=13.5)
+    for i, (t, sub) in enumerate([('Receptor UART', 'latido H con orden de escobilla'),
+                                  ('Escobilla', 'STBY de TB2'),
+                                  ('Sensor IR', 'objeto al frente'),
+                                  ('Color y conteo', 'frecuencias R G B C · tipo'),
+                                  ('Calibración', 'CAL_A · CAL_B · RESET')]):
+        s.box(810, 135 + i * 62, 240, 52, t, sub, fill='#fff', tsize=13.5)
+    s.wire([(210, 240), (308, 161)], SIG, 2.2, dash='6 4', arrow=True)
+    s.text(222, 190, 'órdenes', 12, weight=700, fill=SIG)
+    s.wire([(308, 409), (210, 280)], SIG, 2.2, dash='6 4', arrow=True)
+    s.text(196, 360, 'estado', 12, weight=600, fill=SIG)
+    s.wire([(630, 305), (808, 305)], SIG, 2.2, arrow=True)
+    s.text(719, 297, 'H (b) · OP', 12, 'middle', 700, SIG)
+    s.wire([(808, 345), (632, 345)], SIG, 2.2, arrow=True)
+    s.text(719, 337, 'S (estado) · ACK', 12, 'middle', 700, SIG)
+    s.text(719, 368, 'UART 115200', 11, 'middle', fill=MUTED)
+    s.text(30, 500, 'Seguridad: la escobilla solo se enciende si hay operador conectado y la placa B está lista; cualquier '
+           'conexión, desconexión o desborde BLE detiene todo.', 12.5, fill=MUTED)
     s.save('arquitectura-software.svg')
 
 
 def flujo():
-    s = Svg(1100, 760, 'Diagrama de flujo del firmware',
-            'Placa A: inicializa, atiende caracteres BLE, mueve las orugas o reenvía órdenes a la placa B y reenvía a la app los '
-            'mensajes de B; al perder la conexión BLE se detiene todo. Placa B: atiende UART, actualiza la escobilla y publica cambios de IR y color.')
-    s.text(30, 40, 'Diagrama de flujo · lazo principal de cada placa', 20, weight=700)
+    s = Svg(1000, 960, 'Diagrama de flujo de la placa A',
+            'Inicio y configuración; luego un lazo cada 2 ms: parar si cambia la conexión BLE, procesar órdenes, recibir tramas '
+            'de B, apagar la escobilla si B no está listo o no hay operador, enviar latido, controlar motores cada 10 ms y '
+            'publicar estado cada segundo.')
+    s.text(30, 40, 'Diagrama de flujo · placa A (RobotA.paso)', 20, weight=700)
 
     def term(x, y, t):
-        s.add(f'<rect x="{x-90}" y="{y-20}" width="180" height="40" rx="20" fill="{ACCENT}"/>')
+        s.add(f'<rect x="{x-100}" y="{y-20}" width="200" height="40" rx="20" fill="{ACCENT}"/>')
         s.text(x, y + 5, t, 13.5, 'middle', 700, '#fff')
 
-    def proc(x, y, t, w=230):
+    def proc(x, y, t, w=300):
         s.add(f'<rect x="{x-w/2}" y="{y-22}" width="{w}" height="44" rx="5" fill="#fff" stroke="{INK}" stroke-width="1.6"/>')
         s.text(x, y + 5, t, 13, 'middle')
 
-    def dec(x, y, t, w=190, h=70):
+    def dec(x, y, t, w=290, h=74):
         s.add(f'<path d="M{x} {y-h/2} L{x+w/2} {y} L{x} {y+h/2} L{x-w/2} {y} Z" fill="#fbf4e4" stroke="{INK}" stroke-width="1.6"/>')
         s.text(x, y + 5, t, 12.5, 'middle', 600)
 
-    def arrow(pts, lab=None, lx=None, ly=None):
+    def arrow(pts):
         s.wire(pts, INK, 1.8, arrow=True)
-        if lab:
-            s.text(lx, ly, lab, 12, 'middle', 700, MUTED)
 
-    # Placa A
-    X, X2, XR = 230, 500, 640
-    s.text(X + 120, 78, 'Placa A · tracción + BLE', 15, 'middle', 700, ACCENT)
-    term(X, 110, 'Inicio')
-    proc(X, 180, 'Configurar pines, PWM, UART, BLE')
-    proc(X, 250, 'Motores parados (STBY bajo)')
-    dec(X, 345, '¿Carácter BLE?')
-    proc(X, 440, 'Decodificar comando')
-    dec(X, 530, '¿F B L R S?')
-    proc(X, 620, 'Fijar sentido y PWM en TB1', 240)
-    dec(X2, 345, '¿Mensaje de B?', 200)
-    proc(X2, 440, 'Reenviar a la app', 170)
-    proc(X2, 530, 'Velocidad 1–9 / C c X a B', 210)
-    for a, b in ((130, 158), (202, 228), (272, 308), (380, 418), (462, 493), (565, 598)):
-        arrow([(X, a), (X, b)])
-    s.text(X + 12, 404, 'sí', 12, weight=700, fill=MUTED)
-    s.text(X + 12, 584, 'sí', 12, weight=700, fill=MUTED)
-    arrow([(X + 95, 345), (X2 - 102, 345)], 'no', (X + X2) / 2 - 5, 337)
-    arrow([(X + 95, 530), (X2 - 107, 530)], 'no', (X + X2) / 2 - 5, 522)
-    arrow([(X2, 380), (X2, 418)], 'sí', X2 + 14, 404)
-    s.wire([(X2 + 100, 345), (XR, 345), (XR, 680)], INK, 1.8)
-    s.text(X2 + 122, 337, 'no', 12, weight=700, fill=MUTED)
-    s.wire([(X2 + 85, 440), (XR, 440)], INK, 1.8)
-    s.wire([(X2 + 105, 530), (XR, 530)], INK, 1.8)
-    s.wire([(X, 642), (X, 680)], INK, 1.8)
-    s.wire([(XR, 680), (40, 680), (40, 290), (X, 290)], INK, 1.8, arrow=True)
-    for pt in ((XR, 440), (XR, 530), (X, 680)):
-        s.dot(*pt)
-    s.text(48, 702, 'Desconexión BLE → orden X: paro de orugas y escobilla.', 12, fill=MUTED)
-    # Placa B
-    X = 900
-    s.text(X, 78, 'Placa B · sensores + escobilla', 15, 'middle', 700, ACCENT)
-    term(X, 110, 'Inicio')
-    proc(X, 180, 'Configurar pines y UART')
-    proc(X, 250, 'Escobilla apagada')
-    dec(X, 335, '¿Orden de A?')
-    proc(X, 430, 'C → STBY alto · c / X → bajo')
-    proc(X, 510, 'Leer IR (GPIO) y color (pulsos)')
-    dec(X, 600, '¿Cambió IR o color?')
-    proc(X, 690, 'Enviar estado a placa A', 220)
-    for a, b in ((130, 158), (202, 228), (272, 298), (370, 408), (452, 488), (532, 563)):
-        arrow([(X, a), (X, b)])
-    s.text(X + 12, 395, 'sí', 12, weight=700, fill=MUTED)
-    arrow([(X, 635), (X, 668)], 'sí', X + 14, 655)
-    s.wire([(X + 95, 335), (X + 135, 335), (X + 135, 480), (X + 117, 480)], INK, 1.8, arrow=True)
-    s.text(X + 120, 327, 'no', 12, weight=700, fill=MUTED)
-    s.wire([(X + 95, 600), (X + 175, 600), (X + 175, 290), (X, 290)], INK, 1.8)
-    s.text(X + 120, 592, 'no', 12, weight=700, fill=MUTED)
-    s.wire([(X - 110, 690), (X - 150, 690), (X - 150, 290), (X - 4, 290)], INK, 1.8, arrow=True)
+    X, X2 = 330, 760
+    term(X, 90, 'Inicio')
+    proc(X, 160, 'Crear motores, UART, BLE y consola; STBY = 0')
+    arrow([(X, 110), (X, 138)])
+    arrow([(X, 182), (X, 233)])
+    steps = [('d', 270, '¿Cambio de conexión BLE o desborde?', 'Parar orugas y escobilla'),
+             ('p', 370, 'Procesar hasta 6 órdenes BLE y consola → comando()', None),
+             ('p', 450, 'Recibir tramas de B (estado S, ACK)', None),
+             ('d', 540, '¿B listo y operador conectado?', 'Escobilla deseada = 0'),
+             ('p', 640, 'Latido H a B cada 200 ms (orden de escobilla)', None),
+             ('d', 730, '¿Pasaron 10 ms?', 'Mezcla diferencial + rampas → TB1'),
+             ('d', 830, '¿Pasó 1 s?', 'Enviar estado a la app')]
+    prev = None
+    for kind, y, t, side in steps:
+        if kind == 'd':
+            dec(X, y, t)
+            top, bot = y - 37, y + 37
+        else:
+            proc(X, y, t, 380)
+            top, bot = y - 22, y + 22
+        if prev is not None:
+            arrow([(X, prev), (X, top - 2)])
+        prev = bot
+        if side:
+            yes = side != 'Escobilla deseada = 0'
+            proc(X2, y, side, 300)
+            arrow([(X + 145, y), (X2 - 152, y)])
+            s.text(X + 175, y - 8, 'sí' if yes else 'no', 12, weight=700, fill=MUTED)
+            s.text(X + 12, y + 56, 'no' if yes else 'sí', 12, weight=700, fill=MUTED)
+            s.wire([(X2, y + 22), (X2, y + 62), (X, y + 62)], INK, 1.8)
+            s.dot(X, y + 62)
+    s.wire([(X, prev), (X, 900), (60, 900), (60, 233), (X - 2, 233)], INK, 1.8, arrow=True)
+    s.dot(X, 233)
+    s.text(70, 925, 'Pausa de 2 ms y repetir. Orugas bloqueadas mientras TRACCION_VALIDADA = False.', 12, fill=MUTED)
     s.save('flujo-firmware.svg')
 
 
@@ -526,7 +514,7 @@ def arquitectura():
             'La energía alimenta control, actuadores y sensores; la estructura impresa en PLA soporta todo el conjunto.')
     s.text(30, 40, 'Arquitectura general · subsistemas y relaciones', 20, weight=700)
     s.box(30, 230, 170, 80, 'Operador', 'app en el teléfono', fill='#eef5f9')
-    s.box(300, 210, 220, 120, 'Control', '2 × ESP32-S3 · BLE · UART', fill=ACCENT, stroke=ACCENT, tfill='#fff')
+    s.box(300, 210, 220, 120, 'Control', '2 × ESP32-C3 · BLE · UART', fill=ACCENT, stroke=ACCENT, tfill='#fff')
     s.box(640, 90, 230, 90, 'Movilidad', 'orugas · 2 motores 12 V · TB1')
     s.box(640, 230, 230, 90, 'Recolección', 'rampa de barras · escobilla · TB2')
     s.box(640, 370, 230, 90, 'Percepción', 'IR E18-D80NK · color TCS230')

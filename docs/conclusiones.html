@@ -34,19 +34,19 @@
 <tr>
 <td>R04</td>
 <td>Detectar objetos al frente</td>
-<td>Hardware y firmware listos; E-06</td>
+<td>Sensor instalado; estado <code>IR</code> en la app; E-06</td>
 <td>Pendiente</td>
 </tr>
 <tr>
 <td>R05</td>
 <td>Clasificar por color</td>
-<td>Hardware y firmware listos; E-07</td>
+<td>Calibración <code>CAL:A</code> / <code>CAL:B</code>; E-07</td>
 <td>Pendiente de calibrar</td>
 </tr>
 <tr>
 <td>R06</td>
 <td>Operar por BLE con paro</td>
-<td>P-03</td>
+<td>P-03; paro por pérdida de mando en el firmware</td>
 <td>Parcial</td>
 </tr>
 <tr>
@@ -67,8 +67,8 @@
 <ol>
 <li><strong>Movilidad.</strong> La prueba de la V0 mostró que el par era el factor limitante en arena (0.2 N·m frente a ≈ 1 N·m). La V1 usa un chasis de orugas con motores de 12 V, que reparte la carga y aumenta la tracción; su desempeño en arena aún debe medirse.</li>
 <li><strong>Recolección.</strong> La combinación de rampa de barras y escobilla levanta una lata con un solo actuador encendido/apagado. El agarre depende de la densidad de cerdas: con pocas cerdas la captura falló y con más haces funcionó. La separación de 25 mm entre barras deja pasar arena y cerdas sin que la lata (≈ 66 mm) se caiga.</li>
-<li><strong>Electrónica.</strong> Repartir el control en dos ESP32-S3 separa la tracción (con BLE) de los sensores y la escobilla, y deja pines libres para añadir autonomía. Los adaptadores de nivel protegen las entradas de 3.3 V frente a sensores de 5 V.</li>
-<li><strong>Documentación.</strong> El cambio de ESP32-C3 a ESP32-S3 obligó a reasignar pines; centralizarlos en un CSV del que se generan los diagramas evita incoherencias entre el robot, el código y el reporte.</li>
+<li><strong>Electrónica.</strong> Repartir el control en dos ESP32-C3 separa la tracción (con BLE) de los sensores y la escobilla, y deja pines libres para añadir autonomía. Los adaptadores de nivel protegen las entradas de 3.3 V frente a sensores de 5 V.</li>
+<li><strong>Software.</strong> El firmware de la placa A prioriza la seguridad: rampas de aceleración, paro por pérdida del mando, escobilla condicionada a que haya operador y placa B lista, y tramas UART con CRC. La bandera <code>TRACCION_VALIDADA</code> impide mover las orugas hasta medir la corriente de los motores.</li>
 </ol>
 <h2 id="limitaciones-y-trabajo-futuro">Limitaciones y trabajo futuro</h2>
 <ul>
@@ -76,7 +76,8 @@
 <li>La clasificación por color mira la lata desde arriba, mientras la franja amarilla está en el 25 % inferior; según la orientación de la lata puede no ser visible.</li>
 <li>Si el motorreductor amarillo fuera la versión común de 3–6 V, alimentado con VBAT trabajaría sobrevoltado; en ese caso conviene conectar PWMA de TB2 a un GPIO y limitar el ciclo útil al 50 %.</li>
 <li>Faltan fusible en VBAT y monitoreo de voltaje de la batería.</li>
-<li>Las PCB diseñadas deben adaptarse a la ESP32-S3 antes de fabricarse.</li>
+<li>Las PCB diseñadas en KiCad no se fabricaron; generar Gerber y ajustar la alimentación de TB2 (en el diseño V8 venía de un convertidor de 6 V, en el robot sale de la batería).</li>
+<li>Falta incorporar el código de la placa B al repositorio.</li>
 </ul>
 <h2 id="indice-de-evidencias">Índice de evidencias</h2>
 <table>
@@ -124,8 +125,8 @@
 <td>B16</td>
 </tr>
 <tr>
-<td>Firmware</td>
-<td><a href="assets/firmware/firmware-limpia-playas.zip">firmware-limpia-playas.zip</a></td>
+<td>Firmware placa A</td>
+<td><a href="assets/firmware/placa_a_main.py">main.py</a></td>
 <td>B19–B24</td>
 </tr>
 <tr>
@@ -142,7 +143,8 @@
 </table>
 <h2 id="pendientes-para-la-entrega-final">Pendientes para la entrega final</h2>
 <ul>
-<li>[ ] Cargar y probar el firmware en el robot (E-01 a E-08).</li>
+<li>[ ] Subir el código de la placa B y registrar las pruebas E-01 a E-08.</li>
+<li>[ ] Medir la corriente de los motores y pasar <code>TRACCION_VALIDADA</code> a <code>True</code>.</li>
 <li>[ ] Prueba de movilidad en arena y prueba funcional completa en video.</li>
 <li>[ ] Capturas de la app configurada.</li>
 <li>[ ] Planos acotados en PDF y parámetros de impresión.</li>

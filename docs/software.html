@@ -1,76 +1,73 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Robot limpia playas teleoperado: diseño mecánico, electrónica, programación, integración y pruebas. Integración Mecatrónica, Universidad Iberoamericana."><meta name="theme-color" content="#175b59"><title>4. Programación e interfaz · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
 <body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica · 2026</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">1. Concepto y arquitectura</a><a href="mecanica.html">2. Diseño mecánico</a><a href="fabricacion.html">2.1 Fabricación y ensamblaje</a><a href="electronica.html">3. Electrónica</a><a href="software.html" aria-current="page">4. Programación e interfaz</a><a href="pruebas.html">5. Integración y pruebas</a><a href="conclusiones.html">6. Conclusiones</a><a href="evaluacion.html">Autoevaluación</a></nav><div class="aside-bottom">Actualizado · 3 de diciembre de 2026<br><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a></div></aside>
-<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Robot limpia playas / <strong>4. Programación e interfaz</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a class="cumple" href="#B19" title="Arquitectura del software · Cumple">B19</a><a class="cumple" href="#B20" title="Diagrama de flujo · Cumple">B20</a><a class="parcial" href="#B21" title="Interfaz y procedimiento de operación · Parcial">B21</a><a class="cumple" href="#B22" title="Librerías y dependencias · Cumple">B22</a><a class="cumple" href="#B23" title="Organización en funciones · Cumple">B23</a><a class="parcial" href="#B24" title="Código fuente final descargable · Parcial">B24</a></div><article><h1 id="4-programacion-e-interfaz">4. Programación e interfaz</h1>
+<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Robot limpia playas / <strong>4. Programación e interfaz</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a class="cumple" href="#B19" title="Arquitectura del software · Cumple">B19</a><a class="parcial" href="#B20" title="Diagrama de flujo · Parcial">B20</a><a class="parcial" href="#B21" title="Interfaz y procedimiento de operación · Parcial">B21</a><a class="cumple" href="#B22" title="Librerías y dependencias · Cumple">B22</a><a class="parcial" href="#B23" title="Organización en funciones · Parcial">B23</a><a class="parcial" href="#B24" title="Código fuente final descargable · Parcial">B24</a></div><article><h1 id="4-programacion-e-interfaz">4. Programación e interfaz</h1>
 <h2 id="arquitectura">Arquitectura</h2>
-<figure class="diagram"><a href="assets/diagramas/arquitectura-software.svg"><img src="assets/diagramas/arquitectura-software.svg" alt="Arquitectura del software: app, firmware de la placa A y firmware de la placa B con sus módulos"></a><figcaption>Figura 22. Módulos del firmware y mensajes entre la app y las dos placas.</figcaption></figure>
+<figure class="diagram"><a href="assets/diagramas/arquitectura-software.svg"><img src="assets/diagramas/arquitectura-software.svg" alt="Arquitectura del software: app, firmware de la placa A y módulos de la placa B"></a><figcaption>Figura 22. Módulos del firmware y mensajes entre la app y las dos placas.</figcaption></figure>
 
-<p>El firmware está escrito en <strong>MicroPython</strong> y se divide en dos programas independientes, uno por placa:</p>
+<p>El firmware está escrito en <strong>MicroPython</strong> y corre en las dos ESP32-C3 SuperMini como programas independientes (<code>main.py</code> en cada placa).</p>
 <ul>
-<li><strong>Placa A</strong> (<code>firmware/placa_a/main.py</code>): publica un servicio BLE tipo UART, decodifica las órdenes de un carácter, controla TB1 y reenvía a la placa B las órdenes de la escobilla. También reenvía a la app los mensajes de estado que llegan de B.</li>
-<li><strong>Placa B</strong> (<code>firmware/placa_b/main.py</code>): atiende las órdenes UART, enciende o apaga la escobilla, vigila el sensor IR y mide el color cada segundo.</li>
+<li><strong>Placa A</strong> (<code>firmware/placa_a/main.py</code>, integración V8.2): servidor BLE compatible con HM-10, intérprete de órdenes de texto, conducción diferencial con rampas de aceleración y enlace UART con la placa B. Publica en la app un resumen del estado cada segundo.</li>
+<li><strong>Placa B</strong>: controla la escobilla, lee el sensor IR y el sensor de color, cuenta y clasifica las latas y atiende la calibración. Su código se incorporará al repositorio; las funciones descritas aquí se deducen del protocolo que usa la placa A.</li>
 </ul>
 <h2 id="protocolo-de-comandos">Protocolo de comandos</h2>
+<p>Cada orden de la app es texto terminado en <code>;</code>.</p>
 <table>
 <thead>
 <tr>
-<th>Carácter</th>
-<th>Origen → destino</th>
+<th>Orden</th>
 <th>Acción</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>F</code> <code>B</code> <code>L</code> <code>R</code></td>
-<td>App → A</td>
-<td>Avanzar, retroceder, girar a la izquierda, girar a la derecha</td>
+<td><code>D:F;</code> <code>D:B;</code> <code>D:L;</code> <code>D:R;</code></td>
+<td>Avanzar, retroceder, girar a la izquierda o a la derecha</td>
 </tr>
 <tr>
-<td><code>S</code></td>
-<td>App → A</td>
-<td>Detener las orugas</td>
+<td><code>D:FL;</code> <code>D:FR;</code> <code>D:BL;</code> <code>D:BR;</code></td>
+<td>Avance o retroceso en diagonal</td>
 </tr>
 <tr>
-<td><code>1</code> … <code>9</code></td>
-<td>App → A</td>
-<td>Velocidad del 20 % al 100 % (se aplica al movimiento en curso)</td>
+<td><code>S;</code></td>
+<td>Soltar el mando: detiene las orugas, la escobilla sigue igual</td>
 </tr>
 <tr>
-<td><code>C</code> / <code>c</code></td>
-<td>App → A → B</td>
+<td><code>B:1;</code> / <code>B:0;</code></td>
 <td>Encender / apagar la escobilla</td>
 </tr>
 <tr>
-<td><code>X</code></td>
-<td>App → A → B</td>
-<td>Paro total; también se genera al perder la conexión BLE</td>
+<td><code>V:55;</code></td>
+<td>Velocidad máxima en % (0–100; inicial 55 %)</td>
 </tr>
 <tr>
-<td><code>IR:1</code> / <code>IR:0</code></td>
-<td>B → A → App</td>
-<td>Objeto detectado / zona libre</td>
+<td><code>J:x,y;</code> · <code>{"x":…,"y":…}</code></td>
+<td>Joystick analógico (±100)</td>
 </tr>
 <tr>
-<td><code>COL:N</code> / <code>COL:A</code></td>
-<td>B → A → App</td>
-<td>Lata negra / lata con franja amarilla</td>
+<td><code>STOP;</code></td>
+<td>Paro total: orugas y escobilla</td>
 </tr>
 <tr>
-<td><code>VEL:n</code></td>
-<td>A → App</td>
-<td>Confirmación de la velocidad en %</td>
+<td><code>CAL:A;</code> / <code>CAL:B;</code> / <code>RESET;</code></td>
+<td>Calibrar la referencia de color del tipo A o B / operación de reinicio en la placa B</td>
+</tr>
+<tr>
+<td><code>INFO;</code></td>
+<td>Imprime el estado completo en la consola</td>
 </tr>
 </tbody>
 </table>
-<p>La clasificación compara la razón (R + G) / 2 / B de las frecuencias del TCS230 con un umbral (<code>UMBRAL_AMARILLO</code>) que se calibra con latas reales.</p>
+<p>Las órdenes de dirección deben repetirse mientras se mantiene el botón: si no llega una nueva en 600 ms (350 ms en modo flechas, 800 ms en joystick) las orugas se detienen solas.</p>
+<p><strong>Enlace entre placas.</strong> UART1 a 115200 baud. Cada trama es <code>@{JSON}*CRC16\n</code>; el CRC descarta tramas dañadas por ruido. La placa A envía cada 200 ms un <strong>latido</strong> <code>H</code> con la orden de escobilla (<code>b</code>) y, cuando se pide, una operación <code>OP</code> (calibración o reinicio). La placa B responde con tramas de <strong>estado</strong> <code>S</code> y confirmaciones <code>ACK</code>. Cada placa genera un identificador de sesión al arrancar, para que un mensaje viejo no reactive la escobilla tras un reinicio.</p>
+<p><strong>Estado mostrado en la app</strong> (líneas de ≤ 20 bytes): <code>TOTAL</code>, <code>A</code>, <code>B</code>, <code>U</code> (latas contadas por tipo), <code>IR</code>, <code>BR</code> (escobilla), <code>VL</code>/<code>VR</code> (velocidad de cada oruga), <code>TIPO</code>, <code>LINK_B</code>, <code>CAL</code>, <code>FR</code>/<code>FG</code>/<code>FB</code>/<code>FC</code> (frecuencias del sensor de color) y <code>MSG</code>.</p>
 <h2 id="diagrama-de-flujo">Diagrama de flujo</h2>
-<figure class="diagram"><a href="assets/diagramas/flujo-firmware.svg"><img src="assets/diagramas/flujo-firmware.svg" alt="Diagrama de flujo del lazo principal de la placa A y de la placa B"></a><figcaption>Figura 23. Lazo principal de cada placa.</figcaption></figure>
+<figure class="diagram"><a href="assets/diagramas/flujo-firmware.svg"><img src="assets/diagramas/flujo-firmware.svg" alt="Diagrama de flujo del lazo principal de la placa A"></a><figcaption>Figura 23. Lazo principal de la placa A (`RobotA.paso`, cada 2 ms).</figcaption></figure>
 
 <h2 id="organizacion-en-funciones">Organización en funciones</h2>
 <table>
 <thead>
 <tr>
-<th>Archivo</th>
 <th>Clase o función</th>
 <th>Entrada</th>
 <th>Salida</th>
@@ -79,78 +76,75 @@
 </thead>
 <tbody>
 <tr>
-<td><code>placa_a/main.py</code></td>
-<td><code>Motor.mover(vel)</code></td>
-<td>Velocidad −100…100 %</td>
-<td>Pines IN1/IN2 y PWM</td>
-<td>Un canal del TB6612FNG</td>
+<td><code>EnlaceUART</code> · <code>enviar</code>, <code>atender_tx</code>, <code>recibir</code>, <code>crc</code></td>
+<td>Diccionarios / bytes UART</td>
+<td>Tramas <code>@JSON*CRC</code></td>
+<td>Enlace con la placa B sin bloquear el lazo</td>
 </tr>
 <tr>
-<td></td>
-<td><code>Traccion.orden(c)</code></td>
-<td><code>F B L R S</code></td>
-<td>Velocidad de cada oruga</td>
-<td>Tabla de movimientos diferenciales</td>
+<td><code>ConsolaUSB.atender</code></td>
+<td>Texto desde Thonny</td>
+<td><code>comando()</code></td>
+<td>Probar órdenes sin teléfono</td>
 </tr>
 <tr>
-<td></td>
-<td><code>Traccion.aplicar(izq, der)</code></td>
-<td>Velocidades</td>
-<td>STBY y motores</td>
-<td>Habilita TB1 solo si hay movimiento</td>
+<td><code>zona_muerta(v)</code></td>
+<td>−1…1</td>
+<td>−1…1</td>
+<td>Ignora valores pequeños del joystick (8 %)</td>
 </tr>
 <tr>
-<td></td>
-<td><code>EnlaceBLE</code></td>
+<td><code>mezclar(x, y, limite)</code></td>
+<td>Giro y avance</td>
+<td>Consigna de cada oruga</td>
+<td>Conducción diferencial con ganancia de giro 0.75</td>
+</tr>
+<tr>
+<td><code>MotorSuave.actualizar</code></td>
+<td>Consigna, dt</td>
+<td>IN1, IN2, PWM</td>
+<td>Rampa de aceleración (0.85/s) y frenado (1.8/s); pausa de 50 ms al invertir</td>
+</tr>
+<tr>
+<td><code>EnlaceBLE</code> · <code>irq</code>, <code>poner</code>, <code>atender</code></td>
 <td>Eventos BLE</td>
-<td>Cola de caracteres; <code>enviar()</code></td>
-<td>Servicio UART BLE, anuncio y paro al desconectar</td>
+<td>Cola de órdenes, notificaciones</td>
+<td>Servicio FFE0/FFE1; un solo teléfono</td>
 </tr>
 <tr>
-<td></td>
-<td><code>procesar(c, …)</code></td>
-<td>Un carácter</td>
-<td>Tracción, UART o mensaje</td>
-<td>Decodificador de órdenes</td>
+<td><code>RobotA.comando(texto)</code></td>
+<td>Orden de texto</td>
+<td>Consignas, escobilla, operaciones</td>
+<td>Intérprete del protocolo</td>
 </tr>
 <tr>
-<td></td>
-<td><code>main()</code></td>
+<td><code>RobotA.latido</code> · <code>enviar_b</code> · <code>recibir_b</code></td>
+<td>Estado interno / tramas de B</td>
+<td>Tramas H, OP</td>
+<td>Coordinación con la placa B</td>
+</tr>
+<tr>
+<td><code>RobotA.controlar(ahora)</code></td>
+<td>Consignas y tiempos</td>
+<td>TB1</td>
+<td>Tiempos límite del mando, mezcla y rampas</td>
+</tr>
+<tr>
+<td><code>RobotA.estado()</code></td>
+<td>Estado de B y motores</td>
+<td>Líneas para la app</td>
+<td>Telemetría cada segundo</td>
+</tr>
+<tr>
+<td><code>RobotA.paso</code> / <code>ejecutar</code> / <code>cerrar</code></td>
 <td>—</td>
 <td>—</td>
-<td>Inicialización y lazo principal</td>
-</tr>
-<tr>
-<td><code>placa_b/main.py</code></td>
-<td><code>frecuencia(pin)</code></td>
-<td>Señal del TCS230</td>
-<td>Hz</td>
-<td>Mide n periodos con <code>time_pulse_us</code></td>
-</tr>
-<tr>
-<td></td>
-<td><code>leer_color(…)</code></td>
-<td>Pines S2, S3, OUT</td>
-<td>(R, G, B) en Hz</td>
-<td>Recorre los tres filtros</td>
-</tr>
-<tr>
-<td></td>
-<td><code>clasificar(r, g, b)</code></td>
-<td>Frecuencias</td>
-<td><code>N</code>, <code>A</code> o <code>?</code></td>
-<td>Decide el tipo de lata</td>
-</tr>
-<tr>
-<td></td>
-<td><code>main()</code></td>
-<td>UART, IR, color</td>
-<td>STBY, mensajes</td>
-<td>Lazo principal</td>
+<td>Lazo principal y apagado seguro</td>
 </tr>
 </tbody>
 </table>
-<p>Los pines y constantes de calibración están al inicio de cada archivo.</p>
+<p>Parámetros ajustables al inicio del archivo: pines, <code>VELOCIDAD_INICIAL</code>, <code>GANANCIA_GIRO</code>, <code>ACELERACION</code>, <code>DECELERACION</code>, <code>PWM_HZ</code> (20 kHz) y tiempos límite.</p>
+<p><strong>Bandera de seguridad.</strong> <code>TRACCION_VALIDADA = False</code> mantiene las orugas deshabilitadas hasta comprobar la corriente de los motores 33GB-520-18.7F con el TB6612FNG (prueba E-03). Para conducir hay que cambiarla a <code>True</code>.</p>
 <h2 id="librerias-y-herramientas">Librerías y herramientas</h2>
 <table>
 <thead>
@@ -162,24 +156,29 @@
 </thead>
 <tbody>
 <tr>
-<td>MicroPython <code>ESP32_GENERIC_S3</code></td>
+<td>MicroPython <code>ESP32_GENERIC_C3</code></td>
 <td>v1.29.0</td>
 <td>Intérprete de ambas placas</td>
 </tr>
 <tr>
-<td><code>machine</code> (<code>Pin</code>, <code>PWM</code>, <code>UART</code>, <code>time_pulse_us</code>)</td>
+<td><code>machine</code> (<code>Pin</code>, <code>PWM</code>, <code>UART</code>)</td>
 <td>Incluido</td>
-<td>GPIO, PWM a 1 kHz, UART1 y medición de pulsos</td>
+<td>GPIO, PWM a 20 kHz, UART1</td>
 </tr>
 <tr>
-<td><code>bluetooth</code>, <code>micropython.const</code></td>
+<td><code>bluetooth</code></td>
 <td>Incluido</td>
-<td>Servidor BLE (servicio UART de Nordic)</td>
+<td>Servidor BLE</td>
 </tr>
 <tr>
-<td><code>time</code></td>
+<td><code>json</code> / <code>ujson</code>, <code>select</code> / <code>uselect</code>, <code>sys</code>, <code>time</code>, <code>os</code></td>
 <td>Incluido</td>
-<td>Retardos y temporización</td>
+<td>Tramas, consola USB, tiempos, identificador de sesión</td>
+</tr>
+<tr>
+<td>Thonny</td>
+<td>4.x</td>
+<td>Cargar <code>main.py</code> y consola</td>
 </tr>
 <tr>
 <td>esptool</td>
@@ -187,38 +186,32 @@
 <td>Grabar MicroPython</td>
 </tr>
 <tr>
-<td>Thonny</td>
-<td>4.x</td>
-<td>Cargar <code>main.py</code> y consola serie</td>
-</tr>
-<tr>
 <td>Arduino Bluetooth Control (broxcode)</td>
-<td>Android</td>
-<td>Mando del operador por BLE</td>
+<td>Android, modo BLE</td>
+<td>Mando del operador</td>
 </tr>
 </tbody>
 </table>
 <p>No se usan librerías externas.</p>
 <h2 id="interfaz-y-operacion">Interfaz y operación</h2>
-<p>La interfaz es la app <strong>Arduino Bluetooth Control</strong> en modo BLE: el modo <em>Arrow keys</em> para conducir y el modo <em>Buttons</em> para la escobilla, el paro y la velocidad.</p>
-<p><strong>Configuración (una vez).</strong> Conectar por BLE a <code>LimpiaPlayas</code>; seleccionar la característica de escritura <code>6E400002-…</code> y la de notificación <code>6E400003-…</code>; asignar <code>F</code>, <code>B</code>, <code>L</code>, <code>R</code> a las flechas y <code>S</code> al soltar; crear botones <code>C</code>, <code>c</code>, <code>X</code>, <code>3</code>, <code>6</code>, <code>9</code>.</p>
+<p>La interfaz es la app <strong>Arduino Bluetooth Control</strong> en modo BLE, conectada al dispositivo <code>PLAYA-C3-A</code> (servicio <code>FFE0</code>, característica <code>FFE1</code>, como un módulo HM-10).</p>
+<p><strong>Configuración (una vez).</strong> En el mando de flechas asignar <code>D:F;</code>, <code>D:B;</code>, <code>D:L;</code>, <code>D:R;</code> y, al soltar, <code>S;</code>, con repetición mientras se mantiene presionado. Crear botones <code>B:1;</code>, <code>B:0;</code>, <code>STOP;</code>, <code>V:40;</code>, <code>V:70;</code> y <code>V:100;</code>.</p>
 <p><strong>Operación.</strong></p>
 <ol>
-<li>Verificar la batería cargada y el XL4015 en 5.0 V.</li>
+<li>Revisar la batería cargada y el XL4015 en 5.0 V.</li>
 <li>Colocar el robot en el suelo y encender el interruptor general.</li>
-<li>Abrir la app y conectar a <code>LimpiaPlayas</code>; la app muestra <code>IR:0</code> cuando B reporta.</li>
-<li>Elegir velocidad (<code>3</code>, <code>6</code> o <code>9</code>) y conducir con las flechas.</li>
-<li>Antes de llegar a la lata, encender la escobilla (<code>C</code>) y avanzar despacio hasta que la lata suba a la tolva.</li>
-<li>Leer <code>COL:N</code> o <code>COL:A</code> para saber el tipo de lata almacenada.</li>
-<li>Apagar la escobilla (<code>c</code>). Ante cualquier problema, <code>X</code> detiene todo.</li>
+<li>Conectar la app a <code>PLAYA-C3-A</code>; esperar <code>LINK_B:1</code> en la pantalla.</li>
+<li>Elegir velocidad y conducir con las flechas.</li>
+<li>Cerca de la lata, encender la escobilla (<code>B:1;</code>) y avanzar despacio hasta que la lata entre a la tolva.</li>
+<li>Leer <code>TIPO</code> y el conteo <code>TOTAL</code> en la app.</li>
+<li>Apagar la escobilla (<code>B:0;</code>). Ante cualquier problema, <code>STOP;</code>.</li>
 <li>Al terminar, apagar el interruptor y desconectar la batería.</li>
 </ol>
 <p>Pendiente: capturas de pantalla de la app configurada.</p>
 <h2 id="codigo-fuente">Código fuente</h2>
 <ul>
-<li><a href="assets/firmware/firmware-limpia-playas.zip">Descargar firmware completo (ZIP)</a></li>
-<li><a href="assets/firmware/placa_a_main.py">Placa A · <code>main.py</code></a> · <a href="assets/firmware/placa_b_main.py">Placa B · <code>main.py</code></a></li>
-<li><a href="https://github.com/EmilioA12/robot-limpia-playas/tree/main/firmware">Instrucciones de carga y calibración</a></li>
+<li><a href="assets/firmware/placa_a_main.py">Placa A · <code>main.py</code></a> · <a href="assets/firmware/firmware-limpia-playas.zip">Firmware completo (ZIP)</a></li>
+<li>Placa B · pendiente de incorporar.</li>
 </ul>
-<p><strong>Carga.</strong> Grabar MicroPython con <code>esptool.py --baud 460800 write_flash 0 ESP32_GENERIC_S3-20260824-v1.29.0.bin</code>; luego, desde Thonny, guardar cada archivo en su placa con el nombre <code>main.py</code> y reiniciar. La consola debe mostrar <code>Placa A lista</code> o <code>Placa B lista</code>.</p><section class="criteria-box"><h2 id="criterios">Criterios de evaluación de esta sección</h2><table><thead><tr><th>ID</th><th>Criterio</th><th>Estado</th><th>Evidencia</th></tr></thead><tbody><tr id="B19"><td><span class="criterion-id">B19</span></td><td>Arquitectura del software</td><td><span class="estado cumple">Cumple</span></td><td><a href="software.html#arquitectura">Diagrama de módulos de ambas placas y protocolo de comandos.</a></td></tr><tr id="B20"><td><span class="criterion-id">B20</span></td><td>Diagrama de flujo</td><td><span class="estado cumple">Cumple</span></td><td><a href="software.html#diagrama-de-flujo">Diagrama de flujo del lazo principal de cada placa.</a></td></tr><tr id="B21"><td><span class="criterion-id">B21</span></td><td>Interfaz y procedimiento de operación</td><td><span class="estado parcial">Parcial</span></td><td><a href="software.html#interfaz-y-operacion">Configuración de la app y procedimiento de operación.</a><br><small>Falta: Capturas de pantalla de la app.</small></td></tr><tr id="B22"><td><span class="criterion-id">B22</span></td><td>Librerías y dependencias</td><td><span class="estado cumple">Cumple</span></td><td><a href="software.html#librerias-y-herramientas">Tabla de herramientas, módulos y versiones.</a></td></tr><tr id="B23"><td><span class="criterion-id">B23</span></td><td>Organización en funciones</td><td><span class="estado cumple">Cumple</span></td><td><a href="software.html#organizacion-en-funciones">Tabla de clases y funciones de cada archivo.</a></td></tr><tr id="B24"><td><span class="criterion-id">B24</span></td><td>Código fuente final descargable</td><td><span class="estado parcial">Parcial</span></td><td><a href="software.html#codigo-fuente">Firmware MicroPython de ambas placas con instrucciones de carga.</a><br><small>Falta: Validar el firmware en el robot y registrar la versión probada.</small></td></tr></tbody></table></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="electronica.html"><small>Anterior</small><span>3. Electrónica</span></a><a href="pruebas.html"><small>Siguiente</small><span>5. Integración y pruebas</span></a></nav><footer>Robot limpia playas · Emilio Acuña, Joel Riovalle y Alonso Cruz · Universidad Iberoamericana, 2026.<br>Documentación redactada con apoyo de IA para organizar el texto y generar diagramas; el contenido técnico y las evidencias son del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#arquitectura">Arquitectura</a><a href="#protocolo-de-comandos">Protocolo de comandos</a><a href="#diagrama-de-flujo">Diagrama de flujo</a><a href="#organizacion-en-funciones">Organización en funciones</a><a href="#librerias-y-herramientas">Librerías y herramientas</a><a href="#interfaz-y-operacion">Interfaz y operación</a><a href="#codigo-fuente">Código fuente</a><a href="#criterios">Criterios de evaluación</a></nav></div></div>
+<p><strong>Carga.</strong> Grabar MicroPython (<code>esptool.py --baud 460800 write_flash 0 ESP32_GENERIC_C3-…-v1.29.0.bin</code>); en Thonny, elegir <em>MicroPython (ESP32)</em>, guardar el archivo en la placa como <code>main.py</code> y reiniciar. La consola muestra <code>ESP A / PCB V8 / INTEGRACION V8.2</code>. Desconectar la batería del robot mientras la placa está conectada por USB.</p><section class="criteria-box"><h2 id="criterios">Criterios de evaluación de esta sección</h2><table><thead><tr><th>ID</th><th>Criterio</th><th>Estado</th><th>Evidencia</th></tr></thead><tbody><tr id="B19"><td><span class="criterion-id">B19</span></td><td>Arquitectura del software</td><td><span class="estado cumple">Cumple</span></td><td><a href="software.html#arquitectura">Diagrama de módulos de ambas placas, protocolo de órdenes y enlace UART.</a></td></tr><tr id="B20"><td><span class="criterion-id">B20</span></td><td>Diagrama de flujo</td><td><span class="estado parcial">Parcial</span></td><td><a href="software.html#diagrama-de-flujo">Diagrama de flujo del lazo principal de la placa A.</a><br><small>Falta: Diagrama de la placa B.</small></td></tr><tr id="B21"><td><span class="criterion-id">B21</span></td><td>Interfaz y procedimiento de operación</td><td><span class="estado parcial">Parcial</span></td><td><a href="software.html#interfaz-y-operacion">Configuración de la app, órdenes y procedimiento de operación.</a><br><small>Falta: Capturas de pantalla de la app.</small></td></tr><tr id="B22"><td><span class="criterion-id">B22</span></td><td>Librerías y dependencias</td><td><span class="estado cumple">Cumple</span></td><td><a href="software.html#librerias-y-herramientas">Tabla de herramientas, módulos y versiones.</a></td></tr><tr id="B23"><td><span class="criterion-id">B23</span></td><td>Organización en funciones</td><td><span class="estado parcial">Parcial</span></td><td><a href="software.html#organizacion-en-funciones">Tabla de clases y funciones de la placa A.</a><br><small>Falta: Funciones de la placa B.</small></td></tr><tr id="B24"><td><span class="criterion-id">B24</span></td><td>Código fuente final descargable</td><td><span class="estado parcial">Parcial</span></td><td><a href="software.html#codigo-fuente">Código MicroPython de la placa A con instrucciones de carga.</a><br><small>Falta: Código de la placa B.</small></td></tr></tbody></table></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="electronica.html"><small>Anterior</small><span>3. Electrónica</span></a><a href="pruebas.html"><small>Siguiente</small><span>5. Integración y pruebas</span></a></nav><footer>Robot limpia playas · Emilio Acuña, Joel Riovalle y Alonso Cruz · Universidad Iberoamericana, 2026.<br>Documentación redactada con apoyo de IA para organizar el texto y generar diagramas; el contenido técnico y las evidencias son del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#arquitectura">Arquitectura</a><a href="#protocolo-de-comandos">Protocolo de comandos</a><a href="#diagrama-de-flujo">Diagrama de flujo</a><a href="#organizacion-en-funciones">Organización en funciones</a><a href="#librerias-y-herramientas">Librerías y herramientas</a><a href="#interfaz-y-operacion">Interfaz y operación</a><a href="#codigo-fuente">Código fuente</a><a href="#criterios">Criterios de evaluación</a></nav></div></div>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. TB6612FNG, escobilla, B15" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

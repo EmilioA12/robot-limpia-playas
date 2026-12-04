@@ -31,12 +31,12 @@ Pendiente: fotografía final con batería, placas y drivers instalados y señala
 
 | Orden | Entrada | Salida eléctrica | Acción esperada | Estado |
 |---|---|---|---|---|
-| `F` / `B` | App → BLE → A | AIN/BIN y PWM en TB1 | Avance / retroceso | Verificado en banco (P-03) |
-| `L` / `R` | App → BLE → A | Canales en sentidos opuestos | Giro sobre su eje | Verificado en banco (P-03) |
-| `C` / `c` | App → A → UART → B | STBY de TB2 | Escobilla gira / se detiene | Pendiente |
-| Objeto frente al IR | E18 → divisor → B | Mensaje `IR:1` | Aviso en la app | Pendiente |
-| Lata en la tolva | TCS230 → Q1 → B | Mensaje `COL:N` / `COL:A` | Tipo en la app | Pendiente |
-| Desconexión BLE | Evento BLE en A | STBY bajo en TB1 y TB2 | Paro total | Pendiente |
+| `D:F;` / `D:B;` | App → BLE → A | AIN/BIN y PWM en TB1 | Avance / retroceso | Verificado en banco (P-03) |
+| `D:L;` / `D:R;` | App → BLE → A | Canales en sentidos opuestos | Giro sobre su eje | Verificado en banco (P-03) |
+| `B:1;` / `B:0;` | App → A → latido UART → B | STBY de TB2 | Escobilla gira / se detiene | Pendiente |
+| Objeto frente al IR | E18 → divisor → B → A | Campo `IR:1` | Aviso en la app | Pendiente |
+| Lata en la tolva | TCS230 → Q1 → B → A | Campos `TIPO` y `TOTAL` | Tipo y conteo en la app | Pendiente |
+| Mando soltado o desconexión BLE | Tiempo límite / evento BLE en A | STBY bajo en TB1; latido `b=0` | Paro | Pendiente |
 
 ## Modos de operación
 
@@ -44,9 +44,10 @@ El robot tiene un único modo de control, **teleoperado por BLE**, con tres func
 
 | Función | Acceso | Evidencia |
 |---|---|---|
-| Conducción (5 movimientos, 9 velocidades) | Flechas y botones 1–9 | Video `v01_orugas_app_control.mp4` (banco); falta enlazarlo |
-| Recolección (escobilla) | Botones `C` / `c` | Pendiente |
-| Paro total | Botón `X` o desconexión | Pendiente |
+| Conducción (8 direcciones, velocidad 0–100 %) | Flechas `D:…;` y botones `V:…;` | Video `v01_orugas_app_control.mp4` (banco); falta enlazarlo |
+| Recolección (escobilla) | Botones `B:1;` / `B:0;` | Pendiente |
+| Calibración de color | Botones `CAL:A;` / `CAL:B;` | Pendiente |
+| Paro total | Botón `STOP;` o desconexión | Pendiente |
 
 ## Prueba funcional completa
 
@@ -66,7 +67,7 @@ Protocolo: en una superficie de arena de 2 × 1 m, colocar dos latas (una de cad
 | Estructura | Chasis preliminar | Chasis de orugas de aluminio + piezas PLA |
 | Motores de tracción | 0.2 N·m | 12 V, 170–350 rpm |
 | Recolección | No incluida | Rampa de 6 barras + escobilla |
-| Electrónica | Protoboard | Placas perforadas, ESP32-S3 |
+| Electrónica | Protoboard | Tarjetas perforadas Steren, ESP32-C3 |
 | Movilidad en arena | No avanzó (P-01) | Pendiente de medir |
 | Captura de lata | — | 1/1 en mesa (P-04) |
 

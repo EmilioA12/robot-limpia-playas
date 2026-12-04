@@ -10,7 +10,7 @@
 
 El proyecto toma como escenario de referencia la categoría *Robots Limpiadores de Playa* del Torneo Mexicano de Robótica 2026: una isla de arena con latas de 355 ml pintadas de negro (inorgánicas) o negro con franja amarilla (orgánicas). El robot avanza sobre arena con un chasis de orugas, levanta las latas con una escobilla que gira sobre una rampa de seis barras y las guarda en una tolva con capacidad para dos latas. Un sensor infrarrojo detecta objetos al frente y un sensor de color clasifica la lata almacenada.
 
-El control se reparte entre dos ESP32-S3 SuperMini: la **placa A** recibe las órdenes de la app *Arduino Bluetooth Control* y mueve las orugas; la **placa B** acciona la escobilla y lee los sensores. Ambas se comunican por UART.
+El control se reparte entre dos ESP32-C3 SuperMini: la **placa A** recibe las órdenes de la app *Arduino Bluetooth Control* y mueve las orugas; la **placa B** acciona la escobilla y lee los sensores. Ambas se comunican por UART.
 
 <div class="kpi"><div><strong>28 × 23 × 19 cm</strong><span>Envolvente CAD (límite TMR: 50 cm)</span></div><div><strong>2 latas</strong><span>Capacidad de la tolva</span></div><div><strong>LiPo 3S</strong><span>11.1 V · 3300 mAh</span></div><div><strong>BLE 5.0</strong><span>Mando desde el teléfono</span></div></div>
 
@@ -19,11 +19,11 @@ El control se reparte entre dos ESP32-S3 SuperMini: la **placa A** recibe las ó
 | Subsistema | Solución |
 |---|---|
 | Estructura | Carrocería, base, rampa y eje impresos en PLA sobre chasis comercial de aluminio de 2 mm |
-| Movilidad | Dos orugas, cada una con motorreductor de 12 V (170–350 rpm en vacío) |
+| Movilidad | Dos orugas, cada una con motorreductor 33GB-520 de 12 V (170–350 rpm en vacío) |
 | Recolección | Rampa de 6 barras a 35° y eje de 200 mm con haces de cerdas, accionado por un motorreductor TT |
 | Almacenamiento | Tolva interior para dos latas, con sensor de color TCS230 encima |
 | Percepción | Sensor IR E18-D80NK (3–80 cm) y sensor de color TCS230 |
-| Control | 2 × ESP32-S3 SuperMini con MicroPython; enlace UART entre placas |
+| Control | 2 × ESP32-C3 SuperMini con MicroPython; enlace UART entre placas |
 | Potencia | 2 × TB6612FNG; batería LiPo 3S; reductor XL4015 a 5 V |
 | Operación | Teleoperada desde *Arduino Bluetooth Control* (Android, modo BLE) |
 

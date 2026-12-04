@@ -145,9 +145,9 @@
   "peso": 4,
   "seccion": "electronica",
   "estado": "Parcial",
-  "evidencia": "Diagramas de conexión generados desde un CSV editable y esquemático KiCad V8.",
+  "evidencia": "Diagramas de conexión del circuito instalado (generados de un CSV) y esquemático KiCad V8.",
   "enlace": "electronica.html#conexiones-de-la-placa-a",
-  "falta": "Pasar el esquemático KiCad a ESP32-S3."
+  "falta": "Actualizar en KiCad la alimentación de TB2 desde la batería."
  },
  {
   "id": "B16",
@@ -155,9 +155,9 @@
   "peso": 4,
   "seccion": "electronica",
   "estado": "Parcial",
-  "evidencia": "Proyectos KiCad de dos tarjetas con vistas de PCB.",
+  "evidencia": "Proyectos KiCad de las dos tarjetas con vistas de PCB.",
   "enlace": "electronica.html#tarjetas",
-  "falta": "Gerber y adaptación a ESP32-S3."
+  "falta": "Archivos Gerber y de perforación."
  },
  {
   "id": "B17",
@@ -165,9 +165,9 @@
   "peso": 3,
   "seccion": "electronica",
   "estado": "Parcial",
-  "evidencia": "Fotografías del montaje en placa perforada.",
+  "evidencia": "Fotografías de las tarjetas perforadas Steren y pruebas de banco.",
   "enlace": "electronica.html#tarjetas",
-  "falta": "Foto de la placa B terminada y correcciones."
+  "falta": "Foto de la tarjeta B terminada y correcciones hechas."
  },
  {
   "id": "B18",
@@ -185,7 +185,7 @@
   "peso": 3,
   "seccion": "software",
   "estado": "Cumple",
-  "evidencia": "Diagrama de módulos de ambas placas y protocolo de comandos.",
+  "evidencia": "Diagrama de módulos de ambas placas, protocolo de órdenes y enlace UART.",
   "enlace": "software.html#arquitectura",
   "falta": ""
  },
@@ -194,10 +194,10 @@
   "criterio": "Diagrama de flujo",
   "peso": 3,
   "seccion": "software",
-  "estado": "Cumple",
-  "evidencia": "Diagrama de flujo del lazo principal de cada placa.",
+  "estado": "Parcial",
+  "evidencia": "Diagrama de flujo del lazo principal de la placa A.",
   "enlace": "software.html#diagrama-de-flujo",
-  "falta": ""
+  "falta": "Diagrama de la placa B."
  },
  {
   "id": "B21",
@@ -205,7 +205,7 @@
   "peso": 3,
   "seccion": "software",
   "estado": "Parcial",
-  "evidencia": "Configuración de la app y procedimiento de operación.",
+  "evidencia": "Configuración de la app, órdenes y procedimiento de operación.",
   "enlace": "software.html#interfaz-y-operacion",
   "falta": "Capturas de pantalla de la app."
  },
@@ -224,10 +224,10 @@
   "criterio": "Organización en funciones",
   "peso": 4,
   "seccion": "software",
-  "estado": "Cumple",
-  "evidencia": "Tabla de clases y funciones de cada archivo.",
+  "estado": "Parcial",
+  "evidencia": "Tabla de clases y funciones de la placa A.",
   "enlace": "software.html#organizacion-en-funciones",
-  "falta": ""
+  "falta": "Funciones de la placa B."
  },
  {
   "id": "B24",
@@ -235,9 +235,9 @@
   "peso": 4,
   "seccion": "software",
   "estado": "Parcial",
-  "evidencia": "Firmware MicroPython de ambas placas con instrucciones de carga.",
+  "evidencia": "Código MicroPython de la placa A con instrucciones de carga.",
   "enlace": "software.html#codigo-fuente",
-  "falta": "Validar el firmware en el robot y registrar la versión probada."
+  "falta": "Código de la placa B."
  },
  {
   "id": "B25",
@@ -257,7 +257,7 @@
   "estado": "Parcial",
   "evidencia": "Tabla orden → acción; control de orugas en banco verificado.",
   "enlace": "pruebas.html#integracion-electronica-y-software",
-  "falta": "Verificar escobilla, IR y color con el firmware."
+  "falta": "Verificar escobilla, IR y color en el robot."
  },
  {
   "id": "B27",

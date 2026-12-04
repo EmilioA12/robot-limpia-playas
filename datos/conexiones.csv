@@ -1,19 +1,19 @@
 id,placa,gpio,senal,destino,pin_destino,tipo,nota
-A01,ESP A,GPIO1,AIN1,TB1,AIN1,Salida digital,Sentido del motor izquierdo
-A02,ESP A,GPIO2,AIN2,TB1,AIN2,Salida digital,Sentido del motor izquierdo
-A03,ESP A,GPIO4,PWMA,TB1,PWMA,PWM 1 kHz,Velocidad del motor izquierdo
+A01,ESP A,GPIO0,AIN1,TB1,AIN1,Salida digital,Sentido del motor izquierdo
+A02,ESP A,GPIO1,AIN2,TB1,AIN2,Salida digital,Sentido del motor izquierdo
+A03,ESP A,GPIO3,PWMA,TB1,PWMA,PWM 20 kHz,Velocidad del motor izquierdo
 A04,ESP A,GPIO5,BIN1,TB1,BIN1,Salida digital,Sentido del motor derecho
 A05,ESP A,GPIO6,BIN2,TB1,BIN2,Salida digital,Sentido del motor derecho
-A06,ESP A,GPIO7,PWMB,TB1,PWMB,PWM 1 kHz,Velocidad del motor derecho
-A07,ESP A,GPIO8,STBY,TB1,STBY,Salida digital,Habilita TB1; R 10 kΩ a GND (apagado por defecto)
-A08,ESP A,GPIO12,TX,ESP B,GPIO13 (RX),UART1 9600 baud,R 220 Ω en serie
-A09,ESP A,GPIO13,RX,ESP B,GPIO12 (TX),UART1 9600 baud,R 220 Ω en serie
+A06,ESP A,GPIO10,PWMB,TB1,PWMB,PWM 20 kHz,Velocidad del motor derecho
+A07,ESP A,GPIO4,STBY,TB1,STBY,Salida digital,Habilita TB1; R 10 kΩ a GND (apagado por defecto)
+A08,ESP A,GPIO21,TX,ESP B,GPIO20 (RX),UART1 115200 baud,R 220 Ω en serie
+A09,ESP A,GPIO20,RX,ESP B,GPIO21 (TX),UART1 115200 baud,R 220 Ω en serie (en la placa B)
 A10,ESP A,3V3,VCC lógica,TB1,VCC,Alimentación 3.3 V,Lógica del driver
-B01,ESP B,GPIO1,IR,E18-D80NK,OUT (negro),Entrada digital,Por divisor R5/R6/R7; LOW = objeto detectado
-B02,ESP B,GPIO2,COLOR,TCS230,OUT,Entrada de frecuencia,Por adaptador Q1; pulso invertido
+B01,ESP B,GPIO0,IR,E18-D80NK,OUT (negro),Entrada digital,Por divisor R5/R6/R7; LOW = objeto detectado
+B02,ESP B,GPIO1,COLOR,TCS230,OUT,Entrada de frecuencia,Por adaptador Q1; pulso invertido
 B03,ESP B,GPIO4,S2,TCS230,S2,Salida digital,Selección de filtro
-B04,ESP B,GPIO5,S3,TCS230,S3,Salida digital,Selección de filtro
-B05,ESP B,GPIO6,STBY,TB2,STBY,Salida digital,Enciende la escobilla; R 10 kΩ a GND
-B06,ESP B,GPIO12,TX,ESP A,GPIO13 (RX),UART1 9600 baud,R 220 Ω en serie
-B07,ESP B,GPIO13,RX,ESP A,GPIO12 (TX),UART1 9600 baud,R 220 Ω en serie
+B04,ESP B,GPIO3,S3,TCS230,S3,Salida digital,Selección de filtro
+B05,ESP B,GPIO10,STBY,TB2,STBY,Salida digital,Enciende la escobilla; R 10 kΩ a GND
+B06,ESP B,GPIO21,TX,ESP A,GPIO20 (RX),UART1 115200 baud,R 220 Ω en serie
+B07,ESP B,GPIO20,RX,ESP A,GPIO21 (TX),UART1 115200 baud,R 220 Ω en serie (en la placa A)
 B08,ESP B,3V3,VCC lógica,TB2 / TCS230,VCC / S1 / AIN1 / PWMA,Alimentación 3.3 V,Lógica del driver y escala 2 % del TCS230

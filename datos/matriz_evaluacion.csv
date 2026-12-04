@@ -13,18 +13,18 @@ B11,Evidencia de las versiones ensambladas,4,fabricacion,Parcial,"Fotografías d
 B12,Pruebas mecánicas,3,pruebas,Parcial,Ensayos de movilidad en arena y de captura de lata con ajustes.,pruebas.html#resultados-de-pruebas,Prueba de movilidad en arena con la versión actual.
 B13,Diagrama de bloques electrónico,3,electronica,Cumple,"Diagrama de bloques con alimentación, control, entradas y salidas.",electronica.html#diagrama-de-bloques,
 B14,Lista de materiales electrónicos,3,electronica,Parcial,"BOM con número de parte, cantidad y especificación.",electronica.html#lista-de-materiales-electronicos,Referencias de compra de cada componente.
-B15,Esquemático completo y editable,4,electronica,Parcial,Diagramas de conexión generados desde un CSV editable y esquemático KiCad V8.,electronica.html#conexiones-de-la-placa-a,Pasar el esquemático KiCad a ESP32-S3.
-B16,Diseño de tarjeta y archivos de fabricación,4,electronica,Parcial,Proyectos KiCad de dos tarjetas con vistas de PCB.,electronica.html#tarjetas,Gerber y adaptación a ESP32-S3.
-B17,Manufactura y montaje electrónico,3,electronica,Parcial,Fotografías del montaje en placa perforada.,electronica.html#tarjetas,Foto de la placa B terminada y correcciones.
+B15,Esquemático completo y editable,4,electronica,Parcial,Diagramas de conexión del circuito instalado (generados de un CSV) y esquemático KiCad V8.,electronica.html#conexiones-de-la-placa-a,Actualizar en KiCad la alimentación de TB2 desde la batería.
+B16,Diseño de tarjeta y archivos de fabricación,4,electronica,Parcial,Proyectos KiCad de las dos tarjetas con vistas de PCB.,electronica.html#tarjetas,Archivos Gerber y de perforación.
+B17,Manufactura y montaje electrónico,3,electronica,Parcial,Fotografías de las tarjetas perforadas Steren y pruebas de banco.,electronica.html#tarjetas,Foto de la tarjeta B terminada y correcciones hechas.
 B18,Pruebas electrónicas por bloques,3,electronica,Pendiente,Protocolo de pruebas por bloque definido.,electronica.html#pruebas-por-bloques,Mediciones registradas.
-B19,Arquitectura del software,3,software,Cumple,Diagrama de módulos de ambas placas y protocolo de comandos.,software.html#arquitectura,
-B20,Diagrama de flujo,3,software,Cumple,Diagrama de flujo del lazo principal de cada placa.,software.html#diagrama-de-flujo,
-B21,Interfaz y procedimiento de operación,3,software,Parcial,Configuración de la app y procedimiento de operación.,software.html#interfaz-y-operacion,Capturas de pantalla de la app.
+B19,Arquitectura del software,3,software,Cumple,"Diagrama de módulos de ambas placas, protocolo de órdenes y enlace UART.",software.html#arquitectura,
+B20,Diagrama de flujo,3,software,Parcial,Diagrama de flujo del lazo principal de la placa A.,software.html#diagrama-de-flujo,Diagrama de la placa B.
+B21,Interfaz y procedimiento de operación,3,software,Parcial,"Configuración de la app, órdenes y procedimiento de operación.",software.html#interfaz-y-operacion,Capturas de pantalla de la app.
 B22,Librerías y dependencias,3,software,Cumple,"Tabla de herramientas, módulos y versiones.",software.html#librerias-y-herramientas,
-B23,Organización en funciones,4,software,Cumple,Tabla de clases y funciones de cada archivo.,software.html#organizacion-en-funciones,
-B24,Código fuente final descargable,4,software,Parcial,Firmware MicroPython de ambas placas con instrucciones de carga.,software.html#codigo-fuente,Validar el firmware en el robot y registrar la versión probada.
+B23,Organización en funciones,4,software,Parcial,Tabla de clases y funciones de la placa A.,software.html#organizacion-en-funciones,Funciones de la placa B.
+B24,Código fuente final descargable,4,software,Parcial,Código MicroPython de la placa A con instrucciones de carga.,software.html#codigo-fuente,Código de la placa B.
 B25,Integración física de subsistemas,3,pruebas,Parcial,Fotografías del cableado en la tolva y del montaje.,pruebas.html#integracion-fisica,"Foto con batería, placas y drivers instalados."
-B26,Integración entre electrónica y software,3,pruebas,Parcial,Tabla orden → acción; control de orugas en banco verificado.,pruebas.html#integracion-electronica-y-software,"Verificar escobilla, IR y color con el firmware."
+B26,Integración entre electrónica y software,3,pruebas,Parcial,Tabla orden → acción; control de orugas en banco verificado.,pruebas.html#integracion-electronica-y-software,"Verificar escobilla, IR y color en el robot."
 B27,Pruebas de los modos de operación,4,pruebas,Parcial,Modo teleoperado probado en banco.,pruebas.html#modos-de-operacion,Video de cada modo enlazado.
 B28,Prueba funcional completa,3,pruebas,Pendiente,Protocolo definido.,pruebas.html#prueba-funcional-completa,"Video continuo: avance, captura y almacenamiento."
 B29,Comparación de las versiones fabricadas,3,pruebas,Parcial,Comparación V0 (prototipo de movilidad) y V1.,pruebas.html#comparacion-de-versiones,Mediciones de V1 en las mismas condiciones.

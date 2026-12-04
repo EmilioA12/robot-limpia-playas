@@ -1,100 +1,105 @@
-# Electrónica
+# 3. Electrónica
 
-## Documentación recibida y versión
+## Diagrama de bloques
 
-En esta sección registramos los componentes que confirmamos utilizar en el prototipo. Conservamos el diagrama V8 como referencia documental, pero no lo usamos para identificar la versión de las placas, los motores, la alimentación ni el pinout. Aún debemos documentar la asignación final de señales en un esquema corregido que corresponda a nuestro montaje.
+<figure class="diagram"><a href="assets/diagramas/bloques.svg"><img src="assets/diagramas/bloques.svg" alt="Diagrama de bloques: batería, interruptor, XL4015, dos ESP32-S3, dos TB6612FNG, tres motores, sensor IR y sensor de color"></a><figcaption>Figura 13. Diagrama de bloques del hardware instalado. Clic para ampliar.</figcaption></figure>
 
-[Consultar el diagrama V8 que recibimos](assets/electronica/Diagrama_Conexion_Dos_ESP32_V8.pdf). Aún no validamos sus conexiones.
+El sistema tiene dos nodos de control. La **placa A** recibe las órdenes BLE y controla los dos motores de oruga a través de **TB1**. La **placa B** habilita el motor de la escobilla a través de **TB2** y lee el sensor IR y el sensor de color. Las placas intercambian órdenes y estados por UART.
 
-## Componentes que utilizamos
+## Lista de materiales electrónicos
 
-| Subsistema | Componente | Cantidad | Especificación disponible |
-|---|---|---:|---|
-| Control | Placa de desarrollo SuperMini ESP32-S3 | 2 | Wi-Fi de 2.4 GHz y BLE 5.0; compatible con Arduino y MicroPython |
-| Tracción | Motorreductor de corriente continua para oruga | 2 | 6–12 V; 12 V nominales; 170–350 rpm sin carga; 100 mA sin carga; 100 g por motor |
-| Recolección | Motorreductor amarillo | 1 | 12 V; marca, modelo, velocidad y corriente por confirmar |
-| Potencia | TB6612FNG | 2 | Un módulo para los motores de tracción y otro para el motor del recolector |
-| Detección de objetos | Sensor infrarrojo E18-D80NK | 1 | Lo usamos para detectar objetos; aún debemos medir su alcance efectivo en el robot |
-| Clasificación | Sensor de color TCS230 | 1 | Montado sobre el compartimento; calibración pendiente |
-| Alimentación | Batería Gens Ace LiPo 3S1P con XT60 | 1 | 11.1 V nominales, 3300 mAh y 50C, según los datos de producto |
-| Regulación | Módulo step-down XL4015 | 1 | Anunciado como 50 W y 5 A; tensión de salida y corriente bajo carga por medir |
-| Adaptación de señales | Resistencias y transistor | Según nuestro montaje | Indicamos que usamos componentes del diagrama; debemos confirmar sus referencias y cantidades físicas |
+| ID | Componente | Número de parte | Cant. | Especificación |
+|---|---|---|---:|---|
+| EL-01 | Placa de desarrollo | ESP32-S3 SuperMini | 2 | Doble núcleo 240 MHz · 4 MB flash · Wi-Fi 2.4 GHz · BLE 5.0 · lógica 3.3 V |
+| EL-02 | Motorreductor de tracción | CC 12 V | 2 | 6–12 V · 170–350 rpm y 100 mA en vacío · 100 g |
+| EL-03 | Motorreductor de escobilla | TT amarillo 12 V | 1 | Caja reductora de plástico |
+| EL-04 | Puente H doble | TB6612FNG | 2 | VM 4.5–13.5 V · 1.2 A cont. / 3.2 A pico por canal |
+| EL-05 | Sensor infrarrojo | E18-D80NK | 1 | 5 V · 3–80 cm ajustable · salida NPN |
+| EL-06 | Sensor de color | TCS230 | 1 | 2.7–5.5 V · salida en frecuencia |
+| EL-07 | Batería | Gens Ace 3S1P 3300 mAh 50C | 1 | LiPo 11.1 V (9.0–12.6 V) · XT60 |
+| EL-08 | Convertidor reductor | XL4015 (módulo HW-064) | 1 | 8–36 V → 5.0 V ajustado · 5 A máx. |
+| EL-09 | Transistor NPN | 2N3904 | 1 | Adaptador del TCS230 (Q1) |
+| EL-10 | Resistencias | 220 Ω ×2 · 10 kΩ ×4 · 47 kΩ ×1 · 100 kΩ ×2 · 150 kΩ ×1 | 10 | 1/4 W; las del divisor IR al 1 % |
+| EL-11 | Interruptor general | ≥ 5 A | 1 | En el positivo de la batería |
 
-Especificamos los motores de tracción con corriente **sin carga**. Ese valor no representa la corriente de arranque o bloqueo, por lo que todavía no podemos verificar que los TB6612FNG sean adecuados para los motores elegidos. Debemos confirmar el modelo exacto del motor o medir la corriente bajo carga.
+[Descargar BOM electrónica (CSV)](assets/bom_electronica.csv)
 
-## Función de los controladores y sensores
-
-De acuerdo con el reparto funcional indicado en el diagrama V8, destinamos la **placa A** a la tracción y al enlace BLE con la aplicación Arduino Bluetooth; asignamos a la **placa B** el sensor infrarrojo, el TCS230 y el control del motor recolector. Este reparto describe funciones, no un pinout verificado. En el diagrama y en las fotos del reporte encontramos referencias a ESP32-C3, mientras que nosotros confirmamos que el montaje actual utiliza dos SuperMini ESP32-S3. Por esa diferencia no trasladamos los GPIO ni la conexión entre placas del V8: aún debemos documentar el cableado real de nuestras S3.
-
-Usamos los módulos TB6612FNG como puentes H para accionar los motores: uno controla los dos motores de las orugas y el otro el motorreductor del eje recolector. No conectamos los sensores a las salidas de potencia de los puentes H; sus señales deben llegar a entradas de las placas ESP32-S3, con adaptación de nivel cuando corresponda.
-
-- **E18-D80NK:** lo usamos para detectar objetos. Aún debemos definir y probar cómo responderemos ante una detección: avisaremos al operador, detendremos el robot o ejecutaremos una maniobra.
-- **TCS230:** lo usamos para medir el color de la lata sobre el compartimento. Debemos calibrarlo con latas negras mate y negras con franja amarilla, bajo las condiciones de iluminación de uso.
+El módulo reductor tiene serigrafiado **HW-064**, que es el código de placa del módulo XL4015 de 5 A; no se trata de un componente distinto.
 
 ## Alimentación
 
-Utilizamos una batería LiPo 3S1P de 11.1 V nominales y un módulo XL4015. En el esquema definitivo debemos mostrar la conexión de la batería, las tensiones distribuidas a las placas, sensores y motores, y la salida real del regulador. La capacidad anunciada de 5 A no sustituye una medición de corriente en nuestro prototipo. En el PDF de integración leemos que se usó un HW-064 ajustado a 5 V; esa referencia no corresponde al XL4015 que confirmamos y no la usamos como especificación del montaje actual.
+<figure class="diagram"><a href="assets/diagramas/alimentacion.svg"><img src="assets/diagramas/alimentacion.svg" alt="Distribución de alimentación: VBAT a TB1, TB2 y XL4015; 5 V a placas y sensores"></a><figcaption>Figura 14. Rutas de potencia (VBAT) y de lógica (5 V y 3.3 V).</figcaption></figure>
 
-## Resistencias y transistor
+| Riel | Origen | Cargas | Comprobación |
+|---|---|---|---|
+| VBAT 9.0–12.6 V | Batería tras el interruptor | VM de TB1 y TB2; entrada del XL4015 | Máximo 12.6 V < 13.5 V permitido en VM del TB6612FNG ✓ |
+| 5 V | XL4015 | Pin 5V de ambas ESP32-S3, TCS230, E18-D80NK | Consumo estimado < 0.6 A frente a 5 A disponibles ✓ |
+| 3.3 V A / 3.3 V B | Regulador interno de cada ESP | VCC lógico de su TB6612FNG; S1 del TCS230 y pull-up de Q1 (B) | Los dos 3.3 V no se unen entre sí |
 
-Utilizamos resistencias y un transistor del circuito documentado. Resumimos en la tabla los valores del V8; debemos confirmar cuáles y cuántos instalamos en el prototipo. En el diagrama identificamos Q1 como un transistor 2N3904.
+**Corriente de los motores.** Cada motor de oruga consume 100 mA en vacío, muy por debajo de 1.2 A continuos por canal del TB6612FNG. La corriente de arranque y de bloqueo no está en la ficha del motor; debe medirse (prueba E-03) para confirmar que no supera 3.2 A de pico.
 
-| Referencias del V8 | Valor o componente | Cantidad indicada | Uso dibujado |
-|---|---|---:|---|
-| A:R1, B:R1 | 220 Ω | 2 | Serie en las líneas UART |
-| A:R2, B:R8, B:R3, B:R5 | 10 kΩ | 4 | STBY, adaptación de color y señal infrarroja |
-| B:R2 | 47 kΩ | 1 | Base de Q1 |
-| B:R4, B:R6 | 100 kΩ | 2 | Polarización de Q1 y adaptación de señal infrarroja |
-| B:R7 | 150 kΩ | 1 | Adaptación de señal infrarroja |
-| B:R9, B:R10 | 0 Ω | 2 | Uniones de masa en la tarjeta B |
-| Q1 | 2N3904 | 1 | Adaptación de la salida del sensor TCS230 |
+**Autonomía estimada.** Con la capacidad útil de la batería (80 % de 3.3 Ah) y una corriente media supuesta de 2 A para todo el robot en marcha: t ≈ 0.8 · 3.3 Ah / 2 A ≈ **1.3 h**. Este valor es una estimación; la medición queda en la prueba E-04.
 
-Transcribimos estos valores como referencia del diagrama, no como resultado de inspeccionar la tarjeta fabricada. En el V8 también aparecen capacitores; no los incluimos como componentes confirmados porque aún no verificamos si están instalados.
+**Procedimiento seguro.** Ajustar el XL4015 a 5.0 V con multímetro **antes** de conectar las placas; desconectar la batería para programar por USB-C; cargar la LiPo con cargador balanceador.
 
-## Diseños de PCB que no alcanzamos a fabricar
+## Conexiones de la placa A
 
-Antes de terminar el proyecto preparamos en KiCad dos propuestas de PCB para reemplazar las tarjetas perforadas: una para controlar los motores de las orugas y otra para leer los sensores y accionar el motorreductor del eje con cerdas. Por falta de organización y tiempo no alcanzamos a fabricar ni montar las placas; únicamente generamos los archivos de diseño.
+<figure class="diagram"><a href="assets/diagramas/conexiones-traccion.svg"><img src="assets/diagramas/conexiones-traccion.svg" alt="Conexiones de la ESP32-S3 A con el TB6612FNG de tracción y los dos motores"></a><figcaption>Figura 15. Placa A: tracción, enlace UART y alimentación.</figcaption></figure>
 
-| Diseño | Función prevista | Archivos incluidos |
-|---|---|---|
-| [Tracción C3 V8](assets/evidencias/Traccion_C3_V8.zip) | Control de los motores izquierdo y derecho de las orugas mediante señales para un TB6612FNG | Proyecto KiCad (`.kicad_pro`), esquemático (`.kicad_sch`), diseño de PCB (`.kicad_pcb`), lista de materiales, mapa pin a pin y datos JSON |
-| [Recolección C3 V8](assets/evidencias/Recoleccion_C3_V8.zip) | Lectura prevista del E18-D80NK y TCS230, comunicación UART y control del motor del recolector mediante señales para un TB6612FNG | Proyecto KiCad (`.kicad_pro`), esquemático (`.kicad_sch`), diseño de PCB (`.kicad_pcb`), lista de materiales, mapa pin a pin y datos JSON |
+<!-- PINES:ESP A -->
 
-### Vistas de los diseños
+TB1 maneja el motor izquierdo con el canal A y el derecho con el canal B. Con STBY en bajo (por la resistencia de 10 kΩ a GND) los motores quedan libres hasta que el programa arranca. Las tierras de potencia (PGND) van con cable directo al negativo de la batería para que la corriente de los motores no circule por la placa perforada.
 
-Las siguientes vistas vectoriales se generaron a partir de los diseños `.kicad_pcb` incluidos en cada ZIP. Muestran la distribución de las pistas, los pads y los componentes; no son fotografías de placas fabricadas.
+## Conexiones de la placa B
 
-<figure class="cover">
-  <img src="assets/evidencias/pcb-traccion-c3-v8.svg" alt="Vista superior del diseño KiCad de la PCB de tracción para controlar las orugas">
-  <figcaption>Diseño KiCad de la PCB de tracción. Es una propuesta digital; no alcanzamos a fabricarla.</figcaption>
-</figure>
+<figure class="diagram"><a href="assets/diagramas/conexiones-recoleccion.svg"><img src="assets/diagramas/conexiones-recoleccion.svg" alt="Conexiones de la ESP32-S3 B con el E18-D80NK, el TCS230 y el TB6612FNG de la escobilla"></a><figcaption>Figura 16. Placa B: sensores, escobilla y enlace UART.</figcaption></figure>
 
-<figure class="cover">
-  <img src="assets/evidencias/pcb-recoleccion-c3-v8.svg" alt="Vista superior del diseño KiCad de la PCB de recolección para sensores y motor del eje con cerdas">
-  <figcaption>Diseño KiCad de la PCB de recolección. Es una propuesta digital; no alcanzamos a fabricarla.</figcaption>
-</figure>
+<!-- PINES:ESP B -->
 
-Estos archivos describen un diseño preliminar, no dos tarjetas terminadas. Los proyectos indican placas **ESP32-C3** y sus GPIO; nuestro hardware confirmado para el prototipo usa **SuperMini ESP32-S3**. Por eso no presentamos esos pinouts como conexiones verificadas ni afirmamos que las PCBs sean directamente compatibles con las placas instaladas. Antes de retomarlas debemos revisar el diseño para el controlador real, comprobar el esquemático y las huellas, y generar los archivos de fabricación que falten. En los ZIP no incluimos Gerber ni archivos de perforación, y no hicimos pruebas eléctricas de estas PCBs.
+La escobilla solo gira en un sentido, así que TB2 usa el canal A con AIN1 y PWMA fijos a 3.3 V y AIN2 a GND; la placa B la enciende o apaga con STBY. El TCS230 trabaja con escala de frecuencia del 2 % (S0 = GND, S1 = 3.3 V), suficiente para medir el periodo con `time_pulse_us`.
 
-Este trabajo quedó incompleto: alcanzamos a diseñar las placas, pero no a fabricarlas ni integrarlas al robot. Por lo tanto, el montaje físico documentado sigue usando tarjetas perforadas y cableado de prueba donde corresponde; los diseños KiCad son evidencia de trabajo realizado, no evidencia de funcionamiento de las PCBs.
+## Adaptación de señales
 
-## Estado de la documentación electrónica
+<figure class="diagram"><a href="assets/diagramas/adaptacion-senales.svg"><img src="assets/diagramas/adaptacion-senales.svg" alt="Divisor resistivo para el sensor IR y adaptador con transistor 2N3904 para el TCS230"></a><figcaption>Figura 17. Circuitos de adaptación de 5 V a 3.3 V.</figcaption></figure>
 
-Conservamos el reporte fotográfico como evidencia de nuestro proceso de integración; en sus etiquetas aparecen componentes de una configuración anterior (ESP32-C3 y HW-064). No usamos esas imágenes para cambiar nuestra lista actual de componentes ni para validar el cableado de las placas S3.
+Los dos sensores se alimentan a 5 V y sus salidas no pueden entrar directamente al ESP32-S3, cuyas entradas toleran 3.3 V.
 
-Para completar los criterios de evaluación de electrónica, aún debemos:
+- **E18-D80NK.** Su salida es un transistor NPN de colector abierto. R5 la lleva a 5 V y el divisor R6–R7 baja el nivel alto a 5 · (250/260) · (150/250) ≈ **2.88 V**, que el ESP lee como HIGH. Al detectar un objeto la salida se va a ≈ 0 V (LOW).
+- **TCS230.** Q1 (2N3904) funciona como interruptor: con 5 V en la base (por R2) satura y lleva la entrada a 0 V; con 0 V queda en corte y R3 eleva la entrada a 3.3 V. La señal llega invertida pero con la misma frecuencia, que es la magnitud medida. Con I<sub>B</sub> ≈ 84 µA e I<sub>C</sub> = 0.33 mA, Q1 satura con holgura (β mínimo ≈ 4).
 
-- Un diagrama de bloques y un esquemático legible y editable que correspondan a los componentes instalados.
-- El pinout real de las dos placas, las conexiones entre ellas y la distribución de alimentación.
-- Modelos y corrientes de los motores, y la tensión ajustada en el XL4015.
-- Confirmar las referencias y cantidades físicas de resistencias, transistor y otros componentes pasivos.
-- Si fabricamos una tarjeta propia: entregar sus archivos de diseño y fabricación, además de fotos del ensamblaje. Si no la fabricamos, documentar qué tarjeta o módulos utilizamos.
-- Fotos del montaje y resultados de pruebas de alimentación, motores y sensores.
+## Tarjetas
 
-Todavía no registramos mediciones ni resultados de pruebas eléctricas. Actualizaremos la documentación cuando tengamos el circuito final y evidencia del prototipo.
+El circuito actual está montado en **dos placas perforadas**, una por ESP con su TB6612FNG. Antes se probó todo en protoboard.
 
-## Referencias
+<div class="gallery">
+<figure><img src="assets/evidencias/protoboard-dos-placas.jpg" alt="Protoboard con las dos placas de control y el cableado de prueba"><figcaption>Figura 18. Prueba inicial en protoboard.</figcaption></figure>
+<figure><img src="assets/evidencias/placa-perforada-alimentacion-driver.jpg" alt="XL4015 junto a la placa perforada con TB6612FNG y placa de control"><figcaption>Figura 19. Placa perforada de tracción con el XL4015 (etapa con ESP32-C3).</figcaption></figure>
+<figure><img src="assets/evidencias/prueba-driver-placa-perforada.jpg" alt="Placa perforada del driver conectada con caimanes para prueba de banco"><figcaption>Figura 20. Prueba de banco del driver en placa perforada.</figcaption></figure>
+<figure><img src="assets/evidencias/sensor-color-prueba.jpg" alt="Módulo TCS230 conectado a la protoboard para prueba"><figcaption>Figura 21. Prueba del sensor de color.</figcaption></figure>
+</div>
 
-- [Espressif: ESP32-S3](https://www.espressif.com/products/socs/esp32-s3).
-- [Toshiba: TB6612FNG](https://toshiba.semicon-storage.com/us/semiconductor/product/motor-driver-ics/brushed-dc-motor-driver-ics/detail.TB6612FNG.html).
-- Diagrama de conexiones V8 que recibimos; lo conservamos como referencia no validada para el pinout.
+Además se diseñaron en KiCad dos PCB de una cara que sustituirían a las placas perforadas. Se diseñaron para la versión anterior con ESP32-C3 (diagrama V8) y **no se fabricaron**.
+
+<div class="gallery contain">
+<figure><img src="assets/electronica/pcb-traccion-c3-v8.svg" alt="Vista de la PCB de tracción en KiCad"><figcaption>PCB de tracción · <a href="assets/electronica/Traccion_C3_V8.zip">proyecto KiCad</a></figcaption></figure>
+<figure><img src="assets/electronica/pcb-recoleccion-c3-v8.svg" alt="Vista de la PCB de recolección en KiCad"><figcaption>PCB de recolección · <a href="assets/electronica/Recoleccion_C3_V8.zip">proyecto KiCad</a></figcaption></figure>
+</div>
+
+Cada ZIP contiene el proyecto (`.kicad_pro`), el esquemático (`.kicad_sch`), la PCB (`.kicad_pcb`), la lista de materiales y el mapa pin a pin. [Diagrama de conexiones V8 (PDF)](assets/electronica/Diagrama_Conexion_Dos_ESP32_V8.pdf).
+
+**Cambio de ESP32-C3 a ESP32-S3.** El diagrama V8 y los proyectos KiCad usan GPIO de la ESP32-C3 SuperMini (GPIO0, 20 y 21, entre otros). En la ESP32-S3 SuperMini esos pines no están disponibles en los cabezales (GPIO19/20 son el USB y GPIO0 es el botón BOOT), por lo que se reasignaron los pines como muestran las figuras 15 y 16. El resto del circuito (drivers, adaptadores, alimentación) no cambia. La fuente de verdad de los pines es [`datos/conexiones.csv`](assets/conexiones.csv); los diagramas se generan a partir de ese archivo.
+
+## Pruebas por bloques
+
+Protocolo previo a la integración. Cada prueba se hace con el bloque aislado y se registra el valor medido.
+
+| ID | Bloque | Procedimiento | Valor esperado | Resultado |
+|---|---|---|---|---|
+| E-01 | XL4015 | Medir OUT+ sin carga y con las dos placas conectadas | 5.0 ± 0.1 V | Pendiente |
+| E-02 | 3.3 V de cada placa | Medir pin 3V3 con la placa en marcha | 3.3 ± 0.1 V | Pendiente |
+| E-03 | TB1 + motores | Avance y giro desde la app; medir corriente en VM con oruga frenada | Giro en ambos sentidos; pico < 3.2 A | Giro verificado en banco; corriente pendiente |
+| E-04 | Batería | Medir VBAT al inicio y tras 5 min de operación | > 10.5 V tras 5 min | Pendiente |
+| E-05 | TB2 + escobilla | Orden C y c desde la app | Gira / se detiene | Pendiente |
+| E-06 | E18-D80NK | Acercar una lata y medir el GPIO | 2.9 V libre · < 0.3 V con objeto | Pendiente |
+| E-07 | TCS230 + Q1 | Medir frecuencias R, G, B con cada tipo de lata | Razón (R+G)/2B distinta entre tipos | Pendiente |
+| E-08 | UART A ↔ B | Enviar C desde la app y ver `IR:` / `COL:` en la app | Mensajes en ambos sentidos | Pendiente |

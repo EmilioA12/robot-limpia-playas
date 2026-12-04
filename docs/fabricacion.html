@@ -1,116 +1,103 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del robot limpia playas: diseño mecánico, electrónica, programación, integración y evidencias de evaluación."><meta name="theme-color" content="#175b59"><title>Fabricación y ensamblaje · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html" aria-current="page">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 2 diciembre 2026</div></aside>
-<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Fabricación y ensamblaje</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a href="#B06">B06</a><a href="#B09">B09</a><a href="#B10">B10</a><a href="#B11">B11</a></div><article><h1 id="fabricacion-y-ensamblaje">Fabricación y ensamblaje</h1>
-<h2 id="materiales-y-fabricacion-reportados">Materiales y fabricación reportados</h2>
-<p>Fabricamos la estructura propia del robot en <strong>PLA mediante impresión 3D</strong>. Incorporamos cuatro pares STEP/STL: carrocería, base hueca, rampa y eje. Por separado, la ficha del chasis comercial de orugas describe un panel de aluminio de 2 mm.</p>
-<p>Incluimos las vistas de las piezas y sus descargas en el <a href="mecanica.html#catalogo-de-piezas">catálogo mecánico</a>. También incorporamos fotografías de nuestro robot ensamblado y del mecanismo en el laboratorio; como no son fotografías individuales de cada pieza impresa, usamos las vistas CAD para identificar cada componente.</p>
-<h2 id="registro-por-pieza">Registro por pieza</h2>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Robot limpia playas teleoperado: diseño mecánico, electrónica, programación, integración y pruebas. Integración Mecatrónica, Universidad Iberoamericana."><meta name="theme-color" content="#175b59"><title>2.1 Fabricación y ensamblaje · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica · 2026</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">1. Concepto y arquitectura</a><a href="mecanica.html">2. Diseño mecánico</a><a href="fabricacion.html" aria-current="page">2.1 Fabricación y ensamblaje</a><a href="electronica.html">3. Electrónica</a><a href="software.html">4. Programación e interfaz</a><a href="pruebas.html">5. Integración y pruebas</a><a href="conclusiones.html">6. Conclusiones</a><a href="evaluacion.html">Autoevaluación</a></nav><div class="aside-bottom">Actualizado · 3 de diciembre de 2026<br><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a></div></aside>
+<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Robot limpia playas / <strong>2.1 Fabricación y ensamblaje</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a class="parcial" href="#B09" title="Registro de fabricación por versión · Parcial">B09</a><a class="parcial" href="#B10" title="Secuencia de construcción y ensamblaje · Parcial">B10</a><a class="parcial" href="#B11" title="Evidencia de las versiones ensambladas · Parcial">B11</a></div><article><h1 id="21-fabricacion-y-ensamblaje">2.1 Fabricación y ensamblaje</h1>
+<h2 id="registro-de-fabricacion">Registro de fabricación</h2>
+<p>Las piezas propias se fabricaron por <strong>impresión 3D FDM en PLA</strong>; el chasis de orugas y las ruedas son comerciales.</p>
 <table>
 <thead>
 <tr>
-<th>Identificador</th>
 <th>Pieza</th>
-<th>Archivo disponible</th>
-<th>Material documentado</th>
-<th>Registro pendiente</th>
+<th>Archivo</th>
+<th>Proceso</th>
+<th>Material</th>
+<th>Impresora · parámetros</th>
+<th>Ajustes posteriores</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>MEC-01</td>
 <td>Carrocería</td>
-<td>STEP y STL; 190 × 200 × 120 mm</td>
-<td>PLA, según lo que reportamos sobre la estructura</td>
-<td>Debemos registrar impresora, perfil, tiempo, ajustes y foto</td>
+<td><code>Carroceria_RC_190x200x120_v1.stl</code></td>
+<td>FDM</td>
+<td>PLA blanco</td>
+<td>Por registrar</td>
+<td>Por registrar</td>
 </tr>
 <tr>
-<td>MEC-02</td>
 <td>Base hueca</td>
-<td>STEP y STL; 138 × 72 × 20 mm</td>
-<td>PLA, según lo que reportamos sobre la estructura</td>
-<td>Debemos registrar impresora, perfil, tiempo, ajustes y foto</td>
+<td><code>Base_hueca_RC_138x72x20_v1.stl</code></td>
+<td>FDM</td>
+<td>PLA</td>
+<td>Por registrar</td>
+<td>—</td>
 </tr>
 <tr>
-<td>MEC-03</td>
-<td>Rampa de seis barras</td>
-<td>STEP y STL; 35°</td>
-<td>Material individual por confirmar</td>
-<td>Perfil, orientación, refuerzos, holguras y foto</td>
+<td>Rampa</td>
+<td><code>Rampa_peine_6_barras_35grados_v1.stl</code></td>
+<td>FDM</td>
+<td>PLA negro</td>
+<td>Por registrar</td>
+<td>—</td>
 </tr>
 <tr>
-<td>MEC-04</td>
-<td>Eje recolector</td>
-<td>STEP y STL; longitud 200 mm</td>
-<td>Material individual por confirmar</td>
-<td>Perfil, apoyos, acople, fijación de cerdas y foto</td>
+<td>Eje</td>
+<td><code>Eje_recolector_200mm_v1.stl</code></td>
+<td>FDM</td>
+<td>PLA negro</td>
+<td>Por registrar</td>
+<td>Fijación de los haces de cerdas</td>
 </tr>
 </tbody>
 </table>
-<p>Consolidaremos las cantidades y los materiales finales a partir del montaje. En la <a href="assets/bom_mecanica.csv">lista de materiales mecánicos</a> identificamos las piezas, el origen de cada dato y los campos que aún desconocemos.</p>
-<h2 id="fotografias-de-las-piezas-impresas">Fotografías de las piezas impresas</h2>
+<p>Para cada pieza falta anotar: impresora, boquilla, altura de capa, relleno, temperaturas, orientación, soportes y tiempo de impresión.</p>
+<h2 id="secuencia-de-ensamblaje">Secuencia de ensamblaje</h2>
+<div class="gallery">
+<figure><img src="assets/evidencias/orugas-armado.jpg" alt="Orugas y ruedas desmontadas durante el armado"><figcaption>Figura 7. Paso 1: armado de orugas y ruedas.</figcaption></figure>
+<figure><img src="assets/evidencias/vista-inferior-chasis.jpg" alt="Vista inferior: panel de aluminio con los dos motores de tracción y la rampa"><figcaption>Figura 8. Pasos 1–2: motores de tracción en el chasis y base montada.</figcaption></figure>
+<figure><img src="assets/evidencias/montaje-compartimento.jpeg" alt="Carrocería montada sobre las orugas con el motorreductor amarillo a un lado"><figcaption>Figura 9. Paso 3: carrocería sobre el chasis; motorreductor de la escobilla.</figcaption></figure>
+<figure><img src="assets/evidencias/cableado-en-tolva.jpg" alt="Rampa instalada y cableado dentro de la tolva"><figcaption>Figura 10. Pasos 4 y 6: rampa instalada y cableado en la tolva.</figcaption></figure>
+</div>
+
+<p>Secuencia reconstruida a partir de las fotografías del armado.</p>
+<ol>
+<li><strong>Chasis.</strong> Armar las orugas con sus ruedas de conducción y tensoras; fijar los dos motorreductores de 12 V al panel de aluminio.</li>
+<li><strong>Base.</strong> Fijar la base hueca al panel de aluminio.</li>
+<li><strong>Carrocería.</strong> Montar la carrocería sobre la base y fijar el motorreductor TT en el costado.</li>
+<li><strong>Rampa.</strong> Fijar la rampa al frente de la carrocería, con la punta de las barras a ras del suelo.</li>
+<li><strong>Escobilla.</strong> Insertar el eje con los haces de cerdas, acoplar un extremo al motorreductor y apoyar el otro en la carrocería; verificar que las cerdas pasen entre las barras sin trabarse.</li>
+<li><strong>Electrónica.</strong> Instalar las placas perforadas, el XL4015, el interruptor y la batería; cablear según la <a href="electronica.html">sección 3</a> y probar cada bloque antes de cerrar.</li>
+</ol>
+<h2 id="evidencia-del-ensamble">Evidencia del ensamble</h2>
+<div class="gallery">
+<figure><img src="assets/evidencias/ensamble-en-laboratorio.jpg" alt="Robot completo con escobilla y rampa"><figcaption>Figura 11. V1 ensamblada: orugas, carrocería PLA, rampa de barras, eje con cerdas y motorreductor TT (amarillo, a la izquierda).</figcaption></figure>
+<figure><img src="assets/evidencias/prueba-recoleccion-lata.jpg" alt="Robot con lata sobre la rampa"><figcaption>Figura 12. V1 con una lata en la rampa, previa a la captura.</figcaption></figure>
+</div>
+
+<h2 id="versiones">Versiones</h2>
 <table>
 <thead>
 <tr>
-<th>Nombre para identificar la evidencia</th>
-<th>Foto necesaria</th>
-<th>Estado</th>
+<th>Versión</th>
+<th>Fecha</th>
+<th>Descripción</th>
+<th>Resultado</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>MEC-01 · Carrocería</td>
-<td>Vista exterior e interior; incluir referencia de tamaño</td>
-<td>Pendiente</td>
+<td>V0</td>
+<td>Oct. 2026</td>
+<td>Prototipo de movilidad con motores de 0.2 N·m</td>
+<td>No avanzó en arena; se cambiaron los motores</td>
 </tr>
 <tr>
-<td>MEC-02 · Base hueca</td>
-<td>Vista superior e inferior; fijaciones visibles</td>
-<td>Pendiente</td>
-</tr>
-<tr>
-<td>MEC-03 · Rampa de barras</td>
-<td>Vista general y detalle de barras y separación</td>
-<td>Pendiente</td>
-</tr>
-<tr>
-<td>MEC-04 · Eje recolector</td>
-<td>Vista completa, acople y apoyos</td>
-<td>Pendiente</td>
-</tr>
-<tr>
-<td>MEC-05 · Cerdas y eje montados</td>
-<td>Detalle de unión de cerdas, fijación y paso entre barras</td>
-<td>Pendiente</td>
-</tr>
-<tr>
-<td>MEC-06 · Chasis de orugas</td>
-<td>Panel, ruedas, orugas y unión a la estructura PLA</td>
-<td>Pendiente</td>
-</tr>
-<tr>
-<td>MEC-07 · Compartimento y sensor</td>
-<td>Dos latas colocadas y posición del sensor de color</td>
-<td>Pendiente</td>
+<td>V1</td>
+<td>Dic. 2026</td>
+<td>Chasis de orugas con motores de 12 V, carrocería PLA, rampa y escobilla</td>
+<td>Versión entregada</td>
 </tr>
 </tbody>
 </table>
-<h2 id="parametros-de-impresion-por-completar">Parámetros de impresión por completar</h2>
-<p>Para cada pieza debemos registrar la impresora, el material y su marca, el diámetro de boquilla, la altura de capa, las paredes, el relleno, las temperaturas de boquilla y cama, la orientación, los soportes, el tiempo de impresión y los ajustes posteriores. También identificaremos el STL y el perfil de laminado que usamos. No asignaremos parámetros por defecto como si fueran los de fabricación.</p>
-<h2 id="orden-de-montaje-propuesto">Orden de montaje propuesto</h2>
-<p>Usamos este orden para organizar la documentación; debemos ajustarlo al procedimiento que seguimos:</p>
-<ol>
-<li>Revisar el chasis de orugas y definir la fijación de la base impresa al panel de aluminio.</li>
-<li>Instalar base y carrocería, registrando tornillería, apoyos y accesos.</li>
-<li>Colocar la rampa de barras y comprobar despeje respecto al suelo.</li>
-<li>Instalar el eje de 200 mm, sus apoyos y el acople al motorreductor.</li>
-<li>Unir y fijar las cerdas de escoba, verificando que pasen entre las barras y empujen hacia arriba de la rampa.</li>
-<li>Comprobar el ingreso y alojamiento de dos latas; montar el sensor de color sobre el compartimento.</li>
-<li>Fijar electrónica y alimentación, documentar el cableado y probar cada subsistema.</li>
-</ol>
-<h2 id="versiones-y-correspondencia-de-archivos">Versiones y correspondencia de archivos</h2>
-<p>Para la entrega del <strong>2 de diciembre de 2026</strong> debemos presentar una versión física. No interpretamos los sufijos entre paréntesis de los archivos adjuntos como versiones físicas distintas.</p>
-<p>Seguimos usando como referencia el ensamble general que recibimos, aunque representa un eje diferente del STEP individual de 200 mm. Debemos actualizar el ensamble final para que coincida con las piezas fabricadas. Aún debemos aclarar con los docentes cómo aplicar B29, comparación de versiones, y documentar las iteraciones reales que hayamos construido.</p>
-<h2 id="planos-y-evidencias-por-completar">Planos y evidencias por completar</h2>
-<p>Todavía debemos preparar planos acotados de fabricación, fotos del proceso y del ensamblaje terminado, detalles de fijación y pruebas mecánicas. Ya tenemos los STEP y STL, pero debemos confirmar qué archivo y escala utilizamos en cada impresión.</p><section class="evidence-section"><h2 id="evidencias">Evidencias para la evaluación</h2><p>Espacios para documentar cada requisito con los archivos y resultados del robot.</p><section class="evidence-item" id="B06"><div class="evidence-heading"><span class="criterion-id">B06</span><h3>Lista de materiales mecánicos</h3><span class="pending">Completamos parcialmente nuestra BOM mecánica</span></div><p>Debemos inventariar las piezas de nuestro robot con cantidades, dimensiones, materiales, proveedor y costo cuando los conozcamos.</p><p class="available">Preparamos un inventario inicial de piezas y fuentes; aún debemos completar cantidades comerciales, materiales individuales, proveedor y costos. <a href="fabricacion.html#registro-por-pieza">Consultar documentación</a></p></section><section class="evidence-item" id="B09"><div class="evidence-heading"><span class="criterion-id">B09</span><h3>Registro de fabricación por versión</h3><span class="pending">Documentamos parcialmente nuestro proceso y material</span></div><p>Debemos registrar cada fabricación con su revisión, máquina, material, parámetros, tiempo y correcciones.</p><p class="available">Reportamos que fabricamos la estructura en PLA mediante impresión 3D; aún debemos registrar los parámetros y fotografiar cada pieza. <a href="fabricacion.html#parametros-de-impresion-por-completar">Consultar documentación</a></p></section><section class="evidence-item" id="B10"><div class="evidence-heading"><span class="criterion-id">B10</span><h3>Secuencia de construcción y ensamblaje</h3><span class="pending">Aún debemos validar este criterio</span></div><p>Debemos mostrar con fotografías o diagramas cada etapa de nuestro montaje, sus uniones y el orden de instalación.</p><p class="evidence-placeholder">Aún debemos incorporar esta evidencia.</p></section><section class="evidence-item" id="B11"><div class="evidence-heading"><span class="criterion-id">B11</span><h3>Evidencia de las versiones ensambladas</h3><span class="pending">Aún debemos incorporar fotografías físicas</span></div><p>Debemos fotografiar cada prototipo terminado, identificar su versión y señalar sus componentes.</p><p class="available">Ya incorporamos vistas CAD; aún debemos fotografiar las piezas y el robot terminado. <a href="fabricacion.html#fotografias-de-las-piezas-impresas">Consultar documentación</a></p></section></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="recoleccion.html"><small>Anterior</small><span>Sistema de recolección</span></a><a href="electronica.html"><small>Siguiente</small><span>Electrónica</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Incorporamos los resultados y las evidencias conforme avanzamos en el proyecto.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#materiales-y-fabricacion-reportados">Materiales y fabricación reportados</a><a href="#registro-por-pieza">Registro por pieza</a><a href="#fotografias-de-las-piezas-impresas">Fotografías de las piezas impresas</a><a href="#parametros-de-impresion-por-completar">Parámetros de impresión por completar</a><a href="#orden-de-montaje-propuesto">Orden de montaje propuesto</a><a href="#versiones-y-correspondencia-de-archivos">Versiones y correspondencia de archivos</a><a href="#planos-y-evidencias-por-completar">Planos y evidencias por completar</a><a href="#evidencias">Evidencias por criterio</a></nav></div></div>
-<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. recolección, electrónica, B16" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>
+<p>La comparación entre versiones está en <a href="pruebas.html#comparacion-de-versiones">Integración y pruebas</a>.</p><section class="criteria-box"><h2 id="criterios">Criterios de evaluación de esta sección</h2><table><thead><tr><th>ID</th><th>Criterio</th><th>Estado</th><th>Evidencia</th></tr></thead><tbody><tr id="B09"><td><span class="criterion-id">B09</span></td><td>Registro de fabricación por versión</td><td><span class="estado parcial">Parcial</span></td><td><a href="fabricacion.html#registro-de-fabricacion">Proceso y material por pieza.</a><br><small>Falta: Impresora, parámetros, tiempos y ajustes.</small></td></tr><tr id="B10"><td><span class="criterion-id">B10</span></td><td>Secuencia de construcción y ensamblaje</td><td><span class="estado parcial">Parcial</span></td><td><a href="fabricacion.html#secuencia-de-ensamblaje">Secuencia de montaje en seis pasos con fotografías.</a><br><small>Falta: Fotografía de cada paso.</small></td></tr><tr id="B11"><td><span class="criterion-id">B11</span></td><td>Evidencia de las versiones ensambladas</td><td><span class="estado parcial">Parcial</span></td><td><a href="fabricacion.html#evidencia-del-ensamble">Fotografías del robot ensamblado, del chasis y del mecanismo.</a><br><small>Falta: Foto final con batería y elementos señalados.</small></td></tr></tbody></table></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="mecanica.html"><small>Anterior</small><span>2. Diseño mecánico</span></a><a href="electronica.html"><small>Siguiente</small><span>3. Electrónica</span></a></nav><footer>Robot limpia playas · Emilio Acuña, Joel Riovalle y Alonso Cruz · Universidad Iberoamericana, 2026.<br>Documentación redactada con apoyo de IA para organizar el texto y generar diagramas; el contenido técnico y las evidencias son del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#registro-de-fabricacion">Registro de fabricación</a><a href="#secuencia-de-ensamblaje">Secuencia de ensamblaje</a><a href="#evidencia-del-ensamble">Evidencia del ensamble</a><a href="#versiones">Versiones</a><a href="#criterios">Criterios de evaluación</a></nav></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. TB6612FNG, escobilla, B15" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

@@ -1,56 +1,48 @@
-# Fabricación y ensamblaje
+# 2.1 Fabricación y ensamblaje
 
-## Materiales y fabricación reportados
+## Registro de fabricación
 
-Fabricamos la estructura propia del robot en **PLA mediante impresión 3D**. Incorporamos cuatro pares STEP/STL: carrocería, base hueca, rampa y eje. Por separado, la ficha del chasis comercial de orugas describe un panel de aluminio de 2 mm.
+Las piezas propias se fabricaron por **impresión 3D FDM en PLA**; el chasis de orugas y las ruedas son comerciales.
 
-Incluimos las vistas de las piezas y sus descargas en el [catálogo mecánico](mecanica.html#catalogo-de-piezas). También incorporamos fotografías de nuestro robot ensamblado y del mecanismo en el laboratorio; como no son fotografías individuales de cada pieza impresa, usamos las vistas CAD para identificar cada componente.
+| Pieza | Archivo | Proceso | Material | Impresora · parámetros | Ajustes posteriores |
+|---|---|---|---|---|---|
+| Carrocería | `Carroceria_RC_190x200x120_v1.stl` | FDM | PLA blanco | Por registrar | Por registrar |
+| Base hueca | `Base_hueca_RC_138x72x20_v1.stl` | FDM | PLA | Por registrar | — |
+| Rampa | `Rampa_peine_6_barras_35grados_v1.stl` | FDM | PLA negro | Por registrar | — |
+| Eje | `Eje_recolector_200mm_v1.stl` | FDM | PLA negro | Por registrar | Fijación de los haces de cerdas |
 
-## Registro por pieza
+Para cada pieza falta anotar: impresora, boquilla, altura de capa, relleno, temperaturas, orientación, soportes y tiempo de impresión.
 
-| Identificador | Pieza | Archivo disponible | Material documentado | Registro pendiente |
-|---|---|---|---|---|
-| MEC-01 | Carrocería | STEP y STL; 190 × 200 × 120 mm | PLA, según lo que reportamos sobre la estructura | Debemos registrar impresora, perfil, tiempo, ajustes y foto |
-| MEC-02 | Base hueca | STEP y STL; 138 × 72 × 20 mm | PLA, según lo que reportamos sobre la estructura | Debemos registrar impresora, perfil, tiempo, ajustes y foto |
-| MEC-03 | Rampa de seis barras | STEP y STL; 35° | Material individual por confirmar | Perfil, orientación, refuerzos, holguras y foto |
-| MEC-04 | Eje recolector | STEP y STL; longitud 200 mm | Material individual por confirmar | Perfil, apoyos, acople, fijación de cerdas y foto |
+## Secuencia de ensamblaje
 
-Consolidaremos las cantidades y los materiales finales a partir del montaje. En la [lista de materiales mecánicos](assets/bom_mecanica.csv) identificamos las piezas, el origen de cada dato y los campos que aún desconocemos.
+<div class="gallery">
+<figure><img src="assets/evidencias/orugas-armado.jpg" alt="Orugas y ruedas desmontadas durante el armado"><figcaption>Figura 7. Paso 1: armado de orugas y ruedas.</figcaption></figure>
+<figure><img src="assets/evidencias/vista-inferior-chasis.jpg" alt="Vista inferior: panel de aluminio con los dos motores de tracción y la rampa"><figcaption>Figura 8. Pasos 1–2: motores de tracción en el chasis y base montada.</figcaption></figure>
+<figure><img src="assets/evidencias/montaje-compartimento.jpeg" alt="Carrocería montada sobre las orugas con el motorreductor amarillo a un lado"><figcaption>Figura 9. Paso 3: carrocería sobre el chasis; motorreductor de la escobilla.</figcaption></figure>
+<figure><img src="assets/evidencias/cableado-en-tolva.jpg" alt="Rampa instalada y cableado dentro de la tolva"><figcaption>Figura 10. Pasos 4 y 6: rampa instalada y cableado en la tolva.</figcaption></figure>
+</div>
 
-## Fotografías de las piezas impresas
+Secuencia reconstruida a partir de las fotografías del armado.
 
-| Nombre para identificar la evidencia | Foto necesaria | Estado |
-|---|---|---|
-| MEC-01 · Carrocería | Vista exterior e interior; incluir referencia de tamaño | Pendiente |
-| MEC-02 · Base hueca | Vista superior e inferior; fijaciones visibles | Pendiente |
-| MEC-03 · Rampa de barras | Vista general y detalle de barras y separación | Pendiente |
-| MEC-04 · Eje recolector | Vista completa, acople y apoyos | Pendiente |
-| MEC-05 · Cerdas y eje montados | Detalle de unión de cerdas, fijación y paso entre barras | Pendiente |
-| MEC-06 · Chasis de orugas | Panel, ruedas, orugas y unión a la estructura PLA | Pendiente |
-| MEC-07 · Compartimento y sensor | Dos latas colocadas y posición del sensor de color | Pendiente |
+1. **Chasis.** Armar las orugas con sus ruedas de conducción y tensoras; fijar los dos motorreductores de 12 V al panel de aluminio.
+2. **Base.** Fijar la base hueca al panel de aluminio.
+3. **Carrocería.** Montar la carrocería sobre la base y fijar el motorreductor TT en el costado.
+4. **Rampa.** Fijar la rampa al frente de la carrocería, con la punta de las barras a ras del suelo.
+5. **Escobilla.** Insertar el eje con los haces de cerdas, acoplar un extremo al motorreductor y apoyar el otro en la carrocería; verificar que las cerdas pasen entre las barras sin trabarse.
+6. **Electrónica.** Instalar las placas perforadas, el XL4015, el interruptor y la batería; cablear según la [sección 3](electronica.html) y probar cada bloque antes de cerrar.
 
-## Parámetros de impresión por completar
+## Evidencia del ensamble
 
-Para cada pieza debemos registrar la impresora, el material y su marca, el diámetro de boquilla, la altura de capa, las paredes, el relleno, las temperaturas de boquilla y cama, la orientación, los soportes, el tiempo de impresión y los ajustes posteriores. También identificaremos el STL y el perfil de laminado que usamos. No asignaremos parámetros por defecto como si fueran los de fabricación.
+<div class="gallery">
+<figure><img src="assets/evidencias/ensamble-en-laboratorio.jpg" alt="Robot completo con escobilla y rampa"><figcaption>Figura 11. V1 ensamblada: orugas, carrocería PLA, rampa de barras, eje con cerdas y motorreductor TT (amarillo, a la izquierda).</figcaption></figure>
+<figure><img src="assets/evidencias/prueba-recoleccion-lata.jpg" alt="Robot con lata sobre la rampa"><figcaption>Figura 12. V1 con una lata en la rampa, previa a la captura.</figcaption></figure>
+</div>
 
-## Orden de montaje propuesto
+## Versiones
 
-Usamos este orden para organizar la documentación; debemos ajustarlo al procedimiento que seguimos:
+| Versión | Fecha | Descripción | Resultado |
+|---|---|---|---|
+| V0 | Oct. 2026 | Prototipo de movilidad con motores de 0.2 N·m | No avanzó en arena; se cambiaron los motores |
+| V1 | Dic. 2026 | Chasis de orugas con motores de 12 V, carrocería PLA, rampa y escobilla | Versión entregada |
 
-1. Revisar el chasis de orugas y definir la fijación de la base impresa al panel de aluminio.
-2. Instalar base y carrocería, registrando tornillería, apoyos y accesos.
-3. Colocar la rampa de barras y comprobar despeje respecto al suelo.
-4. Instalar el eje de 200 mm, sus apoyos y el acople al motorreductor.
-5. Unir y fijar las cerdas de escoba, verificando que pasen entre las barras y empujen hacia arriba de la rampa.
-6. Comprobar el ingreso y alojamiento de dos latas; montar el sensor de color sobre el compartimento.
-7. Fijar electrónica y alimentación, documentar el cableado y probar cada subsistema.
-
-## Versiones y correspondencia de archivos
-
-Para la entrega del **2 de diciembre de 2026** debemos presentar una versión física. No interpretamos los sufijos entre paréntesis de los archivos adjuntos como versiones físicas distintas.
-
-Seguimos usando como referencia el ensamble general que recibimos, aunque representa un eje diferente del STEP individual de 200 mm. Debemos actualizar el ensamble final para que coincida con las piezas fabricadas. Aún debemos aclarar con los docentes cómo aplicar B29, comparación de versiones, y documentar las iteraciones reales que hayamos construido.
-
-## Planos y evidencias por completar
-
-Todavía debemos preparar planos acotados de fabricación, fotos del proceso y del ensamblaje terminado, detalles de fijación y pruebas mecánicas. Ya tenemos los STEP y STL, pero debemos confirmar qué archivo y escala utilizamos en cada impresión.
+La comparación entre versiones está en [Integración y pruebas](pruebas.html#comparacion-de-versiones).

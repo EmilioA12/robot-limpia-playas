@@ -1,87 +1,73 @@
-# Integración y pruebas
+# 5. Integración y pruebas
 
-En el reporte de integración que recibimos el **2 de diciembre de 2026** documentamos cuatro ensayos y fotografías del prototipo. Mantenemos como no registrados los datos que no medimos y no presentamos los resultados de banco como validación en arena.
+## Integración física
 
-<div class="notice"><strong>Control de versiones:</strong> en el reporte aparecen referencias a ESP32-C3, regulador HW-064, chasis PETG y dos motorreductores en el rodillo. Esas menciones no corresponden a la configuración que confirmamos: dos SuperMini ESP32-S3, XL4015, estructura PLA y un motorreductor amarillo para el recolector. Conservamos en la tabla los resultados y las condiciones anotados, pero no usamos esas referencias antiguas para describir nuestro hardware actual.</div>
+<div class="gallery">
+<figure><img src="assets/evidencias/cableado-en-tolva.jpg" alt="Cableado instalado dentro de la tolva"><figcaption>Figura 24. Cableado de motores y sensores dentro de la tolva.</figcaption></figure>
+<figure><img src="assets/evidencias/montaje-compartimento.jpeg" alt="Carrocería sobre las orugas con cables y motorreductor de la escobilla"><figcaption>Figura 25. Carrocería montada; cables de motores hacia la tolva.</figcaption></figure>
+</div>
 
-## Resultados reportados
+El cableado de motores y sensores se concentra en la tolva (figura 24). Los cables de potencia (VBAT y retornos de motor) se tienden separados de los de señal, como indica la [sección 3](electronica.html#alimentacion).
 
-| Fecha | Prueba y condición | Resultado comunicado | Alcance y limitaciones |
-|---|---|---|---|
-| 21 oct 2026 | Prototipo inicial; desplazamiento en arena exterior | **Fallida:** no logramos avanzar. En el reporte atribuimos el resultado a motores de 0.2 N·m frente a aproximadamente 1 N·m requerido. | No registramos duración ni distancia. Conservamos los valores de par tal como los anotamos; aún debemos identificar y respaldar cómo los medimos. |
-| 1 dic 2026 | Rodillo en mesa; intento de levantar una lata | **Fallida:** nuestras cerdas no sujetaron suficientemente la lata. Reportamos que agregamos más cerdas ese día. | No registramos duración ni número de repeticiones. |
-| 1 dic 2026 | Motores de oruga en banco; mando direccional desde la aplicación | **Exitosa:** reportamos que los motores respondieron a las órdenes adelante, atrás y giro. | La prueba en banco no demuestra movilidad sobre arena. Mencionamos un video por separado que aún no hemos incorporado. |
-| 2 dic 2026 | Rodillo corregido en mesa; una lata de aluminio | **Exitosa:** reportamos que el rodillo tomó una lata y la llevó hacia la tolva. | Probamos la captura individual; aún no demostramos el ciclo completo, la clasificación ni la descarga. |
+Pendiente: fotografía final con batería, placas y drivers instalados y señalados.
 
-Reportamos una capacidad de **dos latas** en la tolva. Todavía no medimos la velocidad, la autonomía, el consumo eléctrico ni la masa de arena recolectada. Tampoco registramos un video continuo de desplazamiento, captura y almacenamiento, ni una prueba de clasificación por color. Aún no podemos comparar formalmente las versiones: construimos una sola versión completa y tratamos el ensayo inicial en arena como antecedente, no como una versión comparable.
+## Resultados de pruebas
 
-### Fotografías del reporte
+| ID | Fecha | Prueba | Condición | Resultado | Acción |
+|---|---|---|---|---|---|
+| P-01 | 21/10/2026 | Desplazamiento (V0) | Arena exterior | **Falló:** no avanzó. Par del motor 0.2 N·m frente a ≈ 1 N·m estimado como necesario | Cambio a chasis de orugas con motores de 12 V (V1) |
+| P-02 | 01/12/2026 | Captura de lata | Mesa, 1 lata | **Falló:** las cerdas no tuvieron agarre suficiente | Se añadieron más haces de cerdas |
+| P-03 | 01/12/2026 | Control de orugas desde la app | Banco | **Correcto:** adelante, atrás y giro responden | — |
+| P-04 | 02/12/2026 | Captura de lata con cerdas corregidas | Mesa, 1 lata | **Correcto:** la lata sube a la tolva | — |
 
-<figure class="cover"><img src="assets/evidencias/cableado-en-tolva.jpg" alt="Cableado instalado dentro de la tolva del prototipo" loading="lazy"><figcaption>Fotografiamos el cableado dentro de la tolva. Esta imagen documenta el montaje; no es un esquema eléctrico ni confirma los componentes que utilizamos actualmente.</figcaption></figure>
+[Descargar resultados (CSV)](assets/resultados_pruebas.csv) · [Reporte de integración (PDF)](assets/evidencias/Integracion_y_Pruebas_Robot_Limpiaplayas.pdf)
 
-<figure class="cover"><img src="assets/evidencias/prueba-control-orugas.jpg" alt="Fotograma de una prueba de control de las orugas mediante teléfono" loading="lazy"><figcaption>Incluimos este fotograma del control direccional en banco. Mencionamos el video original como archivo separado, pero aún no lo incorporamos al sitio.</figcaption></figure>
+<div class="gallery">
+<figure><img src="assets/evidencias/prueba-control-orugas.jpg" alt="Control de las orugas desde la app del teléfono en banco"><figcaption>Figura 26. P-03: control de orugas desde el teléfono.</figcaption></figure>
+<figure><img src="assets/evidencias/prueba-recoleccion-lata.jpg" alt="Lata sobre la rampa durante la prueba de captura"><figcaption>Figura 27. P-04: captura de lata.</figcaption></figure>
+</div>
 
-[Consultar el reporte completo de integración y pruebas que preparamos](assets/evidencias/Integracion_y_Pruebas_Robot_Limpiaplayas.pdf).
+## Integración electrónica y software
 
-## Plan de validación pendiente
+| Orden | Entrada | Salida eléctrica | Acción esperada | Estado |
+|---|---|---|---|---|
+| `F` / `B` | App → BLE → A | AIN/BIN y PWM en TB1 | Avance / retroceso | Verificado en banco (P-03) |
+| `L` / `R` | App → BLE → A | Canales en sentidos opuestos | Giro sobre su eje | Verificado en banco (P-03) |
+| `C` / `c` | App → A → UART → B | STBY de TB2 | Escobilla gira / se detiene | Pendiente |
+| Objeto frente al IR | E18 → divisor → B | Mensaje `IR:1` | Aviso en la app | Pendiente |
+| Lata en la tolva | TCS230 → Q1 → B | Mensaje `COL:N` / `COL:A` | Tipo en la app | Pendiente |
+| Desconexión BLE | Evento BLE en A | STBY bajo en TB1 y TB2 | Paro total | Pendiente |
 
-Proponemos los siguientes protocolos para completar la evaluación. Antes de probar, fijaremos los requisitos y criterios de aceptación; registraremos tanto los éxitos como las fallas.
+## Modos de operación
 
-## Plan de validación
+El robot tiene un único modo de control, **teleoperado por BLE**, con tres funciones que se activan desde la app:
 
-| ID | Objetivo | Procedimiento propuesto | Datos mínimos |
-|---|---|---|---|
-| P01 | Movilidad en arena | Recorrer distancia marcada sobre la superficie acordada | Distancia, tiempo, masa, condición de arena, atascos |
-| P02 | Recolección | Distribuir una cantidad conocida de residuos y ejecutar un recorrido | Tipo, tamaño, colocados, recogidos, pérdidas, arena arrastrada |
-| P03 | Retención | Recorrer y girar después de recoger residuos | Contenido inicial y final, derrames |
-| P04 | Energía y duración | Operar con carga representativa y registrar variables | Tensión, corriente, tiempo, temperatura si se mide |
-| P05 | Paro | Activar el paro durante las acciones definidas | Estado inicial, tiempo/distancia de detención, evidencia |
-| P06 | Modos e integración | Ejecutar el modo remoto por Bluetooth y una secuencia completa | Configuración, entradas, acciones, resultado y versión |
-
-## Métricas propuestas
-
-- Eficiencia de recolección por cantidad = 100 × residuos recuperados / residuos colocados. No calcular si no se colocaron residuos.
-- Velocidad media = distancia recorrida / tiempo. Registrar cómo se mide la distancia.
-- Retención = 100 × residuos conservados / residuos cargados inicialmente.
-- Arena arrastrada: registrar masa separada de arena y de residuos, si se dispone de medios para medirlas.
-
-Identificaremos las diferencias entre ensayos con residuos o superficies distintas. Definiremos las repeticiones y reportaremos la dispersión cuando tengamos varias mediciones.
-
-## Evidencia e integración
-
-Para B25, fotografiamos las fijaciones, el cableado y la alimentación de nuestro robot. Para B26, vinculamos las entradas y salidas con acciones observables. Para B27, debemos demostrar cada modo exigido. Para B28, registraremos una secuencia completa de desplazamiento, captura y retención conforme al alcance aprobado.
-
-Usaremos el [formato de registro de prueba](assets/registro_prueba.md) y la [tabla de resultados](assets/resultados_pruebas.csv). Enlazaremos cada resultado con un archivo real o un video accesible, su fecha y operador, y la revisión del robot y del firmware.
-
-## Comparación de versiones — B29
-
-| Variable común | Versión física 1 | Versión física 2 u otra requerida |
+| Función | Acceso | Evidencia |
 |---|---|---|
-| Identificador y materiales | Pendiente | Pendiente |
-| Tiempo y dificultad de fabricación | Pendiente | Pendiente |
-| Ensamblaje y ajustes | Pendiente | Pendiente |
-| Masa y dimensiones | Pendiente | Pendiente |
-| Recolección, movilidad y consumo | Pendiente | Pendiente |
+| Conducción (5 movimientos, 9 velocidades) | Flechas y botones 1–9 | Video `v01_orugas_app_control.mp4` (banco); falta enlazarlo |
+| Recolección (escobilla) | Botones `C` / `c` | Pendiente |
+| Paro total | Botón `X` o desconexión | Pendiente |
 
-Confirmamos que debemos presentar una versión física. La rúbrica incluye B29, comparación de versiones: documentaremos las iteraciones reales que hayamos construido y aclararemos con los docentes cómo aplicar el criterio; no inventaremos otra versión.
+## Prueba funcional completa
 
-## Ensayos derivados del alcance y del reglamento
+Protocolo: en una superficie de arena de 2 × 1 m, colocar dos latas (una de cada tipo) a 1 m del robot. Con un solo video continuo: conducir hasta la primera lata, encender la escobilla, capturarla, leer su color en la app; repetir con la segunda y recorrer 1 m con giros. Registrar tiempo total, latas capturadas, latas retenidas, clasificación mostrada y atascos.
 
-Proponemos los siguientes ensayos para complementar P01–P06. Son un plan; todavía no los hemos realizado.
-
-| ID | Función | Datos a registrar |
+| Métrica | Fórmula | Resultado |
 |---|---|---|
-| P07 | Detección y evasión de objetos | Distancia, iluminación, señal infrarroja, intervención del operador o del programa y contacto con obstáculo |
-| P08 | Clasificación | Tipo de lata, orientación, iluminación, clase detectada y aciertos; TCS230 reportado sobre el compartimento |
-| P09 | Descarga | Tipo de lata, depósito de destino, mecanismo empleado y permanencia tras la entrega |
-| P10 | Borde del escenario | Detección de la transición arena/lona y respuesta; hardware pendiente |
+| Eficiencia de captura | latas en tolva / latas colocadas | Pendiente |
+| Retención | latas al final / latas capturadas | Pendiente |
+| Acierto de color | lecturas correctas / lecturas | Pendiente |
+| Velocidad media en arena | distancia / tiempo | Pendiente |
 
-Tomaremos como referencia TMR 30 s de actividad sin atascarse, rondas de hasta 5 min, latas vacías de 355 ml y arena irregular. Debemos comprobar en el prototipo físico completo las dimensiones máximas iniciales de 50 × 50 × 50 cm. Registraremos qué condiciones de competencia reproducimos realmente.
+## Comparación de versiones
 
-## Validación del recolector de barras y cerdas
+| Criterio | V0 · prototipo de movilidad | V1 · versión entregada |
+|---|---|---|
+| Estructura | Chasis preliminar | Chasis de orugas de aluminio + piezas PLA |
+| Motores de tracción | 0.2 N·m | 12 V, 170–350 rpm |
+| Recolección | No incluida | Rampa de 6 barras + escobilla |
+| Electrónica | Protoboard | Placas perforadas, ESP32-S3 |
+| Movilidad en arena | No avanzó (P-01) | Pendiente de medir |
+| Captura de lata | — | 1/1 en mesa (P-04) |
 
-- Probaremos el mecanismo frente a irregularidades y montículos; registraremos la acumulación de arena, la flexión de las barras, los atascos y el levantamiento del frente. Aún no hemos medido la reducción de resistencia que buscamos con este diseño.
-- Verificaremos el giro de las cerdas hacia arriba de la rampa, su paso entre las barras y las holguras durante todo el recorrido.
-- Ensayaremos una lata y luego dos latas ajustadas; registraremos su ingreso, retención y acceso para la descarga.
-- Probaremos la detección de color con diferentes orientaciones, condiciones de iluminación y posible oclusión entre dos latas.
-- Mediremos la estructura terminada y comprobaremos si el eje físico de 200 mm corresponde a su archivo individual; también resolveremos su diferencia con el ensamble de referencia.
+La V1 corrige la falta de par de la V0. La comparación quedará completa al medir la V1 en la misma arena que la V0.

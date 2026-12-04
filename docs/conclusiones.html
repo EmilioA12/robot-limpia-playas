@@ -1,29 +1,152 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del robot limpia playas: diseño mecánico, electrónica, programación, integración y evidencias de evaluación."><meta name="theme-color" content="#175b59"><title>Conclusiones · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html" aria-current="page">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 2 diciembre 2026</div></aside>
-<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Conclusiones</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a href="#B30">B30</a><a href="#B31">B31</a></div><article><h1 id="conclusiones-tecnicas">Conclusiones técnicas</h1>
-<h2 id="estado-de-esta-entrega">Estado de esta entrega</h2>
-<p>Contamos con un ensamble CAD que representa nuestra estructura, la movilidad por orugas y el mecanismo de recolección. Documentamos a nuestro equipo, los bocetos, las alternativas, el mando Bluetooth, el recolector de barras y cerdas, y los requisitos TMR. Incorporamos cuatro pares STEP/STL cuyas dimensiones verificamos. Reportamos que fabricamos la estructura en PLA, que el compartimento admite dos latas ajustadas y que colocamos el sensor de color encima. Con esta información podemos continuar la integración, pero todavía no podemos concluir que el robot recoja residuos o funcione en arena.</p>
-<h2 id="analisis-a-completar-al-terminar-pruebas">Análisis a completar al terminar pruebas</h2>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Robot limpia playas teleoperado: diseño mecánico, electrónica, programación, integración y pruebas. Integración Mecatrónica, Universidad Iberoamericana."><meta name="theme-color" content="#175b59"><title>6. Conclusiones · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica · 2026</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">1. Concepto y arquitectura</a><a href="mecanica.html">2. Diseño mecánico</a><a href="fabricacion.html">2.1 Fabricación y ensamblaje</a><a href="electronica.html">3. Electrónica</a><a href="software.html">4. Programación e interfaz</a><a href="pruebas.html">5. Integración y pruebas</a><a href="conclusiones.html" aria-current="page">6. Conclusiones</a><a href="evaluacion.html">Autoevaluación</a></nav><div class="aside-bottom">Actualizado · 3 de diciembre de 2026<br><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a></div></aside>
+<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Robot limpia playas / <strong>6. Conclusiones</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a class="parcial" href="#B30" title="Conclusiones técnicas · Parcial">B30</a><a class="parcial" href="#B31" title="Evidencias coherentes con la entrega · Parcial">B31</a></div><article><h1 id="6-conclusiones">6. Conclusiones</h1>
+<h2 id="cumplimiento-de-requisitos">Cumplimiento de requisitos</h2>
 <table>
 <thead>
 <tr>
+<th>ID</th>
 <th>Requisito</th>
-<th>Evidencia y resultado</th>
-<th>Cumplimiento</th>
-<th>Limitación o mejora</th>
+<th>Evidencia</th>
+<th>Estado</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>R01–R12</td>
-<td>Pendientes de ejecución</td>
-<td>No evaluado</td>
+<td>R01</td>
+<td>Avanzar sobre arena</td>
+<td>P-01 (V0 falló); V1 sin probar en arena</td>
 <td>Pendiente</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>Levantar una lata</td>
+<td>P-04</td>
+<td>Cumplido en mesa</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>Almacenar dos latas</td>
+<td>Capacidad de la tolva</td>
+<td>Cumplido</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>Detectar objetos al frente</td>
+<td>Hardware y firmware listos; E-06</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>Clasificar por color</td>
+<td>Hardware y firmware listos; E-07</td>
+<td>Pendiente de calibrar</td>
+</tr>
+<tr>
+<td>R06</td>
+<td>Operar por BLE con paro</td>
+<td>P-03</td>
+<td>Parcial</td>
+</tr>
+<tr>
+<td>R07</td>
+<td>Autonomía ≥ 5 min</td>
+<td>Estimación ≈ 1.3 h</td>
+<td>Pendiente de medir</td>
+</tr>
+<tr>
+<td>R08</td>
+<td>Caber en 50 cm</td>
+<td>CAD 28 × 23 × 19 cm</td>
+<td>Cumplido</td>
 </tr>
 </tbody>
 </table>
-<p>En nuestras conclusiones finales explicaremos los problemas que observemos, sus causas cuando las conozcamos, los cambios que realicemos y la comparación antes/después. Separaremos lo medido de lo estimado y no generalizaremos un ensayo de laboratorio a cualquier playa.</p>
-<h2 id="cierre-de-entrega-b31">Cierre de entrega — B31</h2>
-<p>Debemos verificar que nuestras fotos, videos, planos, CAD, tarjeta y código correspondan a la misma versión física; comprobar los enlaces y las descargas; registrar la revisión final; actualizar la BOM y los resultados; y revisar nuestra autoevaluación. También debemos asegurar que quien nos evalúe pueda acceder a la página publicada.</p><section class="evidence-section"><h2 id="evidencias">Evidencias para la evaluación</h2><p>Espacios para documentar cada requisito con los archivos y resultados del robot.</p><section class="evidence-item" id="B30"><div class="evidence-heading"><span class="criterion-id">B30</span><h3>Conclusiones técnicas</h3><span class="pending">Aún debemos validar este criterio</span></div><p>Debemos redactar nuestras conclusiones con base en los ensayos: metas alcanzadas, problemas, cambios y limitaciones.</p><p class="evidence-placeholder">Aún debemos incorporar esta evidencia.</p></section><section class="evidence-item" id="B31"><div class="evidence-heading"><span class="criterion-id">B31</span><h3>Evidencias y archivos coherentes con la entrega</h3><span class="pending">Aún debemos validar este criterio</span></div><p>Debemos preparar un índice final que relacione nuestras fotografías, videos, resultados, CAD, electrónica y firmware con la versión que entreguemos.</p><p class="evidence-placeholder">Aún debemos incorporar esta evidencia.</p></section></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="pruebas.html"><small>Anterior</small><span>Integración y pruebas</span></a><a href="evaluacion.html"><small>Siguiente</small><span>Matriz de evaluación</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Incorporamos los resultados y las evidencias conforme avanzamos en el proyecto.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#estado-de-esta-entrega">Estado de esta entrega</a><a href="#analisis-a-completar-al-terminar-pruebas">Análisis a completar al terminar pruebas</a><a href="#cierre-de-entrega-b31">Cierre de entrega — B31</a><a href="#evidencias">Evidencias por criterio</a></nav></div></div>
-<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. recolección, electrónica, B16" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>
+<h2 id="conclusiones">Conclusiones</h2>
+<ol>
+<li><strong>Movilidad.</strong> La prueba de la V0 mostró que el par era el factor limitante en arena (0.2 N·m frente a ≈ 1 N·m). La V1 usa un chasis de orugas con motores de 12 V, que reparte la carga y aumenta la tracción; su desempeño en arena aún debe medirse.</li>
+<li><strong>Recolección.</strong> La combinación de rampa de barras y escobilla levanta una lata con un solo actuador encendido/apagado. El agarre depende de la densidad de cerdas: con pocas cerdas la captura falló y con más haces funcionó. La separación de 25 mm entre barras deja pasar arena y cerdas sin que la lata (≈ 66 mm) se caiga.</li>
+<li><strong>Electrónica.</strong> Repartir el control en dos ESP32-S3 separa la tracción (con BLE) de los sensores y la escobilla, y deja pines libres para añadir autonomía. Los adaptadores de nivel protegen las entradas de 3.3 V frente a sensores de 5 V.</li>
+<li><strong>Documentación.</strong> El cambio de ESP32-C3 a ESP32-S3 obligó a reasignar pines; centralizarlos en un CSV del que se generan los diagramas evita incoherencias entre el robot, el código y el reporte.</li>
+</ol>
+<h2 id="limitaciones-y-trabajo-futuro">Limitaciones y trabajo futuro</h2>
+<ul>
+<li>El robot no es autónomo; para competir en el TMR falta la lógica de navegación, la detección del borde arena/lona y un mecanismo de descarga hacia los depósitos.</li>
+<li>La clasificación por color mira la lata desde arriba, mientras la franja amarilla está en el 25 % inferior; según la orientación de la lata puede no ser visible.</li>
+<li>Si el motorreductor amarillo fuera la versión común de 3–6 V, alimentado con VBAT trabajaría sobrevoltado; en ese caso conviene conectar PWMA de TB2 a un GPIO y limitar el ciclo útil al 50 %.</li>
+<li>Faltan fusible en VBAT y monitoreo de voltaje de la batería.</li>
+<li>Las PCB diseñadas deben adaptarse a la ESP32-S3 antes de fabricarse.</li>
+</ul>
+<h2 id="indice-de-evidencias">Índice de evidencias</h2>
+<table>
+<thead>
+<tr>
+<th>Evidencia</th>
+<th>Archivo</th>
+<th>Criterios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bocetos</td>
+<td><a href="assets/bocetos-originales.jpg">bocetos-originales.jpg</a></td>
+<td>B02</td>
+</tr>
+<tr>
+<td>CAD de piezas (STEP/STL)</td>
+<td><a href="mecanica.html#piezas-disenadas">Diseño mecánico</a></td>
+<td>B05, B07</td>
+</tr>
+<tr>
+<td>Ensamble CAD</td>
+<td><a href="assets/Robot_recolector_ensamble_v1.step">Robot_recolector_ensamble_v1.step</a></td>
+<td>B05, B07</td>
+</tr>
+<tr>
+<td>BOM mecánica y electrónica</td>
+<td><a href="assets/bom_mecanica.csv">bom_mecanica.csv</a> · <a href="assets/bom_electronica.csv">bom_electronica.csv</a></td>
+<td>B06, B14</td>
+</tr>
+<tr>
+<td>Fotografías de armado</td>
+<td><a href="fabricacion.html#evidencia-del-ensamble">Fabricación</a></td>
+<td>B10, B11</td>
+</tr>
+<tr>
+<td>Diagramas eléctricos</td>
+<td><a href="electronica.html">Electrónica</a> · <a href="assets/conexiones.csv">conexiones.csv</a></td>
+<td>B13, B15</td>
+</tr>
+<tr>
+<td>Proyectos KiCad</td>
+<td><a href="assets/electronica/Traccion_C3_V8.zip">Tracción</a> · <a href="assets/electronica/Recoleccion_C3_V8.zip">Recolección</a></td>
+<td>B16</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td><a href="assets/firmware/firmware-limpia-playas.zip">firmware-limpia-playas.zip</a></td>
+<td>B19–B24</td>
+</tr>
+<tr>
+<td>Reporte de integración</td>
+<td><a href="assets/evidencias/Integracion_y_Pruebas_Robot_Limpiaplayas.pdf">PDF</a></td>
+<td>B12, B25–B29</td>
+</tr>
+<tr>
+<td>Resultados de pruebas</td>
+<td><a href="assets/resultados_pruebas.csv">resultados_pruebas.csv</a></td>
+<td>B12, B26–B28</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pendientes-para-la-entrega-final">Pendientes para la entrega final</h2>
+<ul>
+<li>[ ] Cargar y probar el firmware en el robot (E-01 a E-08).</li>
+<li>[ ] Prueba de movilidad en arena y prueba funcional completa en video.</li>
+<li>[ ] Capturas de la app configurada.</li>
+<li>[ ] Planos acotados en PDF y parámetros de impresión.</li>
+<li>[ ] Foto final de la integración con batería y elementos señalados.</li>
+<li>[ ] Enlazar los videos (<code>v01_orugas_app_control.mp4</code>, <code>v02_prueba_arena_fallida.mov</code>).</li>
+</ul><section class="criteria-box"><h2 id="criterios">Criterios de evaluación de esta sección</h2><table><thead><tr><th>ID</th><th>Criterio</th><th>Estado</th><th>Evidencia</th></tr></thead><tbody><tr id="B30"><td><span class="criterion-id">B30</span></td><td>Conclusiones técnicas</td><td><span class="estado parcial">Parcial</span></td><td><a href="conclusiones.html#conclusiones">Conclusiones con requisitos, problemas y limitaciones.</a><br><small>Falta: Actualizar con las pruebas finales.</small></td></tr><tr id="B31"><td><span class="criterion-id">B31</span></td><td>Evidencias coherentes con la entrega</td><td><span class="estado parcial">Parcial</span></td><td><a href="conclusiones.html#indice-de-evidencias">Índice de evidencias y archivos.</a><br><small>Falta: Videos y fotos de la versión final.</small></td></tr></tbody></table></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="pruebas.html"><small>Anterior</small><span>5. Integración y pruebas</span></a><a href="evaluacion.html"><small>Siguiente</small><span>Autoevaluación</span></a></nav><footer>Robot limpia playas · Emilio Acuña, Joel Riovalle y Alonso Cruz · Universidad Iberoamericana, 2026.<br>Documentación redactada con apoyo de IA para organizar el texto y generar diagramas; el contenido técnico y las evidencias son del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#cumplimiento-de-requisitos">Cumplimiento de requisitos</a><a href="#conclusiones">Conclusiones</a><a href="#limitaciones-y-trabajo-futuro">Limitaciones y trabajo futuro</a><a href="#indice-de-evidencias">Índice de evidencias</a><a href="#pendientes-para-la-entrega-final">Pendientes para la entrega final</a><a href="#criterios">Criterios de evaluación</a></nav></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. TB6612FNG, escobilla, B15" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

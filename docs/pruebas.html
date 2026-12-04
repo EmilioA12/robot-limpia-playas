@@ -1,194 +1,226 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del robot limpia playas: diseño mecánico, electrónica, programación, integración y evidencias de evaluación."><meta name="theme-color" content="#175b59"><title>Integración y pruebas · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html" aria-current="page">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 2 diciembre 2026</div></aside>
-<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Integración y pruebas</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a href="#B12">B12</a><a href="#B25">B25</a><a href="#B26">B26</a><a href="#B27">B27</a><a href="#B28">B28</a><a href="#B29">B29</a></div><article><h1 id="integracion-y-pruebas">Integración y pruebas</h1>
-<p>En el reporte de integración que recibimos el <strong>2 de diciembre de 2026</strong> documentamos cuatro ensayos y fotografías del prototipo. Mantenemos como no registrados los datos que no medimos y no presentamos los resultados de banco como validación en arena.</p>
-<div class="notice"><strong>Control de versiones:</strong> en el reporte aparecen referencias a ESP32-C3, regulador HW-064, chasis PETG y dos motorreductores en el rodillo. Esas menciones no corresponden a la configuración que confirmamos: dos SuperMini ESP32-S3, XL4015, estructura PLA y un motorreductor amarillo para el recolector. Conservamos en la tabla los resultados y las condiciones anotados, pero no usamos esas referencias antiguas para describir nuestro hardware actual.</div>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Robot limpia playas teleoperado: diseño mecánico, electrónica, programación, integración y pruebas. Integración Mecatrónica, Universidad Iberoamericana."><meta name="theme-color" content="#175b59"><title>5. Integración y pruebas · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica · 2026</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">1. Concepto y arquitectura</a><a href="mecanica.html">2. Diseño mecánico</a><a href="fabricacion.html">2.1 Fabricación y ensamblaje</a><a href="electronica.html">3. Electrónica</a><a href="software.html">4. Programación e interfaz</a><a href="pruebas.html" aria-current="page">5. Integración y pruebas</a><a href="conclusiones.html">6. Conclusiones</a><a href="evaluacion.html">Autoevaluación</a></nav><div class="aside-bottom">Actualizado · 3 de diciembre de 2026<br><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a></div></aside>
+<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Robot limpia playas / <strong>5. Integración y pruebas</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a class="parcial" href="#B12" title="Pruebas mecánicas · Parcial">B12</a><a class="parcial" href="#B25" title="Integración física de subsistemas · Parcial">B25</a><a class="parcial" href="#B26" title="Integración entre electrónica y software · Parcial">B26</a><a class="parcial" href="#B27" title="Pruebas de los modos de operación · Parcial">B27</a><a class="pendiente" href="#B28" title="Prueba funcional completa · Pendiente">B28</a><a class="parcial" href="#B29" title="Comparación de las versiones fabricadas · Parcial">B29</a></div><article><h1 id="5-integracion-y-pruebas">5. Integración y pruebas</h1>
+<h2 id="integracion-fisica">Integración física</h2>
+<div class="gallery">
+<figure><img src="assets/evidencias/cableado-en-tolva.jpg" alt="Cableado instalado dentro de la tolva"><figcaption>Figura 24. Cableado de motores y sensores dentro de la tolva.</figcaption></figure>
+<figure><img src="assets/evidencias/montaje-compartimento.jpeg" alt="Carrocería sobre las orugas con cables y motorreductor de la escobilla"><figcaption>Figura 25. Carrocería montada; cables de motores hacia la tolva.</figcaption></figure>
+</div>
 
-<h2 id="resultados-reportados">Resultados reportados</h2>
+<p>El cableado de motores y sensores se concentra en la tolva (figura 24). Los cables de potencia (VBAT y retornos de motor) se tienden separados de los de señal, como indica la <a href="electronica.html#alimentacion">sección 3</a>.</p>
+<p>Pendiente: fotografía final con batería, placas y drivers instalados y señalados.</p>
+<h2 id="resultados-de-pruebas">Resultados de pruebas</h2>
 <table>
 <thead>
 <tr>
+<th>ID</th>
 <th>Fecha</th>
-<th>Prueba y condición</th>
-<th>Resultado comunicado</th>
-<th>Alcance y limitaciones</th>
+<th>Prueba</th>
+<th>Condición</th>
+<th>Resultado</th>
+<th>Acción</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>21 oct 2026</td>
-<td>Prototipo inicial; desplazamiento en arena exterior</td>
-<td><strong>Fallida:</strong> no logramos avanzar. En el reporte atribuimos el resultado a motores de 0.2 N·m frente a aproximadamente 1 N·m requerido.</td>
-<td>No registramos duración ni distancia. Conservamos los valores de par tal como los anotamos; aún debemos identificar y respaldar cómo los medimos.</td>
+<td>P-01</td>
+<td>21/10/2026</td>
+<td>Desplazamiento (V0)</td>
+<td>Arena exterior</td>
+<td><strong>Falló:</strong> no avanzó. Par del motor 0.2 N·m frente a ≈ 1 N·m estimado como necesario</td>
+<td>Cambio a chasis de orugas con motores de 12 V (V1)</td>
 </tr>
 <tr>
-<td>1 dic 2026</td>
-<td>Rodillo en mesa; intento de levantar una lata</td>
-<td><strong>Fallida:</strong> nuestras cerdas no sujetaron suficientemente la lata. Reportamos que agregamos más cerdas ese día.</td>
-<td>No registramos duración ni número de repeticiones.</td>
+<td>P-02</td>
+<td>01/12/2026</td>
+<td>Captura de lata</td>
+<td>Mesa, 1 lata</td>
+<td><strong>Falló:</strong> las cerdas no tuvieron agarre suficiente</td>
+<td>Se añadieron más haces de cerdas</td>
 </tr>
 <tr>
-<td>1 dic 2026</td>
-<td>Motores de oruga en banco; mando direccional desde la aplicación</td>
-<td><strong>Exitosa:</strong> reportamos que los motores respondieron a las órdenes adelante, atrás y giro.</td>
-<td>La prueba en banco no demuestra movilidad sobre arena. Mencionamos un video por separado que aún no hemos incorporado.</td>
+<td>P-03</td>
+<td>01/12/2026</td>
+<td>Control de orugas desde la app</td>
+<td>Banco</td>
+<td><strong>Correcto:</strong> adelante, atrás y giro responden</td>
+<td>—</td>
 </tr>
 <tr>
-<td>2 dic 2026</td>
-<td>Rodillo corregido en mesa; una lata de aluminio</td>
-<td><strong>Exitosa:</strong> reportamos que el rodillo tomó una lata y la llevó hacia la tolva.</td>
-<td>Probamos la captura individual; aún no demostramos el ciclo completo, la clasificación ni la descarga.</td>
+<td>P-04</td>
+<td>02/12/2026</td>
+<td>Captura de lata con cerdas corregidas</td>
+<td>Mesa, 1 lata</td>
+<td><strong>Correcto:</strong> la lata sube a la tolva</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
-<p>Reportamos una capacidad de <strong>dos latas</strong> en la tolva. Todavía no medimos la velocidad, la autonomía, el consumo eléctrico ni la masa de arena recolectada. Tampoco registramos un video continuo de desplazamiento, captura y almacenamiento, ni una prueba de clasificación por color. Aún no podemos comparar formalmente las versiones: construimos una sola versión completa y tratamos el ensayo inicial en arena como antecedente, no como una versión comparable.</p>
-<h3 id="fotografias-del-reporte">Fotografías del reporte</h3>
-<figure class="cover"><img src="assets/evidencias/cableado-en-tolva.jpg" alt="Cableado instalado dentro de la tolva del prototipo" loading="lazy"><figcaption>Fotografiamos el cableado dentro de la tolva. Esta imagen documenta el montaje; no es un esquema eléctrico ni confirma los componentes que utilizamos actualmente.</figcaption></figure>
+<p><a href="assets/resultados_pruebas.csv">Descargar resultados (CSV)</a> · <a href="assets/evidencias/Integracion_y_Pruebas_Robot_Limpiaplayas.pdf">Reporte de integración (PDF)</a></p>
+<div class="gallery">
+<figure><img src="assets/evidencias/prueba-control-orugas.jpg" alt="Control de las orugas desde la app del teléfono en banco"><figcaption>Figura 26. P-03: control de orugas desde el teléfono.</figcaption></figure>
+<figure><img src="assets/evidencias/prueba-recoleccion-lata.jpg" alt="Lata sobre la rampa durante la prueba de captura"><figcaption>Figura 27. P-04: captura de lata.</figcaption></figure>
+</div>
 
-<figure class="cover"><img src="assets/evidencias/prueba-control-orugas.jpg" alt="Fotograma de una prueba de control de las orugas mediante teléfono" loading="lazy"><figcaption>Incluimos este fotograma del control direccional en banco. Mencionamos el video original como archivo separado, pero aún no lo incorporamos al sitio.</figcaption></figure>
-
-<p><a href="assets/evidencias/Integracion_y_Pruebas_Robot_Limpiaplayas.pdf">Consultar el reporte completo de integración y pruebas que preparamos</a>.</p>
-<h2 id="plan-de-validacion-pendiente">Plan de validación pendiente</h2>
-<p>Proponemos los siguientes protocolos para completar la evaluación. Antes de probar, fijaremos los requisitos y criterios de aceptación; registraremos tanto los éxitos como las fallas.</p>
-<h2 id="plan-de-validacion">Plan de validación</h2>
+<h2 id="integracion-electronica-y-software">Integración electrónica y software</h2>
 <table>
 <thead>
 <tr>
-<th>ID</th>
-<th>Objetivo</th>
-<th>Procedimiento propuesto</th>
-<th>Datos mínimos</th>
+<th>Orden</th>
+<th>Entrada</th>
+<th>Salida eléctrica</th>
+<th>Acción esperada</th>
+<th>Estado</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>P01</td>
-<td>Movilidad en arena</td>
-<td>Recorrer distancia marcada sobre la superficie acordada</td>
-<td>Distancia, tiempo, masa, condición de arena, atascos</td>
+<td><code>F</code> / <code>B</code></td>
+<td>App → BLE → A</td>
+<td>AIN/BIN y PWM en TB1</td>
+<td>Avance / retroceso</td>
+<td>Verificado en banco (P-03)</td>
 </tr>
 <tr>
-<td>P02</td>
-<td>Recolección</td>
-<td>Distribuir una cantidad conocida de residuos y ejecutar un recorrido</td>
-<td>Tipo, tamaño, colocados, recogidos, pérdidas, arena arrastrada</td>
+<td><code>L</code> / <code>R</code></td>
+<td>App → BLE → A</td>
+<td>Canales en sentidos opuestos</td>
+<td>Giro sobre su eje</td>
+<td>Verificado en banco (P-03)</td>
 </tr>
 <tr>
-<td>P03</td>
-<td>Retención</td>
-<td>Recorrer y girar después de recoger residuos</td>
-<td>Contenido inicial y final, derrames</td>
-</tr>
-<tr>
-<td>P04</td>
-<td>Energía y duración</td>
-<td>Operar con carga representativa y registrar variables</td>
-<td>Tensión, corriente, tiempo, temperatura si se mide</td>
-</tr>
-<tr>
-<td>P05</td>
-<td>Paro</td>
-<td>Activar el paro durante las acciones definidas</td>
-<td>Estado inicial, tiempo/distancia de detención, evidencia</td>
-</tr>
-<tr>
-<td>P06</td>
-<td>Modos e integración</td>
-<td>Ejecutar el modo remoto por Bluetooth y una secuencia completa</td>
-<td>Configuración, entradas, acciones, resultado y versión</td>
-</tr>
-</tbody>
-</table>
-<h2 id="metricas-propuestas">Métricas propuestas</h2>
-<ul>
-<li>Eficiencia de recolección por cantidad = 100 × residuos recuperados / residuos colocados. No calcular si no se colocaron residuos.</li>
-<li>Velocidad media = distancia recorrida / tiempo. Registrar cómo se mide la distancia.</li>
-<li>Retención = 100 × residuos conservados / residuos cargados inicialmente.</li>
-<li>Arena arrastrada: registrar masa separada de arena y de residuos, si se dispone de medios para medirlas.</li>
-</ul>
-<p>Identificaremos las diferencias entre ensayos con residuos o superficies distintas. Definiremos las repeticiones y reportaremos la dispersión cuando tengamos varias mediciones.</p>
-<h2 id="evidencia-e-integracion">Evidencia e integración</h2>
-<p>Para B25, fotografiamos las fijaciones, el cableado y la alimentación de nuestro robot. Para B26, vinculamos las entradas y salidas con acciones observables. Para B27, debemos demostrar cada modo exigido. Para B28, registraremos una secuencia completa de desplazamiento, captura y retención conforme al alcance aprobado.</p>
-<p>Usaremos el <a href="assets/registro_prueba.md">formato de registro de prueba</a> y la <a href="assets/resultados_pruebas.csv">tabla de resultados</a>. Enlazaremos cada resultado con un archivo real o un video accesible, su fecha y operador, y la revisión del robot y del firmware.</p>
-<h2 id="comparacion-de-versiones-b29">Comparación de versiones — B29</h2>
-<table>
-<thead>
-<tr>
-<th>Variable común</th>
-<th>Versión física 1</th>
-<th>Versión física 2 u otra requerida</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Identificador y materiales</td>
-<td>Pendiente</td>
+<td><code>C</code> / <code>c</code></td>
+<td>App → A → UART → B</td>
+<td>STBY de TB2</td>
+<td>Escobilla gira / se detiene</td>
 <td>Pendiente</td>
 </tr>
 <tr>
-<td>Tiempo y dificultad de fabricación</td>
-<td>Pendiente</td>
-<td>Pendiente</td>
-</tr>
-<tr>
-<td>Ensamblaje y ajustes</td>
-<td>Pendiente</td>
+<td>Objeto frente al IR</td>
+<td>E18 → divisor → B</td>
+<td>Mensaje <code>IR:1</code></td>
+<td>Aviso en la app</td>
 <td>Pendiente</td>
 </tr>
 <tr>
-<td>Masa y dimensiones</td>
-<td>Pendiente</td>
+<td>Lata en la tolva</td>
+<td>TCS230 → Q1 → B</td>
+<td>Mensaje <code>COL:N</code> / <code>COL:A</code></td>
+<td>Tipo en la app</td>
 <td>Pendiente</td>
 </tr>
 <tr>
-<td>Recolección, movilidad y consumo</td>
-<td>Pendiente</td>
+<td>Desconexión BLE</td>
+<td>Evento BLE en A</td>
+<td>STBY bajo en TB1 y TB2</td>
+<td>Paro total</td>
 <td>Pendiente</td>
 </tr>
 </tbody>
 </table>
-<p>Confirmamos que debemos presentar una versión física. La rúbrica incluye B29, comparación de versiones: documentaremos las iteraciones reales que hayamos construido y aclararemos con los docentes cómo aplicar el criterio; no inventaremos otra versión.</p>
-<h2 id="ensayos-derivados-del-alcance-y-del-reglamento">Ensayos derivados del alcance y del reglamento</h2>
-<p>Proponemos los siguientes ensayos para complementar P01–P06. Son un plan; todavía no los hemos realizado.</p>
+<h2 id="modos-de-operacion">Modos de operación</h2>
+<p>El robot tiene un único modo de control, <strong>teleoperado por BLE</strong>, con tres funciones que se activan desde la app:</p>
 <table>
 <thead>
 <tr>
-<th>ID</th>
 <th>Función</th>
-<th>Datos a registrar</th>
+<th>Acceso</th>
+<th>Evidencia</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>P07</td>
-<td>Detección y evasión de objetos</td>
-<td>Distancia, iluminación, señal infrarroja, intervención del operador o del programa y contacto con obstáculo</td>
+<td>Conducción (5 movimientos, 9 velocidades)</td>
+<td>Flechas y botones 1–9</td>
+<td>Video <code>v01_orugas_app_control.mp4</code> (banco); falta enlazarlo</td>
 </tr>
 <tr>
-<td>P08</td>
-<td>Clasificación</td>
-<td>Tipo de lata, orientación, iluminación, clase detectada y aciertos; TCS230 reportado sobre el compartimento</td>
+<td>Recolección (escobilla)</td>
+<td>Botones <code>C</code> / <code>c</code></td>
+<td>Pendiente</td>
 </tr>
 <tr>
-<td>P09</td>
-<td>Descarga</td>
-<td>Tipo de lata, depósito de destino, mecanismo empleado y permanencia tras la entrega</td>
-</tr>
-<tr>
-<td>P10</td>
-<td>Borde del escenario</td>
-<td>Detección de la transición arena/lona y respuesta; hardware pendiente</td>
+<td>Paro total</td>
+<td>Botón <code>X</code> o desconexión</td>
+<td>Pendiente</td>
 </tr>
 </tbody>
 </table>
-<p>Tomaremos como referencia TMR 30 s de actividad sin atascarse, rondas de hasta 5 min, latas vacías de 355 ml y arena irregular. Debemos comprobar en el prototipo físico completo las dimensiones máximas iniciales de 50 × 50 × 50 cm. Registraremos qué condiciones de competencia reproducimos realmente.</p>
-<h2 id="validacion-del-recolector-de-barras-y-cerdas">Validación del recolector de barras y cerdas</h2>
-<ul>
-<li>Probaremos el mecanismo frente a irregularidades y montículos; registraremos la acumulación de arena, la flexión de las barras, los atascos y el levantamiento del frente. Aún no hemos medido la reducción de resistencia que buscamos con este diseño.</li>
-<li>Verificaremos el giro de las cerdas hacia arriba de la rampa, su paso entre las barras y las holguras durante todo el recorrido.</li>
-<li>Ensayaremos una lata y luego dos latas ajustadas; registraremos su ingreso, retención y acceso para la descarga.</li>
-<li>Probaremos la detección de color con diferentes orientaciones, condiciones de iluminación y posible oclusión entre dos latas.</li>
-<li>Mediremos la estructura terminada y comprobaremos si el eje físico de 200 mm corresponde a su archivo individual; también resolveremos su diferencia con el ensamble de referencia.</li>
-</ul><section class="evidence-section"><h2 id="evidencias">Evidencias para la evaluación</h2><p>Espacios para documentar cada requisito con los archivos y resultados del robot.</p><section class="evidence-item" id="B12"><div class="evidence-heading"><span class="criterion-id">B12</span><h3>Pruebas mecánicas</h3><span class="pending">Aún debemos validar este criterio</span></div><p>Debemos registrar el desplazamiento, el giro del eje, el paso y la retención de las latas, así como los ajustes y resultados reales.</p><p class="evidence-placeholder">Aún debemos incorporar esta evidencia.</p></section><section class="evidence-item" id="B25"><div class="evidence-heading"><span class="criterion-id">B25</span><h3>Integración física de subsistemas</h3><span class="pending">Ya tenemos algunas fotos; aún debemos completar la integración</span></div><p>Debemos fotografiar el montaje de la batería, la tarjeta, los drivers y el cableado en la carrocería, e identificar las conexiones.</p><p class="available">Ya contamos con fotos del prototipo y del cableado en la tolva; aún debemos identificar las conexiones y documentar la batería instalada. <a href="pruebas.html#fotografias-del-reporte">Consultar documentación</a></p></section><section class="evidence-item" id="B26"><div class="evidence-heading"><span class="criterion-id">B26</span><h3>Integración entre electrónica y software</h3><span class="pending">Reportamos pruebas parciales; aún debemos completar la integración</span></div><p>Debemos probar y vincular cada comando o entrada con la salida eléctrica y la acción de nuestro robot.</p><p class="available">En nuestro reporte comunicamos el control direccional en banco y la captura de una lata; aún debemos incorporar los videos originales, el código y evidencia de las demás acciones. <a href="pruebas.html#resultados-reportados">Consultar documentación</a></p></section><section class="evidence-item" id="B27"><div class="evidence-heading"><span class="criterion-id">B27</span><h3>Pruebas de los modos de operación requeridos</h3><span class="pending">Reportamos el control remoto; aún debemos probar otros modos</span></div><p>Debemos demostrar todos los modos que exige el curso e indicar su configuración, secuencia y resultado.</p><p class="available">Reportamos el mando direccional desde la aplicación; aún debemos incorporar los videos y las pruebas de los demás modos. <a href="pruebas.html#resultados-reportados">Consultar documentación</a></p></section><section class="evidence-item" id="B28"><div class="evidence-heading"><span class="criterion-id">B28</span><h3>Prueba funcional completa</h3><span class="pending">Reportamos una captura aislada; aún debemos completar la prueba funcional</span></div><p>Debemos grabar un video y registrar los datos de una secuencia completa de recorrido, recolección y almacenamiento de latas.</p><p class="available">Reportamos la captura de una lata hacia la tolva; aún debemos grabar un video continuo del recorrido, la captura y el almacenamiento. <a href="pruebas.html#resultados-reportados">Consultar documentación</a></p></section><section class="evidence-item" id="B29"><div class="evidence-heading"><span class="criterion-id">B29</span><h3>Comparación de las versiones fabricadas</h3><span class="pending">Aún debemos validar este criterio</span></div><p>Debemos comparar las versiones solicitadas bajo las mismas condiciones y con las mismas medidas de desempeño.</p><p class="evidence-placeholder">Aún debemos incorporar esta evidencia.</p></section></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="software.html"><small>Anterior</small><span>Programación e interfaz</span></a><a href="conclusiones.html"><small>Siguiente</small><span>Conclusiones</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Incorporamos los resultados y las evidencias conforme avanzamos en el proyecto.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#resultados-reportados">Resultados reportados</a><a href="#plan-de-validacion-pendiente">Plan de validación pendiente</a><a href="#plan-de-validacion">Plan de validación</a><a href="#metricas-propuestas">Métricas propuestas</a><a href="#evidencia-e-integracion">Evidencia e integración</a><a href="#comparacion-de-versiones-b29">Comparación de versiones — B29</a><a href="#ensayos-derivados-del-alcance-y-del-reglamento">Ensayos derivados del alcance y del reglamento</a><a href="#validacion-del-recolector-de-barras-y-cerdas">Validación del recolector de barras y cerdas</a><a href="#evidencias">Evidencias por criterio</a></nav></div></div>
-<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. recolección, electrónica, B16" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>
+<h2 id="prueba-funcional-completa">Prueba funcional completa</h2>
+<p>Protocolo: en una superficie de arena de 2 × 1 m, colocar dos latas (una de cada tipo) a 1 m del robot. Con un solo video continuo: conducir hasta la primera lata, encender la escobilla, capturarla, leer su color en la app; repetir con la segunda y recorrer 1 m con giros. Registrar tiempo total, latas capturadas, latas retenidas, clasificación mostrada y atascos.</p>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Fórmula</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eficiencia de captura</td>
+<td>latas en tolva / latas colocadas</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>Retención</td>
+<td>latas al final / latas capturadas</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>Acierto de color</td>
+<td>lecturas correctas / lecturas</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>Velocidad media en arena</td>
+<td>distancia / tiempo</td>
+<td>Pendiente</td>
+</tr>
+</tbody>
+</table>
+<h2 id="comparacion-de-versiones">Comparación de versiones</h2>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>V0 · prototipo de movilidad</th>
+<th>V1 · versión entregada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estructura</td>
+<td>Chasis preliminar</td>
+<td>Chasis de orugas de aluminio + piezas PLA</td>
+</tr>
+<tr>
+<td>Motores de tracción</td>
+<td>0.2 N·m</td>
+<td>12 V, 170–350 rpm</td>
+</tr>
+<tr>
+<td>Recolección</td>
+<td>No incluida</td>
+<td>Rampa de 6 barras + escobilla</td>
+</tr>
+<tr>
+<td>Electrónica</td>
+<td>Protoboard</td>
+<td>Placas perforadas, ESP32-S3</td>
+</tr>
+<tr>
+<td>Movilidad en arena</td>
+<td>No avanzó (P-01)</td>
+<td>Pendiente de medir</td>
+</tr>
+<tr>
+<td>Captura de lata</td>
+<td>—</td>
+<td>1/1 en mesa (P-04)</td>
+</tr>
+</tbody>
+</table>
+<p>La V1 corrige la falta de par de la V0. La comparación quedará completa al medir la V1 en la misma arena que la V0.</p><section class="criteria-box"><h2 id="criterios">Criterios de evaluación de esta sección</h2><table><thead><tr><th>ID</th><th>Criterio</th><th>Estado</th><th>Evidencia</th></tr></thead><tbody><tr id="B12"><td><span class="criterion-id">B12</span></td><td>Pruebas mecánicas</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#resultados-de-pruebas">Ensayos de movilidad en arena y de captura de lata con ajustes.</a><br><small>Falta: Prueba de movilidad en arena con la versión actual.</small></td></tr><tr id="B25"><td><span class="criterion-id">B25</span></td><td>Integración física de subsistemas</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#integracion-fisica">Fotografías del cableado en la tolva y del montaje.</a><br><small>Falta: Foto con batería, placas y drivers instalados.</small></td></tr><tr id="B26"><td><span class="criterion-id">B26</span></td><td>Integración entre electrónica y software</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#integracion-electronica-y-software">Tabla orden → acción; control de orugas en banco verificado.</a><br><small>Falta: Verificar escobilla, IR y color con el firmware.</small></td></tr><tr id="B27"><td><span class="criterion-id">B27</span></td><td>Pruebas de los modos de operación</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#modos-de-operacion">Modo teleoperado probado en banco.</a><br><small>Falta: Video de cada modo enlazado.</small></td></tr><tr id="B28"><td><span class="criterion-id">B28</span></td><td>Prueba funcional completa</td><td><span class="estado pendiente">Pendiente</span></td><td><a href="pruebas.html#prueba-funcional-completa">Protocolo definido.</a><br><small>Falta: Video continuo: avance, captura y almacenamiento.</small></td></tr><tr id="B29"><td><span class="criterion-id">B29</span></td><td>Comparación de las versiones fabricadas</td><td><span class="estado parcial">Parcial</span></td><td><a href="pruebas.html#comparacion-de-versiones">Comparación V0 (prototipo de movilidad) y V1.</a><br><small>Falta: Mediciones de V1 en las mismas condiciones.</small></td></tr></tbody></table></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="software.html"><small>Anterior</small><span>4. Programación e interfaz</span></a><a href="conclusiones.html"><small>Siguiente</small><span>6. Conclusiones</span></a></nav><footer>Robot limpia playas · Emilio Acuña, Joel Riovalle y Alonso Cruz · Universidad Iberoamericana, 2026.<br>Documentación redactada con apoyo de IA para organizar el texto y generar diagramas; el contenido técnico y las evidencias son del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#integracion-fisica">Integración física</a><a href="#resultados-de-pruebas">Resultados de pruebas</a><a href="#integracion-electronica-y-software">Integración electrónica y software</a><a href="#modos-de-operacion">Modos de operación</a><a href="#prueba-funcional-completa">Prueba funcional completa</a><a href="#comparacion-de-versiones">Comparación de versiones</a><a href="#criterios">Criterios de evaluación</a></nav></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. TB6612FNG, escobilla, B15" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

@@ -1,92 +1,74 @@
-# Concepto y requisitos
+# 1. Concepto y arquitectura
 
-## Problema y contexto
+## Problema
 
-En nuestro proyecto abordamos la recolección y separación de residuos sólidos sobre arena, tomando como referencia la categoría **Robots Limpiadores de Playa del Torneo Mexicano de Robótica 2026**. En este escenario, las latas pintadas representan dos tipos de residuos; buscamos recogerlas, transportarlas y depositarlas según su clasificación.
+La basura sólida en las playas, en particular latas y envases, es difícil de recoger de forma manual en grandes extensiones. Se busca un vehículo pequeño capaz de desplazarse sobre arena suelta, levantar latas sin cargar arena en exceso y transportarlas a un punto de depósito.
 
-Consideramos el terreno irregular, los obstáculos y las diferencias de iluminación al diseñar la movilidad, la percepción y la recolección. En esta sección describimos la solución que elegimos; comprobaremos sus capacidades mediante pruebas físicas.
+Como escenario de referencia se usó el reglamento de la categoría *Robots Limpiadores de Playa* del TMR 2026 ([reglamento](assets/reglamento-tmr-2026.pdf)): una isla de arena de construcción de 11 × 5 m con montículos de 5 a 10 cm, iluminación exterior variable, 20 latas de 355 ml (15 negras y 5 negras con franja amarilla en el 25 % inferior) y dos depósitos circulares de 75 cm (rojo y verde).
 
-## Objetivo general
+## Objetivos
 
-Diseñamos y fabricamos una versión física de un robot limpia playas con hardware destinado a desplazarse sobre arena, detectar obstáculos, recolectar latas y distinguirlas por color para dirigirlas al depósito correspondiente. Para la entrega de Integración Mecatrónica, operaremos el prototipo mediante control remoto por Bluetooth.
+**General.** Diseñar, fabricar e integrar un robot teleoperado que se desplace sobre arena, recoja latas, las almacene y distinga su tipo por color.
 
-## Objetivos específicos
+**Específicos.**
 
-- Integrar una plataforma de orugas y comprobar su movilidad en arena.
-- Incorporamos el sensor infrarrojo E18-D80NK para detectar objetos; aún debemos implementar y probar la respuesta de control para evadirlos.
-- Implementamos una rampa y un eje con cerdas que elevan las latas al girar.
-- Transportamos las latas en el compartimento interior del robot.
-- Buscamos identificar las latas negras mate y las negras con franja amarilla mediante el sensor TCS230 situado sobre el compartimento.
-- Dirigiremos cada tipo de lata al depósito rojo o verde, respectivamente; todavía debemos integrar la clasificación y el mecanismo de descarga.
-- Controlaremos la entrega escolar desde Arduino Bluetooth mediante Bluetooth LE y las dos placas SuperMini ESP32-S3 que utilizamos.
-- Registramos el diseño, la fabricación, las conexiones, el código y las pruebas de la versión presentada.
+1. Desplazar el robot sobre arena con un chasis de orugas.
+2. Levantar latas mediante una rampa de barras y un eje con cerdas.
+3. Almacenar al menos dos latas durante el recorrido.
+4. Detectar objetos al frente con un sensor infrarrojo.
+5. Clasificar la lata almacenada (negra o con franja amarilla) con un sensor de color.
+6. Operar el robot desde un teléfono mediante BLE.
 
-## Alcance de la entrega
+## Alcance
 
-Fabricamos **una versión física** con el hardware necesario para realizar las tareas de la competencia. En la entrega académica, controlaremos el robot a distancia desde la aplicación Arduino Bluetooth.
+El reglamento TMR exige un robot **autónomo**. En este curso el robot se entrega **teleoperado**: el operador conduce y activa la escobilla desde la app, mientras los sensores informan su estado en pantalla. El hardware se seleccionó para que la autonomía pueda añadirse después solo con cambios de software. La descarga automática en los depósitos queda fuera del alcance de esta versión.
 
-Según el reglamento TMR, debemos desarrollar un robot **autónomo**, sin comunicación directa con teléfonos, computadoras o dispositivos externos durante la prueba (p. 3 del documento). Por tanto, usaremos el control Bluetooth para la demostración académica; la autonomía queda fuera de la implementación confirmada para esta entrega. Preparar el hardware no significa que ya estemos listos para competir.
+## Requisitos y restricciones
 
-## Clasificación de los residuos
-
-| Apariencia de la lata | Residuo representado | Destino que definimos |
-|---|---|---|
-| Negro mate | Inorgánico | Depósito rojo del escenario |
-| Negro mate con franja amarilla horizontal en el 25 % inferior | Orgánico | Depósito verde del escenario |
-
-En la modalidad con separación, el reglamento describe **15 latas negras y 5 negras con franja amarilla**, vacías, de **355 ml**. Los depósitos son aros de **75 cm de diámetro y 10 cm de alto** (p. 2). Son elementos externos del escenario; se distinguen del compartimento de almacenamiento dentro del robot.
-
-Al revisar la tabla de puntuación, observamos que también permite depositar una lata negra-amarilla en el aro rojo con menor puntuación; con nuestro diseño buscamos realizar la separación indicada arriba. En la página 5 encontramos una denominación contradictoria del depósito verde en un párrafo; seguimos la definición de la página 2 y la tabla de puntuación de la página 5, que coinciden con lo que indicamos.
-
-## Requisitos y verificación
-
-| ID | Requisito | Origen | Cómo se verificará | Estado |
+| ID | Requisito | Origen | Verificación | Estado |
 |---|---|---|---|---|
-| R01 | Desplazarse sobre arena mediante orugas | Equipo y escenario TMR | Ensayo P01: recorrido, tiempo y atascos; incluir 30 s de actividad sin atasco como referencia TMR | Hardware elegido; prueba pendiente |
-| R02 | Recoger latas con la rampa y el eje de cerdas | Equipo | P02: latas colocadas, elevadas y recogidas; registrar atascos | Funcionamiento descrito; prueba pendiente |
-| R03 | Retener las latas durante el transporte | Nuestro diseño | P03: contenido antes y después de un recorrido con giros | Reportamos que caben dos latas ajustadas; debemos ensayar la retención |
-| R04 | Alimentar el robot durante una secuencia completa | Nuestro proyecto; rondas TMR de hasta 5 min | P04: duración, tensión y corriente bajo carga; debemos confirmar la meta académica | Debemos medir la autonomía y el consumo de la batería |
-| R05 | Ejecutar órdenes de movimiento y paro por Bluetooth | Alcance académico | P05: comandos desde la aplicación, respuesta y pérdida de enlace | Aplicación indicada; confirmar placa, comandos y código |
-| R06 | Documentar la construcción de una versión física reproducible | Equipo y evaluación | Revisar CAD, piezas, materiales, montaje, electrónica y firmware finales | En desarrollo |
-| R07 | Operar en modo remoto durante la entrega | Equipo | P06: secuencia completa mediante Arduino Bluetooth | Modo definido; demostración pendiente |
-| R08 | Detectar objetos y apoyar la evasión de obstáculos | Equipo y escenario TMR | P07: distancias, respuesta del sensor y maniobra; definir si interviene el operador o el programa | E18-D80NK reportado; estrategia y prueba pendientes |
-| R09 | Distinguir latas negras de negras con franja amarilla | Equipo y modalidad con separación | P08: clasificación por tipo, orientación e iluminación | TCS230 reportado sobre el compartimento; calibración y prueba pendientes |
-| R10 | Descargar cada tipo en su depósito correspondiente | Equipo y modalidad con separación | P09: tipo de lata, destino y permanencia tras descarga | Destinos definidos; mecanismo e integración pendientes |
-| R11 | Caber inicialmente en 50 × 50 × 50 cm | Reglamento TMR, p. 3 | Medir el prototipo físico completo en posición inicial | Verificación física pendiente |
-| R12 | Reconocer y evitar abandonar la zona de arena | Reglamento TMR, pp. 1, 3 y 5 | P10: identificación del borde y respuesta; hardware por definir | Requisito identificado, solución pendiente |
+| R01 | Avanzar sobre arena seca e irregular | TMR | Recorrido de 2 m en arena; sin atasco durante 30 s | Pendiente con V1 |
+| R02 | Levantar una lata de 355 ml desde el suelo | Proyecto | Captura de lata en mesa y en arena | Cumplido en mesa |
+| R03 | Almacenar dos latas durante el recorrido | Proyecto | Recorrido con giros y dos latas cargadas | Capacidad verificada |
+| R04 | Detectar objetos al frente | TMR (maniquí, silla) | Distancia de cambio de estado del IR | Pendiente |
+| R05 | Distinguir lata negra de lata con franja amarilla | TMR (modalidad con separación) | 10 lecturas por tipo; porcentaje de acierto | Pendiente de calibrar |
+| R06 | Operar por BLE con paro inmediato | Curso | Respuesta a cada orden y paro al desconectar | Parcial (banco) |
+| R07 | Autonomía de batería ≥ 5 min (duración de una ronda TMR) | TMR | Ronda continua con batería cargada | Pendiente |
+| R08 | Caber en un cubo de 50 cm | TMR | Medición del prototipo | Cumplido en CAD (28 × 23 × 19 cm) |
 
-No asumimos que detectar un obstáculo significa que ya podemos evadirlo. Destinamos el sensor infrarrojo E18-D80NK a detectar objetos y el TCS230 a clasificar el color. Aún debemos integrar y probar ambos subsistemas en el robot.
+**Restricciones.** Presupuesto estudiantil, fabricación con impresión 3D en PLA, componentes disponibles en el mercado local y un plazo de un semestre.
 
-## Condiciones de referencia y restricciones
+## Bocetos
 
-Tomamos del reglamento la descripción de una isla de arena de aproximadamente **11 × 5 m**, sobre una lona azul de **12 × 6 m**, con una franja exterior que representa el mar. También consideramos que la arena es de construcción, limpia y seca en la medida de lo posible, y puede presentar montículos de **5 a 10 cm**. Para diseñar las pruebas tenemos en cuenta la iluminación exterior variable y los obstáculos indicados: un maniquí, una silla y una sombrilla (p. 2).
+<figure class="cover"><a href="assets/bocetos-originales.jpg"><img src="assets/bocetos-originales.jpg" alt="Bocetos: vista superior de la base con orugas, vistas laterales con carrocería inclinada, escobilla frontal y motorreductor, y perspectiva de la carrocería"></a><figcaption>Figura 2. Bocetos del concepto: base con orugas, carrocería con frente inclinado, escobilla frontal con su motorreductor y cotas iniciales en pulgadas (longitud ≈ 7.5 in).</figcaption></figure>
 
-Usaremos estos valores como condiciones de referencia para diseñar ensayos; todavía no hemos demostrado que nuestro prototipo los supere. Aún debemos definir el presupuesto, la masa, las dimensiones útiles del depósito, la autonomía académica, la distancia de detección y las metas de desempeño de recolección y clasificación.
-
-## Bocetos originales
-
-<figure class="cover"><a href="assets/bocetos-originales.jpg"><img src="assets/bocetos-originales.jpg" alt="Bocetos originales del robot: base, vistas laterales y perspectiva con orugas, carrocería, rampa, eje con cerdas y motorreductor" loading="lazy"></a><figcaption>Estos son los bocetos que aportamos el 1 de diciembre de 2026. Aún debemos identificar la fecha de elaboración y el autor individual.</figcaption></figure>
-
-En la lámina mostramos la disposición de las orugas, la carrocería, la rampa frontal y el eje accionado por un motorreductor. Anotamos dimensiones de diseño inicial. Conservaremos estas medidas como antecedentes y documentaremos las cotas finales de fabricación con nuestros planos y el CAD definitivo.
-
-[Descargar bocetos originales](assets/bocetos-originales.jpg).
+Los bocetos fijan la disposición general que se conservó en el prototipo: orugas bajo una carrocería con frente inclinado, el eje de la escobilla al frente, accionado por un motorreductor lateral, y el volumen interior como tolva.
 
 ## Alternativas y selección
 
-Consideramos **un coche con ruedas de gran diámetro y ancho, equipado con una garra para levantar las latas**. Elegimos una solución que combina **orugas, rampa de barras y eje con cerdas**. La comparación siguiente es cualitativa y explica nuestra lógica de diseño; no corresponde a ensayos comparativos medidos.
+Se compararon dos conceptos para las funciones de desplazamiento y captura.
 
-| Aspecto | Alternativa considerada: ruedas y garra | Solución seleccionada: orugas y rampa con cerdas |
+| Criterio | A · Ruedas anchas y garra | B · Orugas, rampa y escobilla (elegida) |
 |---|---|---|
-| Movilidad en arena | Consideramos ruedas grandes y anchas para movernos sobre arena | Elegimos orugas para facilitar el desplazamiento; aún debemos validar la tracción y los giros |
-| Captura de latas | Acercar la garra, sujetar la lata y elevarla | Hacer contacto frontal y elevar la lata mediante el giro de las cerdas entre las barras |
-| Coordinación del mecanismo | Requiere coordinar aproximación, cierre, elevación y liberación de la garra | La elevación se obtiene mediante el eje giratorio y la rampa; su transferencia al depósito debe verificarse |
-| Interacción con irregularidades | Depende del despeje y de la posición de la garra | Las barras separadas buscan dejar pasar arena y reducir el efecto de pala frente a montículos |
-| Riesgos por evaluar | Sujeción de latas, alineación de la garra y movilidad sobre terreno irregular | Flexión de barras, atascos, paso de las cerdas, captura y retención de latas |
+| Tracción en arena | Las ruedas concentran la carga y tienden a hundirse | Mayor área de contacto y menor presión sobre la arena |
+| Captura de lata | Requiere alinear, cerrar, elevar y soltar | Un solo movimiento continuo: la escobilla empuja la lata rampa arriba |
+| Tolerancia a la posición | Baja: la garra necesita la lata centrada | Alta: cualquier lata frente a la rampa es arrastrada |
+| Actuadores | 2 de tracción + 2 o 3 de garra | 2 de tracción + 1 de escobilla |
+| Control | Secuencia de varios pasos | Encendido/apagado de la escobilla |
+| Riesgos | Lata que se resbala de la garra | Arena arrastrada; atasco de cerdas entre barras |
 
-Justificamos nuestra elección por la movilidad con orugas y por una rampa abierta que limita la superficie sólida que se enfrenta a la arena. Hacemos pasar las cerdas entre las barras para elevar las latas hacia el compartimento. Aún no contamos con mediciones de costo, consumo, velocidad o desempeño para afirmar que nuestra solución supera cuantitativamente la alternativa con ruedas y garra.
+Se eligió **B** porque reduce el número de actuadores, simplifica el control y tolera errores de posición del operador. La rampa se hizo de barras separadas en lugar de una placa continua para que la arena pase entre ellas y el frente no actúe como pala.
 
-Usamos el **sensor infrarrojo E18-D80NK** para detectar objetos. Colocamos el **sensor TCS230** sobre el compartimento para identificar el tipo de lata y decidir su depósito de destino. Aún debemos calibrarlo e integrar la comunicación de la clasificación y la descarga. Controlaremos la entrega académica desde Arduino Bluetooth mediante nuestras placas SuperMini ESP32-S3.
+## Arquitectura general
 
-## Referencias
+<figure class="diagram"><a href="assets/diagramas/arquitectura-general.svg"><img src="assets/diagramas/arquitectura-general.svg" alt="Arquitectura general: operador, control, movilidad, recolección, percepción, tolva, energía y estructura"></a><figcaption>Figura 3. Subsistemas del robot y sus relaciones de información, energía y material.</figcaption></figure>
 
-[Reglamento TMR 2026 que usamos como referencia](assets/reglamento-tmr-2026.pdf): páginas impresas 1–5 (la portada no lleva número). Comunicamos la información del proyecto y compartimos los bocetos el 1 de diciembre de 2026.
+| Subsistema | Componentes | Entradas | Salidas |
+|---|---|---|---|
+| Control | ESP32-S3 A y B | Órdenes BLE, señales de sensores | PWM y sentido a los drivers, estado a la app |
+| Movilidad | 2 motores de 12 V, TB6612FNG (TB1), orugas | PWM, sentido, VBAT | Avance y giro |
+| Recolección | Rampa, eje con cerdas, motor TT, TB6612FNG (TB2) | Habilitación (STBY), VBAT | Lata elevada hacia la tolva |
+| Almacenamiento | Tolva interior | Lata | Lata retenida |
+| Percepción | E18-D80NK, TCS230 | Luz reflejada | Objeto sí/no; frecuencias R, G, B |
+| Energía | LiPo 3S, interruptor, XL4015 | — | VBAT a motores; 5 V a lógica y sensores |
+| Estructura | Piezas PLA y chasis de aluminio | — | Soporte y posición de todos los elementos |

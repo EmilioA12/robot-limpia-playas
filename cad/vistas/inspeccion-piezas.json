@@ -1,0 +1,155 @@
+[
+  {
+    "id": "carroceria",
+    "step_original": "Carroceria_RC_190x200x120_v1(1).step",
+    "stl_original": "Carroceria_RC_190x200x120_v1(2).stl",
+    "unit_step": "mm",
+    "dimensions_xyz_mm": [
+      190.0,
+      200.0,
+      120.0
+    ],
+    "bounds_xyz_mm": [
+      0.0,
+      190.0,
+      -100.0,
+      100.0,
+      0.0,
+      120.0
+    ],
+    "stl_dimensions_xyz": [
+      190.0,
+      200.0,
+      120.0
+    ],
+    "stl_matches_step_bbox": true,
+    "solids": 1,
+    "circular_edge_radii_mm": [],
+    "sha256_step": "89bf261dbfbcc634ad0555ffb155ff7a09cd32c4408cf4abdec2023d912134b0",
+    "sha256_stl": "49237509e73cef4c992494c09db8fe42e6040b2b34e1c4f898b7eb4179f91032",
+    "triangles": 64,
+    "step_web": "assets/piezas/Carroceria_RC_190x200x120_v1.step",
+    "stl_web": "assets/piezas/Carroceria_RC_190x200x120_v1.stl"
+  },
+  {
+    "id": "base",
+    "step_original": "Base_hueca_RC_138x72x20_v1(1).step",
+    "stl_original": "Base_hueca_RC_138x72x20_v1(2).stl",
+    "unit_step": "mm",
+    "dimensions_xyz_mm": [
+      138.0,
+      72.0,
+      20.0
+    ],
+    "bounds_xyz_mm": [
+      0.0,
+      138.0,
+      -36.0,
+      36.0,
+      0.0,
+      20.0
+    ],
+    "stl_dimensions_xyz": [
+      138.0,
+      72.0,
+      20.0
+    ],
+    "stl_matches_step_bbox": true,
+    "solids": 1,
+    "circular_edge_radii_mm": [],
+    "sha256_step": "3d45983e8f55d543dcb7210c5499e6c746f810501968a375e5ce3e4974d70690",
+    "sha256_stl": "a757c8a2a5098e99753f4505f0436d15c7c65862783cd2f1ff65c1c82561b8ee",
+    "triangles": 28,
+    "step_web": "assets/piezas/Base_hueca_RC_138x72x20_v1.step",
+    "stl_web": "assets/piezas/Base_hueca_RC_138x72x20_v1.stl"
+  },
+  {
+    "id": "rampa",
+    "step_original": "Rampa_peine_6_barras_35grados_v1(1).step",
+    "stl_original": "Rampa_peine_6_barras_35grados_v1(2).stl",
+    "unit_step": "mm",
+    "dimensions_xyz_mm": [
+      116.25658286385013,
+      190.0,
+      70.0
+    ],
+    "bounds_xyz_mm": [
+      -1.2145839889399213e-13,
+      116.25658286385,
+      -95.0,
+      95.0,
+      0.0,
+      70.0
+    ],
+    "stl_dimensions_xyz": [
+      116.25658416748047,
+      190.0,
+      70.0
+    ],
+    "stl_matches_step_bbox": true,
+    "solids": 1,
+    "circular_edge_radii_mm": [
+      0.6,
+      2.0
+    ],
+    "sha256_step": "fd0f933fc8e3b4560a2abffb0dadd16d3db1fcc7b7d8154e8766470f8acdb379",
+    "sha256_stl": "39c9c17e7f7a539175bb3251071795041300d88b11457c019bc7af740f4d6c62",
+    "triangles": 2132,
+    "step_web": "assets/piezas/Rampa_peine_6_barras_35grados_v1.step",
+    "stl_web": "assets/piezas/Rampa_peine_6_barras_35grados_v1.stl",
+    "angulo_planos_barras_grados": 35,
+    "numero_barras": 6,
+    "ancho_barra_mm": 10,
+    "separacion_libre_barras_mm": 25,
+    "centros_barras_y_mm": [
+      -87.5,
+      -52.5,
+      -17.5,
+      17.5,
+      52.5,
+      87.5
+    ]
+  },
+  {
+    "id": "eje",
+    "step_original": "Eje_recolector_200mm_v1(1).step",
+    "stl_original": "Eje_recolector_200mm_v1(2).stl",
+    "unit_step": "mm",
+    "dimensions_xyz_mm": [
+      200.0000001,
+      12.0,
+      12.0
+    ],
+    "bounds_xyz_mm": [
+      -1e-07,
+      200.0,
+      -6.0,
+      6.0,
+      -6.0,
+      6.0
+    ],
+    "stl_dimensions_xyz": [
+      200.0,
+      11.997628211975098,
+      12.0
+    ],
+    "stl_matches_step_bbox": true,
+    "solids": 1,
+    "circular_edge_radii_mm": [
+      2.7,
+      2.715,
+      3.0,
+      3.015,
+      5.0,
+      6.0
+    ],
+    "sha256_step": "44c6a2aa6d013e7e60c19006c4052156e3b57b5993179980b0d52f8ace610a1b",
+    "sha256_stl": "9ec001ef90d1f15008de5733a931e055ace0dc6473744f4e63681ba1c61f46f3",
+    "triangles": 4118,
+    "step_web": "assets/piezas/Eje_recolector_200mm_v1.step",
+    "stl_web": "assets/piezas/Eje_recolector_200mm_v1.stl",
+    "cuerpo_principal_diametro_mm": 12,
+    "cuerpo_principal_longitud_mm": 172,
+    "extremo_apoyo_diametro_mm": 6
+  }
+]

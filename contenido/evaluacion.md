@@ -1,70 +1,75 @@
-# Matriz de evaluación
+# Autoevaluación
 
-Organizamos esta página para cubrir los **31 criterios** de la rúbrica. La estructura nos ayuda a completar la entrega; para acreditar cada criterio debemos incorporar y verificar su evidencia.
+<p class="lead">Estado de la evidencia frente a los 31 criterios de la <a href="https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html">rúbrica resumida</a>. Un criterio se marca <em>Cumple</em> solo si toda su evidencia está publicada y corresponde a la versión física presentada.</p>
 
-<div class="notice"><strong>Estado documental: en desarrollo.</strong> Ya contamos con el CAD y los bocetos originales. Conforme avancemos, incorporaremos las fotografías, los planos, la electrónica, el código y los resultados que aún nos faltan. No asignamos una calificación a este borrador.</div>
+| Estado | Criterios | Peso |
+|---|---:|---:|
+| <span class="estado cumple">Cumple</span> | 9 | 28 |
+| <span class="estado parcial">Parcial</span> | 19 | 62 |
+| <span class="estado pendiente">Pendiente</span> | 3 | 10 |
+| **Total** | **31** | **100** |
 
-[Consultar rúbrica oficial](https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html) · [Descargar matriz](assets/matriz_evaluacion.csv)
+Puntaje acreditable con la evidencia actual (solo criterios que cumplen): **28 / 100**.
 
-## Concepto y definición
+[Descargar matriz en CSV](assets/matriz_evaluacion.csv)
 
-| Criterio | Apartado | Peso | Evidencia |
-|---|---|---|---|
-| B01 | [Problema, objetivos y requisitos](concepto.html#B01) | 3 | Documentamos la definición; aún debemos fijar metas |
-| B02 | [Bocetos de la solución](concepto.html#B02) | 3 | Ya incorporamos nuestros bocetos |
-| B03 | [Alternativas y selección](concepto.html#B03) | 3 | Documentamos nuestras alternativas; comparación cualitativa |
-| B04 | [Arquitectura general](arquitectura.html#B04) | 3 | Documentamos nuestra arquitectura funcional |
+## 1. Concepto y definición
 
-## Mecánica y fabricación
+| ID | Criterio | Peso | Estado | Evidencia | Falta |
+|---|---|---:|---|---|---|
+| B01 | Problema, objetivos y requisitos | 3 | <span class="estado cumple">Cumple</span> | [Problema, objetivos, alcance y tabla de requisitos con método de verificación.](concepto.html#requisitos-y-restricciones) | — |
+| B02 | Bocetos de la solución | 3 | <span class="estado cumple">Cumple</span> | [Lámina de bocetos con vistas lateral, superior y perspectiva.](concepto.html#bocetos) | — |
+| B03 | Alternativas y selección | 3 | <span class="estado cumple">Cumple</span> | [Comparación ruedas + garra frente a orugas + rampa con escobilla y justificación.](concepto.html#alternativas-y-seleccion) | — |
+| B04 | Arquitectura general | 3 | <span class="estado cumple">Cumple</span> | [Diagrama de subsistemas y tabla de interfaces.](concepto.html#arquitectura-general) | — |
 
-| Criterio | Apartado | Peso | Evidencia |
-|---|---|---|---|
-| B05 | [Arquitectura y dimensiones mecánicas](mecanica.html#B05) | 3 | Ya tenemos la geometría y la ficha del chasis |
-| B06 | [Lista de materiales mecánicos](fabricacion.html#B06) | 4 | Completamos parcialmente nuestra BOM mecánica |
-| B07 | [Archivos editables y de fabricación](mecanica.html#B07) | 4 | Ya incorporamos cuatro pares STEP/STL |
-| B08 | [Planos de fabricación](mecanica.html#B08) | 4 | Aún debemos validar este criterio |
-| B09 | [Registro de fabricación por versión](fabricacion.html#B09) | 3 | Documentamos parcialmente nuestro proceso y material |
-| B10 | [Secuencia de construcción y ensamblaje](fabricacion.html#B10) | 3 | Aún debemos validar este criterio |
-| B11 | [Evidencia de las versiones ensambladas](fabricacion.html#B11) | 4 | Aún debemos incorporar fotografías físicas |
-| B12 | [Pruebas mecánicas](pruebas.html#B12) | 3 | Aún debemos validar este criterio |
+## 2. Mecánica y fabricación
 
-## Electrónica
+| ID | Criterio | Peso | Estado | Evidencia | Falta |
+|---|---|---:|---|---|---|
+| B05 | Arquitectura y dimensiones mecánicas | 3 | <span class="estado parcial">Parcial</span> | [Dimensiones CAD, geometría de la rampa, chasis y accionamiento.](mecanica.html#configuracion-general) | Detalle de uniones y acople motor-eje. |
+| B06 | Lista de materiales mecánicos | 4 | <span class="estado parcial">Parcial</span> | [BOM con piezas, cantidades, material y dimensiones.](mecanica.html#lista-de-materiales-mecanicos) | Proveedor y costo. |
+| B07 | Archivos editables y de fabricación | 4 | <span class="estado parcial">Parcial</span> | [STEP y STL de cuatro piezas y del ensamble.](mecanica.html#piezas-disenadas) | Archivo CAD nativo y ensamble actualizado con el eje de 200 mm. |
+| B08 | Planos de fabricación | 4 | <span class="estado pendiente">Pendiente</span> | [Ver sección](mecanica.html#planos-de-fabricacion) | Planos acotados de carrocería, base, rampa y eje. |
+| B09 | Registro de fabricación por versión | 3 | <span class="estado parcial">Parcial</span> | [Proceso y material por pieza.](fabricacion.html#registro-de-fabricacion) | Impresora, parámetros, tiempos y ajustes. |
+| B10 | Secuencia de construcción y ensamblaje | 3 | <span class="estado parcial">Parcial</span> | [Secuencia de montaje en seis pasos con fotografías.](fabricacion.html#secuencia-de-ensamblaje) | Fotografía de cada paso. |
+| B11 | Evidencia de las versiones ensambladas | 4 | <span class="estado parcial">Parcial</span> | [Fotografías del robot ensamblado, del chasis y del mecanismo.](fabricacion.html#evidencia-del-ensamble) | Foto final con batería y elementos señalados. |
+| B12 | Pruebas mecánicas | 3 | <span class="estado parcial">Parcial</span> | [Ensayos de movilidad en arena y de captura de lata con ajustes.](pruebas.html#resultados-de-pruebas) | Prueba de movilidad en arena con la versión actual. |
 
-| Criterio | Apartado | Peso | Evidencia |
-|---|---|---|---|
-| B13 | [Diagrama de bloques electrónico](electronica.html#B13) | 3 | Confirmamos los componentes; aún debemos completar el diagrama funcional |
-| B14 | [Lista de materiales electrónicos](electronica.html#B14) | 3 | Listamos los componentes principales; aún debemos completar detalles de motores y pasivos |
-| B15 | [Esquemático completo y editable](electronica.html#B15) | 4 | Aún debemos completar el esquemático final |
-| B16 | [Diseño de tarjeta y archivos de fabricación](electronica.html#B16) | 4 | Preparamos dos diseños KiCad; aún debemos adaptarlos y generar archivos de fabricación |
-| B17 | [Manufactura y montaje electrónico](electronica.html#B17) | 3 | No alcanzamos a fabricar las PCBs |
-| B18 | [Pruebas electrónicas por bloques](electronica.html#B18) | 3 | Aún debemos validar este criterio |
+## 3. Electrónica
 
-## Programación e interfaz
+| ID | Criterio | Peso | Estado | Evidencia | Falta |
+|---|---|---:|---|---|---|
+| B13 | Diagrama de bloques electrónico | 3 | <span class="estado cumple">Cumple</span> | [Diagrama de bloques con alimentación, control, entradas y salidas.](electronica.html#diagrama-de-bloques) | — |
+| B14 | Lista de materiales electrónicos | 3 | <span class="estado parcial">Parcial</span> | [BOM con número de parte, cantidad y especificación.](electronica.html#lista-de-materiales-electronicos) | Referencias de compra de cada componente. |
+| B15 | Esquemático completo y editable | 4 | <span class="estado parcial">Parcial</span> | [Diagramas de conexión generados desde un CSV editable y esquemático KiCad V8.](electronica.html#conexiones-de-la-placa-a) | Pasar el esquemático KiCad a ESP32-S3. |
+| B16 | Diseño de tarjeta y archivos de fabricación | 4 | <span class="estado parcial">Parcial</span> | [Proyectos KiCad de dos tarjetas con vistas de PCB.](electronica.html#tarjetas) | Gerber y adaptación a ESP32-S3. |
+| B17 | Manufactura y montaje electrónico | 3 | <span class="estado parcial">Parcial</span> | [Fotografías del montaje en placa perforada.](electronica.html#tarjetas) | Foto de la placa B terminada y correcciones. |
+| B18 | Pruebas electrónicas por bloques | 3 | <span class="estado pendiente">Pendiente</span> | [Protocolo de pruebas por bloque definido.](electronica.html#pruebas-por-bloques) | Mediciones registradas. |
 
-| Criterio | Apartado | Peso | Evidencia |
-|---|---|---|---|
-| B19 | [Arquitectura del software](software.html#B19) | 3 | Aún debemos validar este criterio |
-| B20 | [Diagrama de flujo](software.html#B20) | 3 | Aún debemos validar este criterio |
-| B21 | [Interfaz y procedimiento de operación](software.html#B21) | 3 | Aún debemos validar este criterio |
-| B22 | [Librerías y dependencias](software.html#B22) | 3 | Aún debemos validar este criterio |
-| B23 | [Organización en funciones](software.html#B23) | 4 | Aún debemos validar este criterio |
-| B24 | [Código fuente final descargable](software.html#B24) | 4 | Aún debemos validar este criterio |
+## 4. Programación e interfaz
 
-## Integración y pruebas
+| ID | Criterio | Peso | Estado | Evidencia | Falta |
+|---|---|---:|---|---|---|
+| B19 | Arquitectura del software | 3 | <span class="estado cumple">Cumple</span> | [Diagrama de módulos de ambas placas y protocolo de comandos.](software.html#arquitectura) | — |
+| B20 | Diagrama de flujo | 3 | <span class="estado cumple">Cumple</span> | [Diagrama de flujo del lazo principal de cada placa.](software.html#diagrama-de-flujo) | — |
+| B21 | Interfaz y procedimiento de operación | 3 | <span class="estado parcial">Parcial</span> | [Configuración de la app y procedimiento de operación.](software.html#interfaz-y-operacion) | Capturas de pantalla de la app. |
+| B22 | Librerías y dependencias | 3 | <span class="estado cumple">Cumple</span> | [Tabla de herramientas, módulos y versiones.](software.html#librerias-y-herramientas) | — |
+| B23 | Organización en funciones | 4 | <span class="estado cumple">Cumple</span> | [Tabla de clases y funciones de cada archivo.](software.html#organizacion-en-funciones) | — |
+| B24 | Código fuente final descargable | 4 | <span class="estado parcial">Parcial</span> | [Firmware MicroPython de ambas placas con instrucciones de carga.](software.html#codigo-fuente) | Validar el firmware en el robot y registrar la versión probada. |
 
-| Criterio | Apartado | Peso | Evidencia |
-|---|---|---|---|
-| B25 | [Integración física de subsistemas](pruebas.html#B25) | 3 | Ya tenemos algunas fotos; aún debemos completar la integración |
-| B26 | [Integración entre electrónica y software](pruebas.html#B26) | 3 | Reportamos pruebas parciales; aún debemos completar la integración |
-| B27 | [Pruebas de los modos de operación requeridos](pruebas.html#B27) | 4 | Reportamos el control remoto; aún debemos probar otros modos |
-| B28 | [Prueba funcional completa](pruebas.html#B28) | 3 | Reportamos una captura aislada; aún debemos completar la prueba funcional |
-| B29 | [Comparación de las versiones fabricadas](pruebas.html#B29) | 3 | Aún debemos validar este criterio |
+## 5. Integración y pruebas
 
-## Conclusiones y entrega
+| ID | Criterio | Peso | Estado | Evidencia | Falta |
+|---|---|---:|---|---|---|
+| B25 | Integración física de subsistemas | 3 | <span class="estado parcial">Parcial</span> | [Fotografías del cableado en la tolva y del montaje.](pruebas.html#integracion-fisica) | Foto con batería, placas y drivers instalados. |
+| B26 | Integración entre electrónica y software | 3 | <span class="estado parcial">Parcial</span> | [Tabla orden → acción; control de orugas en banco verificado.](pruebas.html#integracion-electronica-y-software) | Verificar escobilla, IR y color con el firmware. |
+| B27 | Pruebas de los modos de operación | 4 | <span class="estado parcial">Parcial</span> | [Modo teleoperado probado en banco.](pruebas.html#modos-de-operacion) | Video de cada modo enlazado. |
+| B28 | Prueba funcional completa | 3 | <span class="estado pendiente">Pendiente</span> | [Protocolo definido.](pruebas.html#prueba-funcional-completa) | Video continuo: avance, captura y almacenamiento. |
+| B29 | Comparación de las versiones fabricadas | 3 | <span class="estado parcial">Parcial</span> | [Comparación V0 (prototipo de movilidad) y V1.](pruebas.html#comparacion-de-versiones) | Mediciones de V1 en las mismas condiciones. |
 
-| Criterio | Apartado | Peso | Evidencia |
-|---|---|---|---|
-| B30 | [Conclusiones técnicas](conclusiones.html#B30) | 2 | Aún debemos validar este criterio |
-| B31 | [Evidencias y archivos coherentes con la entrega](conclusiones.html#B31) | 2 | Aún debemos validar este criterio |
+## 6. Conclusiones y entrega
 
-Los pesos de la rúbrica suman **100 puntos**. Aunque ya incluimos un apartado para cada criterio, debemos revisar y completar la evidencia de la versión que presentemos.
+| ID | Criterio | Peso | Estado | Evidencia | Falta |
+|---|---|---:|---|---|---|
+| B30 | Conclusiones técnicas | 2 | <span class="estado parcial">Parcial</span> | [Conclusiones con requisitos, problemas y limitaciones.](conclusiones.html#conclusiones) | Actualizar con las pruebas finales. |
+| B31 | Evidencias coherentes con la entrega | 2 | <span class="estado parcial">Parcial</span> | [Índice de evidencias y archivos.](conclusiones.html#indice-de-evidencias) | Videos y fotos de la versión final. |

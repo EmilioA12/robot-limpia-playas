@@ -1,10 +1,10 @@
-﻿id,componente,cantidad,material,dimensiones,version,archivo,proveedor,costo_unitario_mxn,fuente,estado
-MEC-01,Carrocería,1 (nominal CAD),PLA declarado para estructura,190.00 x 200.00 x 120.00 mm (caja CAD),v1,assets/piezas/Carroceria_RC_190x200x120_v1.step; assets/piezas/Carroceria_RC_190x200x120_v1.stl,,,Archivos aportados 2026-12-02; medidas CAD,"Confirmar archivo usado, cantidad fabricada, parámetros y fotografía"
-MEC-02,Base hueca,1 (nominal CAD),PLA declarado para estructura,138.00 x 72.00 x 20.00 mm (caja CAD),v1,assets/piezas/Base_hueca_RC_138x72x20_v1.step; assets/piezas/Base_hueca_RC_138x72x20_v1.stl,,,Archivos aportados 2026-12-02; medidas CAD,"Confirmar archivo usado, cantidad fabricada, parámetros y fotografía"
-MEC-03,Rampa de seis barras,1 (nominal CAD),Por confirmar por pieza,116.26 x 190.00 x 70.00 mm (caja CAD),v1,assets/piezas/Rampa_peine_6_barras_35grados_v1.step; assets/piezas/Rampa_peine_6_barras_35grados_v1.stl,,,Archivos aportados 2026-12-02; medidas CAD,"Confirmar archivo usado, cantidad fabricada, parámetros y fotografía"
-MEC-04,Eje recolector de 200 mm,1 (nominal CAD),Por confirmar por pieza,200.00 x 12.00 x 12.00 mm (caja CAD),v1,assets/piezas/Eje_recolector_200mm_v1.step; assets/piezas/Eje_recolector_200mm_v1.stl,,,Archivos aportados 2026-12-02; medidas CAD,"Confirmar archivo usado, cantidad fabricada, parámetros y fotografía"
-MEC-05,Cerdas de escoba,,Material de escoba por identificar,Unión de dos cerdas; longitud pendiente,,,,,Descripción del equipo 2026-12-02,"Cantidad, selección real y adquisición pendientes"
-MEC-06,Chasis comercial de orugas,,Panel de aluminio de 2 mm,Producto: 193.04 x 163.07 x 59.94 mm; 0.47 kg,,,,,Ficha de producto transcrita por el equipo,"Cantidad, selección real y adquisición pendientes"
-MEC-07,Rueda de conducción,,Plástico,50 x 33 mm; M3; opciones de acoplamiento 4/5/6 mm,,,,,Ficha de producto transcrita por el equipo,"Cantidad, selección real y adquisición pendientes"
-MEC-08,Rueda de rodamiento,,Plástico,50 x 35 mm; M4,,,,,Ficha de producto transcrita por el equipo,"Cantidad, selección real y adquisición pendientes"
-MEC-09,"Acoples, apoyos y fijaciones",,Por definir,Por definir,,,,,Montaje por documentar,"Cantidad, selección real y adquisición pendientes"
+id,componente,cantidad,material,dimensiones_mm,proceso,archivo,proveedor,costo_mxn
+MEC-01,Carrocería con tolva,1,PLA,190 × 200 × 120,Impresión 3D FDM,Carroceria_RC_190x200x120_v1.step/.stl,Fabricación propia,
+MEC-02,Base hueca,1,PLA,138 × 72 × 20,Impresión 3D FDM,Base_hueca_RC_138x72x20_v1.step/.stl,Fabricación propia,
+MEC-03,Rampa de 6 barras a 35°,1,PLA,116.3 × 190 × 70,Impresión 3D FDM,Rampa_peine_6_barras_35grados_v1.step/.stl,Fabricación propia,
+MEC-04,Eje de la escobilla,1,PLA,Ø12 × 200 (apoyo Ø6),Impresión 3D FDM,Eje_recolector_200mm_v1.step/.stl,Fabricación propia,
+MEC-05,Cerdas de escoba,Por medir,Polipropileno (escoba),Haces de 2 cerdas,Corte y fijación al eje,—,Escoba comercial,
+MEC-06,Chasis de orugas con panel,1,Aluminio 2 mm + orugas plásticas,193 × 163 × 60 · 0.47 kg,Comercial,—,Por registrar,
+MEC-07,Rueda de conducción,2,Plástico,Ø50 × 33 · eje 4/5/6 mm,Comercial (con chasis),—,Incluida,
+MEC-08,Rueda de rodamiento,Por contar,Plástico,Ø50 × 35 · M4,Comercial (con chasis),—,Incluida,
+MEC-09,Tornillería y separadores,Por contar,Acero,M3 / M4,Comercial,—,Por registrar,

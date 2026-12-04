@@ -1,72 +1,46 @@
 # Robot limpia playas
 
-Base documental v0.1 para un proyecto de Integración Mecatrónica, alineada con los 31 criterios de la [rúbrica resumida](https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html).
+Robot teleoperado sobre orugas que recoge latas de la arena con una rampa de barras y una escobilla giratoria, las almacena en una tolva y clasifica su color. Proyecto de Integración Mecatrónica, Universidad Iberoamericana (2026).
 
-**En desarrollo:** incorporamos el CAD que recibimos, la configuración electrónica que confirmamos, fotografías del prototipo y resultados iniciales de nuestro reporte de integración. Todavía debemos añadir el firmware, las mediciones de desempeño y la evidencia para acreditar los criterios. Creamos el repositorio remoto y publicamos el sitio desde `main`, carpeta `/docs`.
+**Documentación:** https://emilioa12.github.io/robot-limpia-playas/
 
-![Vista del CAD recibido](docs/assets/modelo-cad.png)
+![Robot ensamblado](evidencias/fotos-reporte/ensamble-en-laboratorio.jpg)
 
-## Nuestro equipo y alcance · 02/12/2026
+| | |
+|---|---|
+| Equipo | Emilio Acuña, Joel Riovalle y Alonso Cruz |
+| Docentes | Huber Giron y Janet Lopez |
+| Control | 2 × ESP32-S3 SuperMini (MicroPython), enlace UART |
+| Mando | App *Arduino Bluetooth Control* por BLE |
+| Potencia | 2 × TB6612FNG, LiPo 3S 3300 mAh, XL4015 a 5 V |
+| Sensores | IR E18-D80NK, color TCS230 |
 
-Emilio Acuña, Joel Riovalle y Alonso Cruz. Universidad Iberoamericana, Integración Mecatrónica. Docentes: Huber Giron y Janet Lopez.
-
-Desarrollamos una versión física con hardware orientado a la competencia: orugas, sensor infrarrojo E18-D80NK, recolección mediante rampa y eje con cerdas, y sensor TCS230 sobre el compartimento para clasificar latas. Reportamos que en el compartimento caben dos latas ajustadas. Operaremos el robot a distancia desde Arduino Bluetooth para la entrega académica. Confirmamos que utilizamos dos placas SuperMini ESP32-S3, dos motores de 12 V para las orugas, un motorreductor amarillo de 12 V para el recolector, dos drivers TB6612FNG, una batería Gens Ace LiPo 3S y un módulo XL4015. Conservamos el diagrama V8 como referencia no validada para el pinout y la distribución eléctrica. Nuestra fecha de entrega es el 2 de diciembre de 2026; incorporamos los bocetos y el reglamento en la página.
-
-## Lo que confirmamos el 30/11/2026
-
-Elegimos el repositorio `EmilioA12/robot-limpia-playas`. Accionamos el eje recolector con un motorreductor amarillo, cuyas especificaciones aún debemos completar. Almacenamos las latas en un compartimento dentro de la carrocería. En esa etapa todavía debíamos confirmar sus dimensiones, capacidad y evidencia de funcionamiento.
-
-## Página del proyecto
-
-[Ver documentación](https://emilioa12.github.io/robot-limpia-playas/) · [Repositorio](https://github.com/EmilioA12/robot-limpia-playas)
-
-## Empezar
-
-Preparamos la página en `docs/`. Para verla:
-
-```bash
-python -m http.server 8000 --directory docs
-```
-
-Abrimos http://localhost:8000. Para publicar en GitHub, seguimos [nuestra guía](contenido/publicacion.md).
-
-## Organización
+## Organización del repositorio
 
 | Carpeta | Contenido |
 |---|---|
-| `contenido/` | Documentación editable en Markdown |
-| `docs/` | Página estática lista para GitHub Pages y visor 3D |
-| `cad/original/` | STEP recibido, conservado sin alterar geometría |
-| `cad/derivados/` | Malla de visualización e inspección geométrica |
-| `datos/` | Matriz de evaluación, BOM, conexiones y resultados |
-| `electronica/` | Espacio para esquemático, tarjeta y fabricación |
-| `firmware/` | Espacio para código real del robot |
-| `evidencias/` | Evidencias reales por incorporar |
-| `plantillas/` | Registros de pruebas, fabricación y decisiones |
-| `scripts/` | Construcción y comprobación de documentación |
+| `contenido/` | Texto del reporte en Markdown (una página por sección) |
+| `datos/` | Criterios de evaluación, BOM, conexiones (pines) y resultados de pruebas |
+| `cad/` | Ensamble STEP, piezas STEP/STL, vistas e inspección dimensional |
+| `electronica/` | Proyectos KiCad, diagrama V8 y hojas de datos |
+| `firmware/` | Código MicroPython de la placa A y la placa B |
+| `evidencias/` | Fotografías y reporte de integración |
+| `scripts/` | Generación del sitio y de los diagramas |
+| `docs/` | Sitio generado que publica GitHub Pages (no editar a mano) |
 
-## Actualizar
+## Actualizar el sitio
 
 ```bash
 python -m pip install -r requirements-docs.txt
-python scripts/build_docs.py
-python scripts/check_links.py
+python scripts/build_docs.py     # genera docs/ y los diagramas
+python scripts/check_links.py    # verifica enlaces internos
+python -m http.server 8000 --directory docs   # vista local en http://localhost:8000
 ```
 
-Editamos el Markdown y los datos, reconstruimos el sitio y subimos también `docs/`. Revisamos nuestros [pendientes](contenido/bitacora.md). Los enlaces `.html` de las fuentes se resuelven en la página generada.
+- Para cambiar un pin, editar `datos/conexiones.csv` **y** las constantes al inicio de `firmware/placa_*/main.py`; los diagramas se regeneran solos.
+- Para cambiar el estado de un criterio, editar `datos/criterios.json`.
+- GitHub Pages publica desde la rama `main`, carpeta `/docs`.
 
-## Criterios y evidencias
+## Licencia y uso de IA
 
-[Consultamos nuestra evaluación](contenido/evaluacion.md) y la [matriz CSV](datos/matriz_evaluacion.csv). No asignamos puntos por crear una sección; debemos presentar evidencia completa y coherente con el prototipo físico.
-
-## Nuestra autoría y licencia
-
-Ya identificamos a los integrantes; todavía debemos confirmar la licencia del proyecto. Usamos asistencia de IA para estructurar la documentación, inspeccionar la geometría y preparar las herramientas del sitio. Nosotros revisamos y validamos técnicamente el contenido. Respetamos las licencias de las dependencias de terceros.
-
-## Actualizar el CAD
-
-Para derivar el CAD de forma opcional usamos `cadquery==2.7.0`: ejecutamos `python scripts/derive_cad.py` y luego `python scripts/build_docs.py`. Si cambiamos el STEP, también revisamos la imagen, las dimensiones, la descripción y la versión en los textos; el script no reescribe esas afirmaciones.
-
-## Mecánica incorporada el 02/12/2026
-
-Incorporamos cuatro pares STEP/STL en `docs/assets/piezas/`, junto con vistas CAD y el reporte de inspección. Reportamos que fabricamos la estructura en PLA. También documentamos nuestra alternativa de ruedas grandes y anchas con garra. El ensamble general todavía representa un eje anterior; el eje individual que recibimos mide 200 mm.
+Documentación y diagramas organizados con apoyo de IA; el diseño, la fabricación y las evidencias son del equipo. Three.js se incluye bajo licencia MIT (`docs/assets/vendor/LICENSE-three.txt`).

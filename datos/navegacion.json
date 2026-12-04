@@ -1,50 +1,38 @@
 [
-  [
-    "index",
-    "Inicio"
-  ],
-  [
-    "concepto",
-    "Concepto y requisitos"
-  ],
-  [
-    "arquitectura",
-    "Arquitectura"
-  ],
-  [
-    "mecanica",
-    "Diseño mecánico y CAD"
-  ],
-  [
-    "recoleccion",
-    "Sistema de recolección"
-  ],
-  [
-    "fabricacion",
-    "Fabricación y ensamblaje"
-  ],
-  [
-    "electronica",
-    "Electrónica"
-  ],
-  [
-    "software",
-    "Programación e interfaz"
-  ],
-  [
-    "pruebas",
-    "Integración y pruebas"
-  ],
-  [
-    "conclusiones",
-    "Conclusiones"
-  ],
-  [
-    "evaluacion",
-    "Matriz de evaluación"
-  ],
-  [
-    "bitacora",
-    "Bitácora y pendientes"
-  ]
+ [
+  "index",
+  "Inicio"
+ ],
+ [
+  "concepto",
+  "1. Concepto y arquitectura"
+ ],
+ [
+  "mecanica",
+  "2. Diseño mecánico"
+ ],
+ [
+  "fabricacion",
+  "2.1 Fabricación y ensamblaje"
+ ],
+ [
+  "electronica",
+  "3. Electrónica"
+ ],
+ [
+  "software",
+  "4. Programación e interfaz"
+ ],
+ [
+  "pruebas",
+  "5. Integración y pruebas"
+ ],
+ [
+  "conclusiones",
+  "6. Conclusiones"
+ ],
+ [
+  "evaluacion",
+  "Autoevaluación"
+ ]
 ]

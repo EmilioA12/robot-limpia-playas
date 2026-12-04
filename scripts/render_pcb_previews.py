@@ -12,13 +12,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BOARDS = (
     (
-        "evidencias/Traccion_C3_V8.zip",
+        "electronica/kicad/Traccion_C3_V8.zip",
         "Traccion_C3_V8/Traccion_C3_V8.kicad_pcb",
         "Tracción · control de orugas",
         "pcb-traccion-c3-v8.svg",
     ),
     (
-        "evidencias/Recoleccion_C3_V8.zip",
+        "electronica/kicad/Recoleccion_C3_V8.zip",
         "Recoleccion_C3_V8/Recoleccion_C3_V8.kicad_pcb",
         "Recolección · sensores y motor",
         "pcb-recoleccion-c3-v8.svg",

@@ -1,13 +1,17 @@
 # Cambios
 
-## 0.1 — 2026-11-27
+## 2026-12-03 · Reestructuración
 
-Base documental, CAD original, visor 3D, matriz de 31 criterios y plantillas. Sin resultados experimentales ni firmware recibido.
+- Navegación por las seis secciones de la rúbrica; texto reescrito en formato de reporte.
+- Electrónica corregida para ESP32-S3 SuperMini: nueva asignación de pines, diagramas de bloques, alimentación, conexiones y adaptación de niveles.
+- Firmware MicroPython para ambas placas, con protocolo de comandos y documentación de funciones.
+- Autoevaluación con estado Cumple / Parcial / Pendiente por criterio.
+- Archivos reorganizados en `cad/`, `electronica/` y `evidencias/`; se eliminaron duplicados.
 
-## Actualización — 2026-11-30
+## 2026-12-02
 
-Cuenta y repositorio definidos. Motorreductor amarillo del eje y compartimento interior para latas confirmados por el equipo; especificaciones y pruebas pendientes.
+Piezas STEP/STL, fotografías del prototipo, reporte de integración y diseños KiCad.
 
-## Integración en GitHub — 2026-11-30
+## 2026-11-27
 
-Documentación preparada para el repositorio remoto; enlaces a GitHub, guía de actualización, tipografía más legible y vista CAD de respaldo para navegadores sin WebGL.
+Base documental, ensamble CAD, visor 3D y matriz de criterios.

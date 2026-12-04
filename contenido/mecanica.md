@@ -1,100 +1,89 @@
-# Diseño mecánico y CAD
+# 2. Diseño mecánico
 
-## Estructura del robot
+## Configuración general
 
-Fabricamos nuestra **estructura mediante impresión 3D en PLA**. También utilizamos un chasis de orugas con panel de aluminio de 2 mm, según la ficha del producto. Distinguimos así las piezas impresas por nosotros del conjunto de movilidad. Aún debemos confirmar en el registro de fabricación los materiales individuales de la rampa y el eje.
+El robot se compone de un **chasis comercial de orugas** (panel de aluminio de 2 mm) sobre el que se montan cuatro piezas impresas en PLA: la **base**, la **carrocería con tolva**, la **rampa de barras** y el **eje de la escobilla**. El ensamble CAD mide **280.6 × 230.0 × 185.4 mm**, dentro del cubo de 500 mm que exige el reglamento TMR.
 
-Integramos una rampa de seis barras, un eje con cerdas de escoba y un compartimento interior. Reportamos que este compartimento admite **dos latas ajustadas** y colocamos el sensor de color encima. Debemos verificar en el prototipo las tolerancias reales y la retención.
+<div class="gallery contain">
+<figure><img src="assets/modelo-cad.png" alt="Render del ensamble CAD del robot"><figcaption>Figura 4. Ensamble CAD de referencia.</figcaption></figure>
+<figure><img src="assets/evidencias/prueba-recoleccion-lata.jpg" alt="Robot con una lata sobre la rampa frente a la escobilla"><figcaption>Figura 5. Prototipo con una lata sobre la rampa.</figcaption></figure>
+</div>
 
-## Fotografías del prototipo
-
-<figure class="cover"><img src="assets/evidencias/ensamble-en-laboratorio.jpg" alt="Prototipo con carrocería, orugas y rampa recolectora en el laboratorio" loading="lazy"><figcaption>Fotografiamos nuestro prototipo integrado en el laboratorio. La imagen documenta la disposición general; no sustituye las cotas CAD ni una prueba de movilidad.</figcaption></figure>
-
-<figure class="cover"><img src="assets/evidencias/foto-montaje-compartimento.jpeg" alt="Vista interior del compartimento, cableado y motorreductor amarillo" loading="lazy"><figcaption>Tomamos esta fotografía de nuestro montaje el 2 de diciembre de 2026. Se aprecian el compartimento, las orugas, el cableado y el motorreductor amarillo; no inferimos conexiones ni referencias electrónicas a partir de la imagen.</figcaption></figure>
-
-## Piezas y dimensiones del CAD
-
-Obtuvimos las medidas siguientes al importar los archivos STEP que recibimos el 2 de diciembre de 2026. Las expresamos en milímetros y corresponden a la caja envolvente de cada pieza en sus ejes originales; no son mediciones de las piezas impresas.
-
-| Pieza | Extensión X × Y × Z (mm) | Detalles comprobados en CAD |
+| Elemento | Dimensión principal | Función |
 |---|---|---|
-| Carrocería | 190 × 200 × 120 | Una pieza sólida en el STEP |
-| Base hueca | 138 × 72 × 20 | Una pieza sólida en el STEP |
-| Rampa de barras | 116.26 × 190 × 70 | Seis barras; planos inclinados 35° respecto a horizontal |
-| Eje recolector | 200 × 12 × 12 | Cuerpo cilíndrico principal Ø12 mm y 172 mm de longitud; extremo de apoyo Ø6 mm |
+| Ensamble completo | 280.6 × 230.0 × 185.4 mm | Envolvente del robot |
+| Chasis de orugas | 193 × 163 × 60 mm · 0.47 kg | Movilidad y soporte de motores |
+| Carrocería con tolva | 190 × 200 × 120 mm | Cubierta, tolva y soporte del eje |
+| Base hueca | 138 × 72 × 20 mm | Unión entre el chasis y la carrocería |
+| Rampa | 116.3 × 190 × 70 mm · 6 barras a 35° | Guía de la lata hacia la tolva |
+| Eje de la escobilla | Ø12 × 200 mm (apoyo Ø6 mm) | Soporte de las cerdas |
 
-Medimos **10 mm de ancho** por barra y **25 mm** de espacio libre entre barras contiguas, con un paso entre centros de **35 mm**. El ancho total de 190 mm incluye la estructura de unión. Comprobamos la inclinación de 35° en las caras planas de las barras; no la dedujimos únicamente del nombre del archivo.
+## Chasis y tracción
 
-Comprobamos que las cajas envolventes de los cuatro pares STEP/STL coinciden con una diferencia menor de 0.01 mm. STEP declara milímetros; STL no almacena unidades, por lo que debemos abrirlo en milímetros para conservar la escala correspondiente. Esta comprobación de dimensiones no certifica identidad topológica ni el estado físico de impresión.
+Cada oruga la mueve una rueda de conducción de Ø50 mm acoplada a un motorreductor de 12 V (170–350 rpm en vacío, según la variante). La velocidad teórica máxima, sin carga ni deslizamiento, es:
 
-## Catálogo de piezas
+<p class="notice">v = π · D · n / 60 = π · 0.050 m · (170 a 350 rpm) / 60 ≈ <strong>0.45 a 0.92 m/s</strong></p>
 
-Incluimos **vistas geométricas generadas desde los STEP** e identificadas por pieza. Aún debemos incorporar fotografías reales de cada pieza impresa.
+En arena la velocidad real será menor por el deslizamiento de la oruga y la carga; se medirá en la prueba P-05. El giro es diferencial: una oruga avanza y la otra retrocede.
 
-### Carrocería
+| Rueda | Material | Tamaño | Montaje |
+|---|---|---|---|
+| Conducción | Plástico | Ø50 × 33 mm | Eje de motor de 4, 5 o 6 mm; tornillo M3 |
+| Rodamiento (tensora) | Plástico | Ø50 × 35 mm | Tornillo M4 |
 
-<figure class="cover"><img src="assets/piezas/carroceria-cad.png" alt="Vista CAD de carrocería" loading="lazy"><figcaption>Carrocería · Vista CAD del archivo recibido. Fotografía de la pieza impresa pendiente.</figcaption></figure>
+## Mecanismo de recolección
 
-[Descargar STEP](assets/piezas/Carroceria_RC_190x200x120_v1.step) · [Descargar STL](assets/piezas/Carroceria_RC_190x200x120_v1.stl)
+<figure class="cover"><img src="assets/evidencias/motor-y-eje-recolector.jpg" alt="Motorreductor TT amarillo acoplado al eje negro de la escobilla"><figcaption>Figura 6. Motorreductor TT acoplado al eje de la escobilla.</figcaption></figure>
 
-### Base hueca
+El eje gira sobre la rampa con haces de cerdas de escoba. En la zona de contacto las cerdas se mueven **hacia arriba de la rampa**: pasan entre las barras, empujan la lata por la pendiente de 35° y la dejan caer en la tolva.
 
-<figure class="cover"><img src="assets/piezas/base-cad.png" alt="Vista CAD de base hueca" loading="lazy"><figcaption>Base hueca · Vista CAD del archivo recibido. Fotografía de la pieza impresa pendiente.</figcaption></figure>
-
-[Descargar STEP](assets/piezas/Base_hueca_RC_138x72x20_v1.step) · [Descargar STL](assets/piezas/Base_hueca_RC_138x72x20_v1.stl)
-
-### Rampa de seis barras
-
-<figure class="cover"><img src="assets/piezas/rampa-cad.png" alt="Vista CAD de rampa de seis barras" loading="lazy"><figcaption>Rampa de seis barras · Vista CAD del archivo recibido. Fotografía de la pieza impresa pendiente.</figcaption></figure>
-
-[Descargar STEP](assets/piezas/Rampa_peine_6_barras_35grados_v1.step) · [Descargar STL](assets/piezas/Rampa_peine_6_barras_35grados_v1.stl)
-
-### Eje recolector de 200 mm
-
-<figure class="cover"><img src="assets/piezas/eje-cad.png" alt="Vista CAD de eje recolector de 200 mm" loading="lazy"><figcaption>Eje recolector de 200 mm · Vista CAD del archivo recibido. Fotografía de la pieza impresa pendiente.</figcaption></figure>
-
-[Descargar STEP](assets/piezas/Eje_recolector_200mm_v1.step) · [Descargar STL](assets/piezas/Eje_recolector_200mm_v1.stl)
-
-## Chasis comercial de orugas
-
-Registramos los datos de producto que recibimos; aún debemos confirmar la marca, el modelo, el enlace de adquisición y las medidas directas del conjunto que compramos.
-
-| Parámetro de producto | Valor que registramos |
-|---|---|
-| Dimensiones del producto, largo × ancho × alto | 7.6 × 6.42 × 2.36 pulgadas; aproximadamente 193.04 × 163.07 × 59.94 mm |
-| Peso del producto | 0.47 kg |
-| Material del panel | Aluminio de 2 mm |
-| Tratamiento superficial | «Oxidación de chorro de arena», según la descripción proporcionada |
-
-Registramos estas dimensiones como **medidas globales del producto**. No las presentamos como cotas del panel de aluminio aislado ni como tamaño del robot completo. El peso de 0.47 kg corresponde al producto descrito, no al robot terminado.
-
-| Característica | Rueda de conducción | Rueda de rodamiento |
+| Parámetro | Valor | Criterio de diseño |
 |---|---|---|
-| Material | Plástico | Plástico |
-| Color descrito | Gris | Plateado |
-| Tamaño comunicado | 50 × 33 mm | 50 × 35 mm |
-| Apertura indicada en la ficha | M3 | M4 |
-| Diámetro interior / acoplamiento indicado | Opciones 4 / 5 / 6 mm; opción instalada pendiente | No indicado |
-| Tipo | Con conectores | No indicado |
+| Barras | 6 · ancho 10 mm | Rigidez suficiente en PLA y apoyo para la lata |
+| Separación libre | 25 mm (paso 35 mm) | Menor que el diámetro de la lata (≈ 66 mm): la lata siempre se apoya en al menos dos barras; la arena y las cerdas pasan |
+| Inclinación | 35° | Pendiente que la escobilla puede vencer con la lata |
+| Cerdas | Haces de 2 cerdas de escoba | Flexibles: se deforman al pasar entre barras sin trabar el eje |
+| Accionamiento | Motorreductor TT, encendido/apagado | No requiere control de posición |
 
-Transcribimos las designaciones M3/M4 y las medidas de las ruedas a partir de la información que recibimos. No inferimos el diámetro de un taladro de paso ni seleccionamos una variante de acoplamiento sin revisar la pieza real.
+**Ajuste realizado.** En la primera prueba las cerdas no levantaron la lata por falta de agarre; se añadieron más haces al eje y en la segunda prueba la lata subió a la tolva (ver [pruebas](pruebas.html#resultados-de-pruebas)).
 
-## Ensamble general de referencia
+## Almacenamiento y sensor de color
 
-<div class="viewer"><iframe src="assets/visor.html" title="Visor 3D del ensamble de referencia del robot" loading="lazy"></iframe></div>
+La tolva es el volumen interior de la carrocería y admite **dos latas**. El sensor TCS230 se fija sobre la tolva, mirando hacia abajo, para leer el color de la lata almacenada. Una lata con franja amarilla refleja más rojo y verde que una negra; esa diferencia es la base de la clasificación (ver [software](software.html#protocolo-de-comandos)).
 
-Para explorar el modelo, podemos arrastrar para girar, usar la rueda para acercar y hacer clic derecho para desplazar. En dispositivos táctiles, podemos arrastrar para girar y usar dos dedos para acercar.
+## Piezas diseñadas
 
-Comprobamos que el ensamble que adjuntamos como `Robot_recolector_ensamble_v1(5).step` coincide byte a byte con el que recibimos anteriormente. Contiene 65 sólidos y una caja envolvente de **280.58 × 230.00 × 185.40 mm** en sus ejes CAD.
+Las cuatro piezas se diseñaron en CAD y se exportaron a STEP (editable, en mm) y STL (impresión).
 
-**Diferencia entre revisiones:** en el ensamble general conservamos un eje representativo identificado como `D6_L230`, mientras que el nuevo STEP individual define un eje de **200 mm de longitud** con cuerpo principal de **Ø12 mm**. Publicamos ambas fuentes sin modificar su geometría. El visor sigue mostrando el ensamble de referencia; aún no lo presentamos como ensamblaje final actualizado con la nueva pieza.
+<div class="gallery contain">
+<figure><img src="assets/piezas/carroceria-cad.png" alt="Vista CAD de la carrocería"><figcaption>Carrocería · 190 × 200 × 120 mm · <a href="assets/piezas/Carroceria_RC_190x200x120_v1.step">STEP</a> · <a href="assets/piezas/Carroceria_RC_190x200x120_v1.stl">STL</a></figcaption></figure>
+<figure><img src="assets/piezas/base-cad.png" alt="Vista CAD de la base hueca"><figcaption>Base hueca · 138 × 72 × 20 mm · <a href="assets/piezas/Base_hueca_RC_138x72x20_v1.step">STEP</a> · <a href="assets/piezas/Base_hueca_RC_138x72x20_v1.stl">STL</a></figcaption></figure>
+<figure><img src="assets/piezas/rampa-cad.png" alt="Vista CAD de la rampa de seis barras"><figcaption>Rampa · 6 barras a 35° · <a href="assets/piezas/Rampa_peine_6_barras_35grados_v1.step">STEP</a> · <a href="assets/piezas/Rampa_peine_6_barras_35grados_v1.stl">STL</a></figcaption></figure>
+<figure><img src="assets/piezas/eje-cad.png" alt="Vista CAD del eje de 200 mm"><figcaption>Eje · Ø12 × 200 mm · <a href="assets/piezas/Eje_recolector_200mm_v1.step">STEP</a> · <a href="assets/piezas/Eje_recolector_200mm_v1.stl">STL</a></figcaption></figure>
+</div>
 
-## Descargas y trazabilidad
+## Modelo 3D
 
-- [Ensamble STEP de referencia](assets/Robot_recolector_ensamble_v1.step).
-- [Reporte fotográfico y de pruebas que recibimos](assets/evidencias/Integracion_y_Pruebas_Robot_Limpiaplayas.pdf). Algunas etiquetas de componentes y materiales corresponden a una configuración anterior; explicamos las diferencias en [Electrónica](electronica.html) y [Pruebas](pruebas.html).
-- [Inspección de las cuatro piezas, dimensiones y huellas SHA-256](assets/piezas/inspeccion-piezas.json).
-- [Inspección del ensamble de referencia](assets/inspeccion.json).
-- [Lista de materiales mecánicos](assets/bom_mecanica.csv).
+<div class="viewer"><iframe src="assets/visor.html" title="Visor 3D del ensamble del robot" loading="lazy"></iframe></div>
 
-Al usar el formato STEP conservamos la geometría de intercambio, pero no necesariamente el árbol paramétrico nativo. Aún debemos agregar los proyectos nativos cuando existan, los planos acotados, las fijaciones reales y la correspondencia de cada archivo con la pieza que imprimimos.
+Arrastrar para girar, rueda para acercar, clic derecho para desplazar. [Descargar ensamble STEP](assets/Robot_recolector_ensamble_v1.step) (65 sólidos). El ensamble conserva un eje de referencia de 230 mm; la pieza fabricada es la de 200 mm publicada arriba.
+
+## Lista de materiales mecánicos
+
+| ID | Componente | Cant. | Material | Dimensiones (mm) | Origen |
+|---|---|---:|---|---|---|
+| MEC-01 | Carrocería con tolva | 1 | PLA | 190 × 200 × 120 | Impresión 3D |
+| MEC-02 | Base hueca | 1 | PLA | 138 × 72 × 20 | Impresión 3D |
+| MEC-03 | Rampa de 6 barras | 1 | PLA | 116.3 × 190 × 70 | Impresión 3D |
+| MEC-04 | Eje de la escobilla | 1 | PLA | Ø12 × 200 | Impresión 3D |
+| MEC-05 | Cerdas de escoba | — | Polipropileno | Haces de 2 cerdas | Escoba comercial |
+| MEC-06 | Chasis de orugas con panel | 1 | Aluminio 2 mm | 193 × 163 × 60 | Comercial |
+| MEC-07 | Rueda de conducción | 2 | Plástico | Ø50 × 33 | Incluida con el chasis |
+| MEC-08 | Rueda de rodamiento | — | Plástico | Ø50 × 35 | Incluida con el chasis |
+| MEC-09 | Tornillería | — | Acero | M3 / M4 | Comercial |
+
+[Descargar BOM mecánica (CSV)](assets/bom_mecanica.csv) · [Inspección dimensional de las piezas (JSON)](assets/piezas/inspeccion-piezas.json)
+
+## Planos de fabricación
+
+Pendiente: planos acotados (vistas, cotas, material y tolerancias) de carrocería, base, rampa y eje, exportados en PDF desde el CAD.

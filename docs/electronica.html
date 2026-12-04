@@ -1,197 +1,414 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del robot limpia playas: diseño mecánico, electrónica, programación, integración y evidencias de evaluación."><meta name="theme-color" content="#175b59"><title>Electrónica · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html" aria-current="page">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 2 diciembre 2026</div></aside>
-<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Electrónica</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a href="#B13">B13</a><a href="#B14">B14</a><a href="#B15">B15</a><a href="#B16">B16</a><a href="#B17">B17</a><a href="#B18">B18</a></div><article><h1 id="electronica">Electrónica</h1>
-<h2 id="documentacion-recibida-y-version">Documentación recibida y versión</h2>
-<p>En esta sección registramos los componentes que confirmamos utilizar en el prototipo. Conservamos el diagrama V8 como referencia documental, pero no lo usamos para identificar la versión de las placas, los motores, la alimentación ni el pinout. Aún debemos documentar la asignación final de señales en un esquema corregido que corresponda a nuestro montaje.</p>
-<p><a href="assets/electronica/Diagrama_Conexion_Dos_ESP32_V8.pdf">Consultar el diagrama V8 que recibimos</a>. Aún no validamos sus conexiones.</p>
-<h2 id="componentes-que-utilizamos">Componentes que utilizamos</h2>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Robot limpia playas teleoperado: diseño mecánico, electrónica, programación, integración y pruebas. Integración Mecatrónica, Universidad Iberoamericana."><meta name="theme-color" content="#175b59"><title>3. Electrónica · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica · 2026</p><nav aria-label="Documentación"><a href="index.html">Inicio</a><a href="concepto.html">1. Concepto y arquitectura</a><a href="mecanica.html">2. Diseño mecánico</a><a href="fabricacion.html">2.1 Fabricación y ensamblaje</a><a href="electronica.html" aria-current="page">3. Electrónica</a><a href="software.html">4. Programación e interfaz</a><a href="pruebas.html">5. Integración y pruebas</a><a href="conclusiones.html">6. Conclusiones</a><a href="evaluacion.html">Autoevaluación</a></nav><div class="aside-bottom">Actualizado · 3 de diciembre de 2026<br><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a></div></aside>
+<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Robot limpia playas / <strong>3. Electrónica</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="criterion-links" aria-label="Criterios en esta página"><span>Criterios:</span><a class="cumple" href="#B13" title="Diagrama de bloques electrónico · Cumple">B13</a><a class="parcial" href="#B14" title="Lista de materiales electrónicos · Parcial">B14</a><a class="parcial" href="#B15" title="Esquemático completo y editable · Parcial">B15</a><a class="parcial" href="#B16" title="Diseño de tarjeta y archivos de fabricación · Parcial">B16</a><a class="parcial" href="#B17" title="Manufactura y montaje electrónico · Parcial">B17</a><a class="pendiente" href="#B18" title="Pruebas electrónicas por bloques · Pendiente">B18</a></div><article><h1 id="3-electronica">3. Electrónica</h1>
+<h2 id="diagrama-de-bloques">Diagrama de bloques</h2>
+<figure class="diagram"><a href="assets/diagramas/bloques.svg"><img src="assets/diagramas/bloques.svg" alt="Diagrama de bloques: batería, interruptor, XL4015, dos ESP32-S3, dos TB6612FNG, tres motores, sensor IR y sensor de color"></a><figcaption>Figura 13. Diagrama de bloques del hardware instalado. Clic para ampliar.</figcaption></figure>
+
+<p>El sistema tiene dos nodos de control. La <strong>placa A</strong> recibe las órdenes BLE y controla los dos motores de oruga a través de <strong>TB1</strong>. La <strong>placa B</strong> habilita el motor de la escobilla a través de <strong>TB2</strong> y lee el sensor IR y el sensor de color. Las placas intercambian órdenes y estados por UART.</p>
+<h2 id="lista-de-materiales-electronicos">Lista de materiales electrónicos</h2>
 <table>
 <thead>
 <tr>
-<th>Subsistema</th>
+<th>ID</th>
 <th>Componente</th>
-<th style="text-align: right;">Cantidad</th>
-<th>Especificación disponible</th>
+<th>Número de parte</th>
+<th style="text-align: right;">Cant.</th>
+<th>Especificación</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Control</td>
-<td>Placa de desarrollo SuperMini ESP32-S3</td>
+<td>EL-01</td>
+<td>Placa de desarrollo</td>
+<td>ESP32-S3 SuperMini</td>
 <td style="text-align: right;">2</td>
-<td>Wi-Fi de 2.4 GHz y BLE 5.0; compatible con Arduino y MicroPython</td>
+<td>Doble núcleo 240 MHz · 4 MB flash · Wi-Fi 2.4 GHz · BLE 5.0 · lógica 3.3 V</td>
 </tr>
 <tr>
-<td>Tracción</td>
-<td>Motorreductor de corriente continua para oruga</td>
+<td>EL-02</td>
+<td>Motorreductor de tracción</td>
+<td>CC 12 V</td>
 <td style="text-align: right;">2</td>
-<td>6–12 V; 12 V nominales; 170–350 rpm sin carga; 100 mA sin carga; 100 g por motor</td>
+<td>6–12 V · 170–350 rpm y 100 mA en vacío · 100 g</td>
 </tr>
 <tr>
-<td>Recolección</td>
-<td>Motorreductor amarillo</td>
+<td>EL-03</td>
+<td>Motorreductor de escobilla</td>
+<td>TT amarillo 12 V</td>
 <td style="text-align: right;">1</td>
-<td>12 V; marca, modelo, velocidad y corriente por confirmar</td>
+<td>Caja reductora de plástico</td>
 </tr>
 <tr>
-<td>Potencia</td>
+<td>EL-04</td>
+<td>Puente H doble</td>
 <td>TB6612FNG</td>
 <td style="text-align: right;">2</td>
-<td>Un módulo para los motores de tracción y otro para el motor del recolector</td>
+<td>VM 4.5–13.5 V · 1.2 A cont. / 3.2 A pico por canal</td>
 </tr>
 <tr>
-<td>Detección de objetos</td>
-<td>Sensor infrarrojo E18-D80NK</td>
+<td>EL-05</td>
+<td>Sensor infrarrojo</td>
+<td>E18-D80NK</td>
 <td style="text-align: right;">1</td>
-<td>Lo usamos para detectar objetos; aún debemos medir su alcance efectivo en el robot</td>
+<td>5 V · 3–80 cm ajustable · salida NPN</td>
 </tr>
 <tr>
-<td>Clasificación</td>
-<td>Sensor de color TCS230</td>
+<td>EL-06</td>
+<td>Sensor de color</td>
+<td>TCS230</td>
 <td style="text-align: right;">1</td>
-<td>Montado sobre el compartimento; calibración pendiente</td>
+<td>2.7–5.5 V · salida en frecuencia</td>
 </tr>
 <tr>
-<td>Alimentación</td>
-<td>Batería Gens Ace LiPo 3S1P con XT60</td>
+<td>EL-07</td>
+<td>Batería</td>
+<td>Gens Ace 3S1P 3300 mAh 50C</td>
 <td style="text-align: right;">1</td>
-<td>11.1 V nominales, 3300 mAh y 50C, según los datos de producto</td>
+<td>LiPo 11.1 V (9.0–12.6 V) · XT60</td>
 </tr>
 <tr>
-<td>Regulación</td>
-<td>Módulo step-down XL4015</td>
+<td>EL-08</td>
+<td>Convertidor reductor</td>
+<td>XL4015 (módulo HW-064)</td>
 <td style="text-align: right;">1</td>
-<td>Anunciado como 50 W y 5 A; tensión de salida y corriente bajo carga por medir</td>
+<td>8–36 V → 5.0 V ajustado · 5 A máx.</td>
 </tr>
 <tr>
-<td>Adaptación de señales</td>
-<td>Resistencias y transistor</td>
-<td style="text-align: right;">Según nuestro montaje</td>
-<td>Indicamos que usamos componentes del diagrama; debemos confirmar sus referencias y cantidades físicas</td>
-</tr>
-</tbody>
-</table>
-<p>Especificamos los motores de tracción con corriente <strong>sin carga</strong>. Ese valor no representa la corriente de arranque o bloqueo, por lo que todavía no podemos verificar que los TB6612FNG sean adecuados para los motores elegidos. Debemos confirmar el modelo exacto del motor o medir la corriente bajo carga.</p>
-<h2 id="funcion-de-los-controladores-y-sensores">Función de los controladores y sensores</h2>
-<p>De acuerdo con el reparto funcional indicado en el diagrama V8, destinamos la <strong>placa A</strong> a la tracción y al enlace BLE con la aplicación Arduino Bluetooth; asignamos a la <strong>placa B</strong> el sensor infrarrojo, el TCS230 y el control del motor recolector. Este reparto describe funciones, no un pinout verificado. En el diagrama y en las fotos del reporte encontramos referencias a ESP32-C3, mientras que nosotros confirmamos que el montaje actual utiliza dos SuperMini ESP32-S3. Por esa diferencia no trasladamos los GPIO ni la conexión entre placas del V8: aún debemos documentar el cableado real de nuestras S3.</p>
-<p>Usamos los módulos TB6612FNG como puentes H para accionar los motores: uno controla los dos motores de las orugas y el otro el motorreductor del eje recolector. No conectamos los sensores a las salidas de potencia de los puentes H; sus señales deben llegar a entradas de las placas ESP32-S3, con adaptación de nivel cuando corresponda.</p>
-<ul>
-<li><strong>E18-D80NK:</strong> lo usamos para detectar objetos. Aún debemos definir y probar cómo responderemos ante una detección: avisaremos al operador, detendremos el robot o ejecutaremos una maniobra.</li>
-<li><strong>TCS230:</strong> lo usamos para medir el color de la lata sobre el compartimento. Debemos calibrarlo con latas negras mate y negras con franja amarilla, bajo las condiciones de iluminación de uso.</li>
-</ul>
-<h2 id="alimentacion">Alimentación</h2>
-<p>Utilizamos una batería LiPo 3S1P de 11.1 V nominales y un módulo XL4015. En el esquema definitivo debemos mostrar la conexión de la batería, las tensiones distribuidas a las placas, sensores y motores, y la salida real del regulador. La capacidad anunciada de 5 A no sustituye una medición de corriente en nuestro prototipo. En el PDF de integración leemos que se usó un HW-064 ajustado a 5 V; esa referencia no corresponde al XL4015 que confirmamos y no la usamos como especificación del montaje actual.</p>
-<h2 id="resistencias-y-transistor">Resistencias y transistor</h2>
-<p>Utilizamos resistencias y un transistor del circuito documentado. Resumimos en la tabla los valores del V8; debemos confirmar cuáles y cuántos instalamos en el prototipo. En el diagrama identificamos Q1 como un transistor 2N3904.</p>
-<table>
-<thead>
-<tr>
-<th>Referencias del V8</th>
-<th>Valor o componente</th>
-<th style="text-align: right;">Cantidad indicada</th>
-<th>Uso dibujado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>A:R1, B:R1</td>
-<td>220 Ω</td>
-<td style="text-align: right;">2</td>
-<td>Serie en las líneas UART</td>
-</tr>
-<tr>
-<td>A:R2, B:R8, B:R3, B:R5</td>
-<td>10 kΩ</td>
-<td style="text-align: right;">4</td>
-<td>STBY, adaptación de color y señal infrarroja</td>
-</tr>
-<tr>
-<td>B:R2</td>
-<td>47 kΩ</td>
-<td style="text-align: right;">1</td>
-<td>Base de Q1</td>
-</tr>
-<tr>
-<td>B:R4, B:R6</td>
-<td>100 kΩ</td>
-<td style="text-align: right;">2</td>
-<td>Polarización de Q1 y adaptación de señal infrarroja</td>
-</tr>
-<tr>
-<td>B:R7</td>
-<td>150 kΩ</td>
-<td style="text-align: right;">1</td>
-<td>Adaptación de señal infrarroja</td>
-</tr>
-<tr>
-<td>B:R9, B:R10</td>
-<td>0 Ω</td>
-<td style="text-align: right;">2</td>
-<td>Uniones de masa en la tarjeta B</td>
-</tr>
-<tr>
-<td>Q1</td>
+<td>EL-09</td>
+<td>Transistor NPN</td>
 <td>2N3904</td>
 <td style="text-align: right;">1</td>
-<td>Adaptación de la salida del sensor TCS230</td>
+<td>Adaptador del TCS230 (Q1)</td>
+</tr>
+<tr>
+<td>EL-10</td>
+<td>Resistencias</td>
+<td>220 Ω ×2 · 10 kΩ ×4 · 47 kΩ ×1 · 100 kΩ ×2 · 150 kΩ ×1</td>
+<td style="text-align: right;">10</td>
+<td>1/4 W; las del divisor IR al 1 %</td>
+</tr>
+<tr>
+<td>EL-11</td>
+<td>Interruptor general</td>
+<td>≥ 5 A</td>
+<td style="text-align: right;">1</td>
+<td>En el positivo de la batería</td>
 </tr>
 </tbody>
 </table>
-<p>Transcribimos estos valores como referencia del diagrama, no como resultado de inspeccionar la tarjeta fabricada. En el V8 también aparecen capacitores; no los incluimos como componentes confirmados porque aún no verificamos si están instalados.</p>
-<h2 id="disenos-de-pcb-que-no-alcanzamos-a-fabricar">Diseños de PCB que no alcanzamos a fabricar</h2>
-<p>Antes de terminar el proyecto preparamos en KiCad dos propuestas de PCB para reemplazar las tarjetas perforadas: una para controlar los motores de las orugas y otra para leer los sensores y accionar el motorreductor del eje con cerdas. Por falta de organización y tiempo no alcanzamos a fabricar ni montar las placas; únicamente generamos los archivos de diseño.</p>
+<p><a href="assets/bom_electronica.csv">Descargar BOM electrónica (CSV)</a></p>
+<p>El módulo reductor tiene serigrafiado <strong>HW-064</strong>, que es el código de placa del módulo XL4015 de 5 A; no se trata de un componente distinto.</p>
+<h2 id="alimentacion">Alimentación</h2>
+<figure class="diagram"><a href="assets/diagramas/alimentacion.svg"><img src="assets/diagramas/alimentacion.svg" alt="Distribución de alimentación: VBAT a TB1, TB2 y XL4015; 5 V a placas y sensores"></a><figcaption>Figura 14. Rutas de potencia (VBAT) y de lógica (5 V y 3.3 V).</figcaption></figure>
+
 <table>
 <thead>
 <tr>
-<th>Diseño</th>
-<th>Función prevista</th>
-<th>Archivos incluidos</th>
+<th>Riel</th>
+<th>Origen</th>
+<th>Cargas</th>
+<th>Comprobación</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="assets/evidencias/Traccion_C3_V8.zip">Tracción C3 V8</a></td>
-<td>Control de los motores izquierdo y derecho de las orugas mediante señales para un TB6612FNG</td>
-<td>Proyecto KiCad (<code>.kicad_pro</code>), esquemático (<code>.kicad_sch</code>), diseño de PCB (<code>.kicad_pcb</code>), lista de materiales, mapa pin a pin y datos JSON</td>
+<td>VBAT 9.0–12.6 V</td>
+<td>Batería tras el interruptor</td>
+<td>VM de TB1 y TB2; entrada del XL4015</td>
+<td>Máximo 12.6 V &lt; 13.5 V permitido en VM del TB6612FNG ✓</td>
 </tr>
 <tr>
-<td><a href="assets/evidencias/Recoleccion_C3_V8.zip">Recolección C3 V8</a></td>
-<td>Lectura prevista del E18-D80NK y TCS230, comunicación UART y control del motor del recolector mediante señales para un TB6612FNG</td>
-<td>Proyecto KiCad (<code>.kicad_pro</code>), esquemático (<code>.kicad_sch</code>), diseño de PCB (<code>.kicad_pcb</code>), lista de materiales, mapa pin a pin y datos JSON</td>
+<td>5 V</td>
+<td>XL4015</td>
+<td>Pin 5V de ambas ESP32-S3, TCS230, E18-D80NK</td>
+<td>Consumo estimado &lt; 0.6 A frente a 5 A disponibles ✓</td>
+</tr>
+<tr>
+<td>3.3 V A / 3.3 V B</td>
+<td>Regulador interno de cada ESP</td>
+<td>VCC lógico de su TB6612FNG; S1 del TCS230 y pull-up de Q1 (B)</td>
+<td>Los dos 3.3 V no se unen entre sí</td>
 </tr>
 </tbody>
 </table>
-<h3 id="vistas-de-los-disenos">Vistas de los diseños</h3>
-<p>Las siguientes vistas vectoriales se generaron a partir de los diseños <code>.kicad_pcb</code> incluidos en cada ZIP. Muestran la distribución de las pistas, los pads y los componentes; no son fotografías de placas fabricadas.</p>
-<figure class="cover">
-  <img src="assets/evidencias/pcb-traccion-c3-v8.svg" alt="Vista superior del diseño KiCad de la PCB de tracción para controlar las orugas">
-  <figcaption>Diseño KiCad de la PCB de tracción. Es una propuesta digital; no alcanzamos a fabricarla.</figcaption>
-</figure>
+<p><strong>Corriente de los motores.</strong> Cada motor de oruga consume 100 mA en vacío, muy por debajo de 1.2 A continuos por canal del TB6612FNG. La corriente de arranque y de bloqueo no está en la ficha del motor; debe medirse (prueba E-03) para confirmar que no supera 3.2 A de pico.</p>
+<p><strong>Autonomía estimada.</strong> Con la capacidad útil de la batería (80 % de 3.3 Ah) y una corriente media supuesta de 2 A para todo el robot en marcha: t ≈ 0.8 · 3.3 Ah / 2 A ≈ <strong>1.3 h</strong>. Este valor es una estimación; la medición queda en la prueba E-04.</p>
+<p><strong>Procedimiento seguro.</strong> Ajustar el XL4015 a 5.0 V con multímetro <strong>antes</strong> de conectar las placas; desconectar la batería para programar por USB-C; cargar la LiPo con cargador balanceador.</p>
+<h2 id="conexiones-de-la-placa-a">Conexiones de la placa A</h2>
+<figure class="diagram"><a href="assets/diagramas/conexiones-traccion.svg"><img src="assets/diagramas/conexiones-traccion.svg" alt="Conexiones de la ESP32-S3 A con el TB6612FNG de tracción y los dos motores"></a><figcaption>Figura 15. Placa A: tracción, enlace UART y alimentación.</figcaption></figure>
 
-<figure class="cover">
-  <img src="assets/evidencias/pcb-recoleccion-c3-v8.svg" alt="Vista superior del diseño KiCad de la PCB de recolección para sensores y motor del eje con cerdas">
-  <figcaption>Diseño KiCad de la PCB de recolección. Es una propuesta digital; no alcanzamos a fabricarla.</figcaption>
-</figure>
+<table>
+<thead>
+<tr>
+<th>Pin ESP</th>
+<th>Señal</th>
+<th>Destino</th>
+<th>Pin destino</th>
+<th>Tipo</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPIO1</td>
+<td>AIN1</td>
+<td>TB1</td>
+<td>AIN1</td>
+<td>Salida digital</td>
+<td>Sentido del motor izquierdo</td>
+</tr>
+<tr>
+<td>GPIO2</td>
+<td>AIN2</td>
+<td>TB1</td>
+<td>AIN2</td>
+<td>Salida digital</td>
+<td>Sentido del motor izquierdo</td>
+</tr>
+<tr>
+<td>GPIO4</td>
+<td>PWMA</td>
+<td>TB1</td>
+<td>PWMA</td>
+<td>PWM 1 kHz</td>
+<td>Velocidad del motor izquierdo</td>
+</tr>
+<tr>
+<td>GPIO5</td>
+<td>BIN1</td>
+<td>TB1</td>
+<td>BIN1</td>
+<td>Salida digital</td>
+<td>Sentido del motor derecho</td>
+</tr>
+<tr>
+<td>GPIO6</td>
+<td>BIN2</td>
+<td>TB1</td>
+<td>BIN2</td>
+<td>Salida digital</td>
+<td>Sentido del motor derecho</td>
+</tr>
+<tr>
+<td>GPIO7</td>
+<td>PWMB</td>
+<td>TB1</td>
+<td>PWMB</td>
+<td>PWM 1 kHz</td>
+<td>Velocidad del motor derecho</td>
+</tr>
+<tr>
+<td>GPIO8</td>
+<td>STBY</td>
+<td>TB1</td>
+<td>STBY</td>
+<td>Salida digital</td>
+<td>Habilita TB1; R 10 kΩ a GND (apagado por defecto)</td>
+</tr>
+<tr>
+<td>GPIO12</td>
+<td>TX</td>
+<td>ESP B</td>
+<td>GPIO13 (RX)</td>
+<td>UART1 9600 baud</td>
+<td>R 220 Ω en serie</td>
+</tr>
+<tr>
+<td>GPIO13</td>
+<td>RX</td>
+<td>ESP B</td>
+<td>GPIO12 (TX)</td>
+<td>UART1 9600 baud</td>
+<td>R 220 Ω en serie</td>
+</tr>
+<tr>
+<td>3V3</td>
+<td>VCC lógica</td>
+<td>TB1</td>
+<td>VCC</td>
+<td>Alimentación 3.3 V</td>
+<td>Lógica del driver</td>
+</tr>
+</tbody>
+</table>
+<p>TB1 maneja el motor izquierdo con el canal A y el derecho con el canal B. Con STBY en bajo (por la resistencia de 10 kΩ a GND) los motores quedan libres hasta que el programa arranca. Las tierras de potencia (PGND) van con cable directo al negativo de la batería para que la corriente de los motores no circule por la placa perforada.</p>
+<h2 id="conexiones-de-la-placa-b">Conexiones de la placa B</h2>
+<figure class="diagram"><a href="assets/diagramas/conexiones-recoleccion.svg"><img src="assets/diagramas/conexiones-recoleccion.svg" alt="Conexiones de la ESP32-S3 B con el E18-D80NK, el TCS230 y el TB6612FNG de la escobilla"></a><figcaption>Figura 16. Placa B: sensores, escobilla y enlace UART.</figcaption></figure>
 
-<p>Estos archivos describen un diseño preliminar, no dos tarjetas terminadas. Los proyectos indican placas <strong>ESP32-C3</strong> y sus GPIO; nuestro hardware confirmado para el prototipo usa <strong>SuperMini ESP32-S3</strong>. Por eso no presentamos esos pinouts como conexiones verificadas ni afirmamos que las PCBs sean directamente compatibles con las placas instaladas. Antes de retomarlas debemos revisar el diseño para el controlador real, comprobar el esquemático y las huellas, y generar los archivos de fabricación que falten. En los ZIP no incluimos Gerber ni archivos de perforación, y no hicimos pruebas eléctricas de estas PCBs.</p>
-<p>Este trabajo quedó incompleto: alcanzamos a diseñar las placas, pero no a fabricarlas ni integrarlas al robot. Por lo tanto, el montaje físico documentado sigue usando tarjetas perforadas y cableado de prueba donde corresponde; los diseños KiCad son evidencia de trabajo realizado, no evidencia de funcionamiento de las PCBs.</p>
-<h2 id="estado-de-la-documentacion-electronica">Estado de la documentación electrónica</h2>
-<p>Conservamos el reporte fotográfico como evidencia de nuestro proceso de integración; en sus etiquetas aparecen componentes de una configuración anterior (ESP32-C3 y HW-064). No usamos esas imágenes para cambiar nuestra lista actual de componentes ni para validar el cableado de las placas S3.</p>
-<p>Para completar los criterios de evaluación de electrónica, aún debemos:</p>
+<table>
+<thead>
+<tr>
+<th>Pin ESP</th>
+<th>Señal</th>
+<th>Destino</th>
+<th>Pin destino</th>
+<th>Tipo</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPIO1</td>
+<td>IR</td>
+<td>E18-D80NK</td>
+<td>OUT (negro)</td>
+<td>Entrada digital</td>
+<td>Por divisor R5/R6/R7; LOW = objeto detectado</td>
+</tr>
+<tr>
+<td>GPIO2</td>
+<td>COLOR</td>
+<td>TCS230</td>
+<td>OUT</td>
+<td>Entrada de frecuencia</td>
+<td>Por adaptador Q1; pulso invertido</td>
+</tr>
+<tr>
+<td>GPIO4</td>
+<td>S2</td>
+<td>TCS230</td>
+<td>S2</td>
+<td>Salida digital</td>
+<td>Selección de filtro</td>
+</tr>
+<tr>
+<td>GPIO5</td>
+<td>S3</td>
+<td>TCS230</td>
+<td>S3</td>
+<td>Salida digital</td>
+<td>Selección de filtro</td>
+</tr>
+<tr>
+<td>GPIO6</td>
+<td>STBY</td>
+<td>TB2</td>
+<td>STBY</td>
+<td>Salida digital</td>
+<td>Enciende la escobilla; R 10 kΩ a GND</td>
+</tr>
+<tr>
+<td>GPIO12</td>
+<td>TX</td>
+<td>ESP A</td>
+<td>GPIO13 (RX)</td>
+<td>UART1 9600 baud</td>
+<td>R 220 Ω en serie</td>
+</tr>
+<tr>
+<td>GPIO13</td>
+<td>RX</td>
+<td>ESP A</td>
+<td>GPIO12 (TX)</td>
+<td>UART1 9600 baud</td>
+<td>R 220 Ω en serie</td>
+</tr>
+<tr>
+<td>3V3</td>
+<td>VCC lógica</td>
+<td>TB2 / TCS230</td>
+<td>VCC / S1 / AIN1 / PWMA</td>
+<td>Alimentación 3.3 V</td>
+<td>Lógica del driver y escala 2 % del TCS230</td>
+</tr>
+</tbody>
+</table>
+<p>La escobilla solo gira en un sentido, así que TB2 usa el canal A con AIN1 y PWMA fijos a 3.3 V y AIN2 a GND; la placa B la enciende o apaga con STBY. El TCS230 trabaja con escala de frecuencia del 2 % (S0 = GND, S1 = 3.3 V), suficiente para medir el periodo con <code>time_pulse_us</code>.</p>
+<h2 id="adaptacion-de-senales">Adaptación de señales</h2>
+<figure class="diagram"><a href="assets/diagramas/adaptacion-senales.svg"><img src="assets/diagramas/adaptacion-senales.svg" alt="Divisor resistivo para el sensor IR y adaptador con transistor 2N3904 para el TCS230"></a><figcaption>Figura 17. Circuitos de adaptación de 5 V a 3.3 V.</figcaption></figure>
+
+<p>Los dos sensores se alimentan a 5 V y sus salidas no pueden entrar directamente al ESP32-S3, cuyas entradas toleran 3.3 V.</p>
 <ul>
-<li>Un diagrama de bloques y un esquemático legible y editable que correspondan a los componentes instalados.</li>
-<li>El pinout real de las dos placas, las conexiones entre ellas y la distribución de alimentación.</li>
-<li>Modelos y corrientes de los motores, y la tensión ajustada en el XL4015.</li>
-<li>Confirmar las referencias y cantidades físicas de resistencias, transistor y otros componentes pasivos.</li>
-<li>Si fabricamos una tarjeta propia: entregar sus archivos de diseño y fabricación, además de fotos del ensamblaje. Si no la fabricamos, documentar qué tarjeta o módulos utilizamos.</li>
-<li>Fotos del montaje y resultados de pruebas de alimentación, motores y sensores.</li>
+<li><strong>E18-D80NK.</strong> Su salida es un transistor NPN de colector abierto. R5 la lleva a 5 V y el divisor R6–R7 baja el nivel alto a 5 · (250/260) · (150/250) ≈ <strong>2.88 V</strong>, que el ESP lee como HIGH. Al detectar un objeto la salida se va a ≈ 0 V (LOW).</li>
+<li><strong>TCS230.</strong> Q1 (2N3904) funciona como interruptor: con 5 V en la base (por R2) satura y lleva la entrada a 0 V; con 0 V queda en corte y R3 eleva la entrada a 3.3 V. La señal llega invertida pero con la misma frecuencia, que es la magnitud medida. Con I<sub>B</sub> ≈ 84 µA e I<sub>C</sub> = 0.33 mA, Q1 satura con holgura (β mínimo ≈ 4).</li>
 </ul>
-<p>Todavía no registramos mediciones ni resultados de pruebas eléctricas. Actualizaremos la documentación cuando tengamos el circuito final y evidencia del prototipo.</p>
-<h2 id="referencias">Referencias</h2>
-<ul>
-<li><a href="https://www.espressif.com/products/socs/esp32-s3">Espressif: ESP32-S3</a>.</li>
-<li><a href="https://toshiba.semicon-storage.com/us/semiconductor/product/motor-driver-ics/brushed-dc-motor-driver-ics/detail.TB6612FNG.html">Toshiba: TB6612FNG</a>.</li>
-<li>Diagrama de conexiones V8 que recibimos; lo conservamos como referencia no validada para el pinout.</li>
-</ul><section class="evidence-section"><h2 id="evidencias">Evidencias para la evaluación</h2><p>Espacios para documentar cada requisito con los archivos y resultados del robot.</p><section class="evidence-item" id="B13"><div class="evidence-heading"><span class="criterion-id">B13</span><h3>Diagrama de bloques electrónico</h3><span class="pending">Confirmamos los componentes; aún debemos completar el diagrama funcional</span></div><p>Debemos preparar un diagrama de bloques de nuestro hardware que muestre control, alimentación, sensores, drivers y motores.</p><p class="available">Confirmamos dos SuperMini ESP32-S3, motores de tracción, un motorreductor recolector, dos TB6612FNG y sensores E18-D80NK y TCS230. No usamos el V8 como esquema final. <a href="electronica.html#documentacion-recibida-y-version">Consultar documentación</a></p></section><section class="evidence-item" id="B14"><div class="evidence-heading"><span class="criterion-id">B14</span><h3>Lista de materiales electrónicos</h3><span class="pending">Listamos los componentes principales; aún debemos completar detalles de motores y pasivos</span></div><p>Debemos completar la lista con los modelos exactos de motores, cantidades y referencias de pasivos, además de medir las tensiones y corrientes.</p><p class="available">Confirmamos dos SuperMini ESP32-S3, tres motores, dos TB6612FNG, E18-D80NK, TCS230, batería Gens Ace 3S y un XL4015. Aún debemos confirmar las referencias exactas de los motores y verificar los pasivos. <a href="electronica.html#documentacion-recibida-y-version">Consultar documentación</a></p></section><section class="evidence-item" id="B15"><div class="evidence-heading"><span class="criterion-id">B15</span><h3>Esquemático completo y editable</h3><span class="pending">Aún debemos completar el esquemático final</span></div><p>Debemos entregar un esquemático editable y legible de nuestra versión física final, con los componentes y conexiones comprobados.</p><p class="available">Conservamos el PDF V8 como referencia no validada para las conexiones; aún debemos preparar un esquemático editable de nuestro hardware instalado. <a href="electronica.html#documentacion-recibida-y-version">Consultar documentación</a></p></section><section class="evidence-item" id="B16"><div class="evidence-heading"><span class="criterion-id">B16</span><h3>Diseño de tarjeta y archivos de fabricación</h3><span class="pending">Preparamos dos diseños KiCad; aún debemos adaptarlos y generar archivos de fabricación</span></div><p>Debemos validar los diseños editables de nuestras tarjetas, adaptarlos a la placa de control real y generar los archivos de fabricación y vistas de pistas y componentes.</p><p class="available">Preparamos diseños de PCB para tracción y recolección con esquemáticos, archivos de placa, listas de materiales y mapas de pines. Están basados en ESP32-C3 y aún debemos adaptarlos al ESP32-S3, verificar los diseños y generar los archivos de fabricación. <a href="electronica.html#disenos-de-pcb-que-no-alcanzamos-a-fabricar">Consultar documentación</a></p></section><section class="evidence-item" id="B17"><div class="evidence-heading"><span class="criterion-id">B17</span><h3>Manufactura y montaje electrónico</h3><span class="pending">No alcanzamos a fabricar las PCBs</span></div><p>Debemos fabricar y montar las PCBs y documentar con fotografías la manufactura, soldadura, montaje de componentes y correcciones.</p><p class="evidence-placeholder">Aún debemos incorporar esta evidencia.</p></section><section class="evidence-item" id="B18"><div class="evidence-heading"><span class="criterion-id">B18</span><h3>Pruebas electrónicas por bloques</h3><span class="pending">Aún debemos validar este criterio</span></div><p>Debemos medir la alimentación y probar por separado las entradas y salidas antes de integrar el robot.</p><p class="evidence-placeholder">Aún debemos incorporar esta evidencia.</p></section></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="fabricacion.html"><small>Anterior</small><span>Fabricación y ensamblaje</span></a><a href="software.html"><small>Siguiente</small><span>Programación e interfaz</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Incorporamos los resultados y las evidencias conforme avanzamos en el proyecto.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#documentacion-recibida-y-version">Documentación recibida y versión</a><a href="#componentes-que-utilizamos">Componentes que utilizamos</a><a href="#funcion-de-los-controladores-y-sensores">Función de los controladores y sensores</a><a href="#alimentacion">Alimentación</a><a href="#resistencias-y-transistor">Resistencias y transistor</a><a href="#disenos-de-pcb-que-no-alcanzamos-a-fabricar">Diseños de PCB que no alcanzamos a fabricar</a><a href="#estado-de-la-documentacion-electronica">Estado de la documentación electrónica</a><a href="#referencias">Referencias</a><a href="#evidencias">Evidencias por criterio</a></nav></div></div>
-<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. recolección, electrónica, B16" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>
+<h2 id="tarjetas">Tarjetas</h2>
+<p>El circuito actual está montado en <strong>dos placas perforadas</strong>, una por ESP con su TB6612FNG. Antes se probó todo en protoboard.</p>
+<div class="gallery">
+<figure><img src="assets/evidencias/protoboard-dos-placas.jpg" alt="Protoboard con las dos placas de control y el cableado de prueba"><figcaption>Figura 18. Prueba inicial en protoboard.</figcaption></figure>
+<figure><img src="assets/evidencias/placa-perforada-alimentacion-driver.jpg" alt="XL4015 junto a la placa perforada con TB6612FNG y placa de control"><figcaption>Figura 19. Placa perforada de tracción con el XL4015 (etapa con ESP32-C3).</figcaption></figure>
+<figure><img src="assets/evidencias/prueba-driver-placa-perforada.jpg" alt="Placa perforada del driver conectada con caimanes para prueba de banco"><figcaption>Figura 20. Prueba de banco del driver en placa perforada.</figcaption></figure>
+<figure><img src="assets/evidencias/sensor-color-prueba.jpg" alt="Módulo TCS230 conectado a la protoboard para prueba"><figcaption>Figura 21. Prueba del sensor de color.</figcaption></figure>
+</div>
+
+<p>Además se diseñaron en KiCad dos PCB de una cara que sustituirían a las placas perforadas. Se diseñaron para la versión anterior con ESP32-C3 (diagrama V8) y <strong>no se fabricaron</strong>.</p>
+<div class="gallery contain">
+<figure><img src="assets/electronica/pcb-traccion-c3-v8.svg" alt="Vista de la PCB de tracción en KiCad"><figcaption>PCB de tracción · <a href="assets/electronica/Traccion_C3_V8.zip">proyecto KiCad</a></figcaption></figure>
+<figure><img src="assets/electronica/pcb-recoleccion-c3-v8.svg" alt="Vista de la PCB de recolección en KiCad"><figcaption>PCB de recolección · <a href="assets/electronica/Recoleccion_C3_V8.zip">proyecto KiCad</a></figcaption></figure>
+</div>
+
+<p>Cada ZIP contiene el proyecto (<code>.kicad_pro</code>), el esquemático (<code>.kicad_sch</code>), la PCB (<code>.kicad_pcb</code>), la lista de materiales y el mapa pin a pin. <a href="assets/electronica/Diagrama_Conexion_Dos_ESP32_V8.pdf">Diagrama de conexiones V8 (PDF)</a>.</p>
+<p><strong>Cambio de ESP32-C3 a ESP32-S3.</strong> El diagrama V8 y los proyectos KiCad usan GPIO de la ESP32-C3 SuperMini (GPIO0, 20 y 21, entre otros). En la ESP32-S3 SuperMini esos pines no están disponibles en los cabezales (GPIO19/20 son el USB y GPIO0 es el botón BOOT), por lo que se reasignaron los pines como muestran las figuras 15 y 16. El resto del circuito (drivers, adaptadores, alimentación) no cambia. La fuente de verdad de los pines es <a href="assets/conexiones.csv"><code>datos/conexiones.csv</code></a>; los diagramas se generan a partir de ese archivo.</p>
+<h2 id="pruebas-por-bloques">Pruebas por bloques</h2>
+<p>Protocolo previo a la integración. Cada prueba se hace con el bloque aislado y se registra el valor medido.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Bloque</th>
+<th>Procedimiento</th>
+<th>Valor esperado</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-01</td>
+<td>XL4015</td>
+<td>Medir OUT+ sin carga y con las dos placas conectadas</td>
+<td>5.0 ± 0.1 V</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>E-02</td>
+<td>3.3 V de cada placa</td>
+<td>Medir pin 3V3 con la placa en marcha</td>
+<td>3.3 ± 0.1 V</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>E-03</td>
+<td>TB1 + motores</td>
+<td>Avance y giro desde la app; medir corriente en VM con oruga frenada</td>
+<td>Giro en ambos sentidos; pico &lt; 3.2 A</td>
+<td>Giro verificado en banco; corriente pendiente</td>
+</tr>
+<tr>
+<td>E-04</td>
+<td>Batería</td>
+<td>Medir VBAT al inicio y tras 5 min de operación</td>
+<td>&gt; 10.5 V tras 5 min</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>E-05</td>
+<td>TB2 + escobilla</td>
+<td>Orden C y c desde la app</td>
+<td>Gira / se detiene</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>E-06</td>
+<td>E18-D80NK</td>
+<td>Acercar una lata y medir el GPIO</td>
+<td>2.9 V libre · &lt; 0.3 V con objeto</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>E-07</td>
+<td>TCS230 + Q1</td>
+<td>Medir frecuencias R, G, B con cada tipo de lata</td>
+<td>Razón (R+G)/2B distinta entre tipos</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>E-08</td>
+<td>UART A ↔ B</td>
+<td>Enviar C desde la app y ver <code>IR:</code> / <code>COL:</code> en la app</td>
+<td>Mensajes en ambos sentidos</td>
+<td>Pendiente</td>
+</tr>
+</tbody>
+</table><section class="criteria-box"><h2 id="criterios">Criterios de evaluación de esta sección</h2><table><thead><tr><th>ID</th><th>Criterio</th><th>Estado</th><th>Evidencia</th></tr></thead><tbody><tr id="B13"><td><span class="criterion-id">B13</span></td><td>Diagrama de bloques electrónico</td><td><span class="estado cumple">Cumple</span></td><td><a href="electronica.html#diagrama-de-bloques">Diagrama de bloques con alimentación, control, entradas y salidas.</a></td></tr><tr id="B14"><td><span class="criterion-id">B14</span></td><td>Lista de materiales electrónicos</td><td><span class="estado parcial">Parcial</span></td><td><a href="electronica.html#lista-de-materiales-electronicos">BOM con número de parte, cantidad y especificación.</a><br><small>Falta: Referencias de compra de cada componente.</small></td></tr><tr id="B15"><td><span class="criterion-id">B15</span></td><td>Esquemático completo y editable</td><td><span class="estado parcial">Parcial</span></td><td><a href="electronica.html#conexiones-de-la-placa-a">Diagramas de conexión generados desde un CSV editable y esquemático KiCad V8.</a><br><small>Falta: Pasar el esquemático KiCad a ESP32-S3.</small></td></tr><tr id="B16"><td><span class="criterion-id">B16</span></td><td>Diseño de tarjeta y archivos de fabricación</td><td><span class="estado parcial">Parcial</span></td><td><a href="electronica.html#tarjetas">Proyectos KiCad de dos tarjetas con vistas de PCB.</a><br><small>Falta: Gerber y adaptación a ESP32-S3.</small></td></tr><tr id="B17"><td><span class="criterion-id">B17</span></td><td>Manufactura y montaje electrónico</td><td><span class="estado parcial">Parcial</span></td><td><a href="electronica.html#tarjetas">Fotografías del montaje en placa perforada.</a><br><small>Falta: Foto de la placa B terminada y correcciones.</small></td></tr><tr id="B18"><td><span class="criterion-id">B18</span></td><td>Pruebas electrónicas por bloques</td><td><span class="estado pendiente">Pendiente</span></td><td><a href="electronica.html#pruebas-por-bloques">Protocolo de pruebas por bloque definido.</a><br><small>Falta: Mediciones registradas.</small></td></tr></tbody></table></section></article><nav class="pager" aria-label="Páginas del proyecto"><a href="fabricacion.html"><small>Anterior</small><span>2.1 Fabricación y ensamblaje</span></a><a href="software.html"><small>Siguiente</small><span>4. Programación e interfaz</span></a></nav><footer>Robot limpia playas · Emilio Acuña, Joel Riovalle y Alonso Cruz · Universidad Iberoamericana, 2026.<br>Documentación redactada con apoyo de IA para organizar el texto y generar diagramas; el contenido técnico y las evidencias son del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#diagrama-de-bloques">Diagrama de bloques</a><a href="#lista-de-materiales-electronicos">Lista de materiales electrónicos</a><a href="#alimentacion">Alimentación</a><a href="#conexiones-de-la-placa-a">Conexiones de la placa A</a><a href="#conexiones-de-la-placa-b">Conexiones de la placa B</a><a href="#adaptacion-de-senales">Adaptación de señales</a><a href="#tarjetas">Tarjetas</a><a href="#pruebas-por-bloques">Pruebas por bloques</a><a href="#criterios">Criterios de evaluación</a></nav></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. TB6612FNG, escobilla, B15" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

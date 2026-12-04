@@ -1,42 +1,82 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Documentación del robot limpia playas: diseño mecánico, electrónica, programación, integración y evidencias de evaluación."><meta name="theme-color" content="#175b59"><title>Inicio · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
-<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica</p><nav aria-label="Documentación"><a href="index.html" aria-current="page">Inicio</a><a href="concepto.html">Concepto y requisitos</a><a href="arquitectura.html">Arquitectura</a><a href="mecanica.html">Diseño mecánico y CAD</a><a href="recoleccion.html">Sistema de recolección</a><a href="fabricacion.html">Fabricación y ensamblaje</a><a href="electronica.html">Electrónica</a><a href="software.html">Programación e interfaz</a><a href="pruebas.html">Integración y pruebas</a><a href="conclusiones.html">Conclusiones</a><a href="evaluacion.html">Matriz de evaluación</a><a href="bitacora.html">Bitácora y pendientes</a></nav><div class="aside-bottom">Documentación del proyecto<br>Actualizado · 2 diciembre 2026</div></aside>
-<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Documentación / <strong>Inicio</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><div class="page-label">PROYECTO DE INTEGRACIÓN</div><article><h1 id="robot-limpia-playas">Robot limpia playas</h1>
-<p class="lead">Diseño e integración de un robot limpia playas con movilidad por orugas y un mecanismo de rampa y cerdas para recoger latas y transportarlas en un compartimento interior.</p>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Robot limpia playas teleoperado: diseño mecánico, electrónica, programación, integración y pruebas. Integración Mecatrónica, Universidad Iberoamericana."><meta name="theme-color" content="#175b59"><title>Inicio · Robot limpia playas</title><link rel="stylesheet" href="assets/style.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#contenido">Saltar al contenido</a><aside class="sidebar" id="sidebar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">≈</span><span>ROBOT<strong>Limpia playas</strong></span></a><p class="aside-caption">Integración Mecatrónica · 2026</p><nav aria-label="Documentación"><a href="index.html" aria-current="page">Inicio</a><a href="concepto.html">1. Concepto y arquitectura</a><a href="mecanica.html">2. Diseño mecánico</a><a href="fabricacion.html">2.1 Fabricación y ensamblaje</a><a href="electronica.html">3. Electrónica</a><a href="software.html">4. Programación e interfaz</a><a href="pruebas.html">5. Integración y pruebas</a><a href="conclusiones.html">6. Conclusiones</a><a href="evaluacion.html">Autoevaluación</a></nav><div class="aside-bottom">Actualizado · 3 de diciembre de 2026<br><a href="https://github.com/EmilioA12/robot-limpia-playas">Repositorio en GitHub</a></div></aside>
+<div class="page-shell"><header class="topbar"><button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button><span class="breadcrumb">Robot limpia playas / <strong>Inicio</strong></span><div class="top-actions"><button class="search-button" type="button" id="open-search">Buscar</button><a href="https://github.com/EmilioA12/robot-limpia-playas">GitHub</a></div></header><div class="document-layout"><main id="contenido" tabindex="-1"><article><h1 id="robot-limpia-playas">Robot limpia playas</h1>
+<p class="lead">Robot teleoperado sobre orugas que recoge latas de la arena con una rampa de barras y una escobilla giratoria, las almacena en una tolva interior e identifica su color. Se controla desde un teléfono por Bluetooth Low Energy.</p>
 
-<div class="hero-actions"><a class="button" href="mecanica.html">Explorar el diseño 3D</a><a class="button secondary" href="evaluacion.html">Consultar los 31 criterios</a></div>
+<div class="hero-actions"><a class="button" href="concepto.html">Leer el reporte</a><a class="button secondary" href="evaluacion.html">Autoevaluación (31 criterios)</a></div>
 
-<figure class="cover"><img src="assets/modelo-cad.png" alt="Vista del ensamble CAD del robot con orugas, carrocería y mecanismo recolector"><figcaption>Ensamble CAD del proyecto. Representación digital; no es una fotografía del prototipo.</figcaption></figure>
+<figure class="cover"><img src="assets/evidencias/ensamble-en-laboratorio.jpg" alt="Robot ensamblado: orugas, carrocería blanca de PLA, rampa de barras negras y eje con cerdas"><figcaption>Figura 1. Prototipo ensamblado en el laboratorio (versión V1).</figcaption></figure>
 
-<h2 id="acerca-del-proyecto">Acerca del proyecto</h2>
-<p>Desarrollamos hardware para recolectar y separar latas en arena. Para la entrega académica, operaremos el robot <strong>a distancia mediante Bluetooth</strong> desde la aplicación Arduino Bluetooth. Utilizamos dos placas de desarrollo SuperMini ESP32-S3. No tomamos el diagrama V8 que recibimos como referencia definitiva para identificar los componentes ni el pinout.</p>
-<p>Diseñamos el robot con orugas para desplazarnos sobre arena, un sensor infrarrojo E18-D80NK para detectar objetos y un sensor de color TCS230 sobre el compartimento. Recolectamos las latas con una rampa de barras y un eje con cerdas que gira para subirlas; reportamos que el compartimento admite dos latas ajustadas. Aún debemos integrar y probar la clasificación y el mecanismo de descarga. Imprimimos la estructura en PLA y la montamos sobre un chasis de orugas con panel de aluminio.</p>
-<p><strong>Alcance académico:</strong> demostrar que podemos operar el prototipo a distancia. <strong>Objetivo de diseño:</strong> preparar el hardware para desplazarnos sobre arena, detectar obstáculos, recolectar y clasificar latas. La detección no demuestra por sí sola que evadimos obstáculos, y la teleoperación no demuestra autonomía para competir.</p>
-<div class="notice"><strong>Documentación en desarrollo.</strong> Organizamos la página en torno a los 31 criterios de la evaluación. Los espacios pendientes indican qué información o evidencia aún debemos incorporar; no representan resultados ni criterios acreditados.</div>
+<h2 id="resumen">Resumen</h2>
+<p>El proyecto toma como escenario de referencia la categoría <em>Robots Limpiadores de Playa</em> del Torneo Mexicano de Robótica 2026: una isla de arena con latas de 355 ml pintadas de negro (inorgánicas) o negro con franja amarilla (orgánicas). El robot avanza sobre arena con un chasis de orugas, levanta las latas con una escobilla que gira sobre una rampa de seis barras y las guarda en una tolva con capacidad para dos latas. Un sensor infrarrojo detecta objetos al frente y un sensor de color clasifica la lata almacenada.</p>
+<p>El control se reparte entre dos ESP32-S3 SuperMini: la <strong>placa A</strong> recibe las órdenes de la app <em>Arduino Bluetooth Control</em> y mueve las orugas; la <strong>placa B</strong> acciona la escobilla y lee los sensores. Ambas se comunican por UART.</p>
+<div class="kpi"><div><strong>28 × 23 × 19 cm</strong><span>Envolvente CAD (límite TMR: 50 cm)</span></div><div><strong>2 latas</strong><span>Capacidad de la tolva</span></div><div><strong>LiPo 3S</strong><span>11.1 V · 3300 mAh</span></div><div><strong>BLE 5.0</strong><span>Mando desde el teléfono</span></div></div>
 
-<h2 id="contenido-del-proyecto">Contenido del proyecto</h2>
+<h2 id="ficha-tecnica">Ficha técnica</h2>
+<table>
+<thead>
+<tr>
+<th>Subsistema</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estructura</td>
+<td>Carrocería, base, rampa y eje impresos en PLA sobre chasis comercial de aluminio de 2 mm</td>
+</tr>
+<tr>
+<td>Movilidad</td>
+<td>Dos orugas, cada una con motorreductor de 12 V (170–350 rpm en vacío)</td>
+</tr>
+<tr>
+<td>Recolección</td>
+<td>Rampa de 6 barras a 35° y eje de 200 mm con haces de cerdas, accionado por un motorreductor TT</td>
+</tr>
+<tr>
+<td>Almacenamiento</td>
+<td>Tolva interior para dos latas, con sensor de color TCS230 encima</td>
+</tr>
+<tr>
+<td>Percepción</td>
+<td>Sensor IR E18-D80NK (3–80 cm) y sensor de color TCS230</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>2 × ESP32-S3 SuperMini con MicroPython; enlace UART entre placas</td>
+</tr>
+<tr>
+<td>Potencia</td>
+<td>2 × TB6612FNG; batería LiPo 3S; reductor XL4015 a 5 V</td>
+</tr>
+<tr>
+<td>Operación</td>
+<td>Teleoperada desde <em>Arduino Bluetooth Control</em> (Android, modo BLE)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="estructura-del-reporte">Estructura del reporte</h2>
 <div class="chapter-grid">
-<a href="concepto.html"><span>Concepto y definición</span><p>Problema, objetivos, requisitos, bocetos y elección de la solución.</p></a>
-<a href="mecanica.html"><span>Mecánica y fabricación</span><p>Ensamble 3D, dimensiones, materiales, planos y construcción.</p></a>
-<a href="electronica.html"><span>Electrónica</span><p>Alimentación, componentes, circuitos, tarjeta y verificaciones.</p></a>
-<a href="software.html"><span>Programación e interfaz</span><p>Arquitectura, lógica, operación y código del robot.</p></a>
-<a href="pruebas.html"><span>Integración y pruebas</span><p>Montaje, ensayos, mediciones y comparación de versiones.</p></a>
-<a href="conclusiones.html"><span>Conclusiones y entrega</span><p>Resultados, limitaciones y coherencia de las evidencias.</p></a>
+<a href="concepto.html"><span>1. Concepto y arquitectura</span><p>Problema, objetivos, requisitos, bocetos, alternativas y subsistemas.</p></a>
+<a href="mecanica.html"><span>2. Diseño mecánico</span><p>Dimensiones, mecanismo de recolección, piezas CAD, modelo 3D y BOM.</p></a>
+<a href="fabricacion.html"><span>2.1 Fabricación y ensamblaje</span><p>Registro de fabricación, secuencia de montaje y fotografías.</p></a>
+<a href="electronica.html"><span>3. Electrónica</span><p>Diagrama de bloques, alimentación, conexiones de cada placa y adaptación de señales.</p></a>
+<a href="software.html"><span>4. Programación e interfaz</span><p>Arquitectura, flujo, comandos, funciones y código descargable.</p></a>
+<a href="pruebas.html"><span>5. Integración y pruebas</span><p>Montaje integrado, resultados, modos de operación y versiones.</p></a>
+<a href="conclusiones.html"><span>6. Conclusiones</span><p>Cumplimiento de requisitos, limitaciones e índice de evidencias.</p></a>
+<a href="evaluacion.html"><span>Autoevaluación</span><p>Estado de cada criterio de la rúbrica con su evidencia.</p></a>
 </div>
 
 <h2 id="equipo">Equipo</h2>
 <table>
 <thead>
 <tr>
-<th>Información</th>
-<th>Dato</th>
+<th></th>
+<th></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Proyecto</td>
-<td>Robot limpia playas</td>
-</tr>
 <tr>
 <td>Integrantes</td>
 <td>Emilio Acuña, Joel Riovalle y Alonso Cruz</td>
@@ -54,36 +94,15 @@
 <td>Huber Giron y Janet Lopez</td>
 </tr>
 <tr>
-<td>Grupo</td>
-<td>Pendiente de indicar</td>
-</tr>
-<tr>
-<td>Fecha de entrega</td>
-<td>2 de diciembre de 2026</td>
-</tr>
-<tr>
-<td>Versión solicitada</td>
-<td>Una versión física con hardware orientado a las tareas de la competencia</td>
-</tr>
-<tr>
-<td>Operación académica</td>
-<td>Control remoto por Bluetooth con Arduino Bluetooth</td>
+<td>Entrega</td>
+<td>Diciembre de 2026</td>
 </tr>
 </tbody>
 </table>
-<h2 id="avance-mecanico">Avance mecánico</h2>
-<p>Ya incorporamos las <a href="mecanica.html#catalogo-de-piezas">cuatro piezas con vistas CAD, medidas y descargas STEP/STL</a>. En la <a href="recoleccion.html#por-que-elegimos-una-rampa-de-barras">descripción del recolector</a> explicamos la función de la rampa abierta, el paso de las cerdas y el almacenamiento de dos latas. En el <a href="electronica.html">apartado de electrónica</a> documentamos la configuración que confirmamos; todavía debemos completar el esquema de conexiones.</p>
-<h2 id="referencias-del-proyecto">Referencias del proyecto</h2>
-<ul>
-<li><a href="assets/reglamento-tmr-2026.pdf">Reglamento de Robots Limpiadores de Playa, TMR 2026</a>, que usamos como referencia.</li>
-<li>
-<p><a href="assets/bocetos-originales.jpg">Nuestros bocetos originales</a>, incorporados el 1 de diciembre de 2026.</p>
-</li>
-<li>
-<p><a href="https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html">Criterios oficiales de evaluación</a>. Rúbrica resumida, versión 1.0.0; consultada el 30 de noviembre de 2026.</p>
-</li>
-<li><a href="https://hubergiron.github.io/cnc/diseno-mecanico-cnc/">Página de referencia: documentación CNC</a>. Referencia de organización y navegación.</li>
-<li>Incorporamos el ensamble <code>Robot_recolector_ensamble_v1(5).step</code>. Coincide con el modelo anterior; no modificamos su geometría.</li>
-</ul>
-<p>Preparamos esta documentación con asistencia de IA para organizar y redactar el contenido y presentar el CAD. Nosotros revisamos las decisiones de ingeniería y aportamos las evidencias experimentales.</p></article><nav class="pager" aria-label="Páginas del proyecto"><a href="concepto.html"><small>Siguiente</small><span>Concepto y requisitos</span></a></nav><footer>Robot limpia playas · Documentación en desarrollo<br>Incorporamos los resultados y las evidencias conforme avanzamos en el proyecto.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#acerca-del-proyecto">Acerca del proyecto</a><a href="#contenido-del-proyecto">Contenido del proyecto</a><a href="#equipo">Equipo</a><a href="#avance-mecanico">Avance mecánico</a><a href="#referencias-del-proyecto">Referencias del proyecto</a></nav></div></div>
-<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. recolección, electrónica, B16" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>
+<h2 id="referencias">Referencias</h2>
+<ol>
+<li>Federación Mexicana de Robótica. <em>Reglamento TMR 2026 · Robots Limpiadores de Playa</em>. <a href="assets/reglamento-tmr-2026.pdf">PDF</a>.</li>
+<li>H. Giron. <em>Autoevaluación resumida · Proyecto de Integración Mecatrónica</em>. <a href="https://hubergiron.github.io/Integracion-mecatronica/evaluacion-resumida.html">Rúbrica</a>.</li>
+<li>H. Giron y A. López-González. <em>Documentación CNC</em> (repositorio de ejemplo). <a href="https://hubergiron.github.io/cnc/">Sitio</a>.</li>
+</ol></article><nav class="pager" aria-label="Páginas del proyecto"><a href="concepto.html"><small>Siguiente</small><span>1. Concepto y arquitectura</span></a></nav><footer>Robot limpia playas · Emilio Acuña, Joel Riovalle y Alonso Cruz · Universidad Iberoamericana, 2026.<br>Documentación redactada con apoyo de IA para organizar el texto y generar diagramas; el contenido técnico y las evidencias son del equipo.</footer></main><nav class="page-toc" aria-label="En esta página"><strong>En esta página</strong><a href="#resumen">Resumen</a><a href="#ficha-tecnica">Ficha técnica</a><a href="#estructura-del-reporte">Estructura del reporte</a><a href="#equipo">Equipo</a><a href="#referencias">Referencias</a></nav></div></div>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Buscar en la documentación</h2><button type="button" id="close-search" aria-label="Cerrar búsqueda">Cerrar</button></div><label for="search-input">Tema, componente o criterio</label><input id="search-input" type="search" placeholder="Ej. TB6612FNG, escobilla, B15" autocomplete="off"><p id="search-status" role="status">Escribe para encontrar una sección.</p><ul id="search-results"></ul></dialog></body></html>

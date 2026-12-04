@@ -1,17 +1,53 @@
-# Conclusiones técnicas
+# 6. Conclusiones
 
-## Estado de esta entrega
+## Cumplimiento de requisitos
 
-Contamos con un ensamble CAD que representa nuestra estructura, la movilidad por orugas y el mecanismo de recolección. Documentamos a nuestro equipo, los bocetos, las alternativas, el mando Bluetooth, el recolector de barras y cerdas, y los requisitos TMR. Incorporamos cuatro pares STEP/STL cuyas dimensiones verificamos. Reportamos que fabricamos la estructura en PLA, que el compartimento admite dos latas ajustadas y que colocamos el sensor de color encima. Con esta información podemos continuar la integración, pero todavía no podemos concluir que el robot recoja residuos o funcione en arena.
-
-## Análisis a completar al terminar pruebas
-
-| Requisito | Evidencia y resultado | Cumplimiento | Limitación o mejora |
+| ID | Requisito | Evidencia | Estado |
 |---|---|---|---|
-| R01–R12 | Pendientes de ejecución | No evaluado | Pendiente |
+| R01 | Avanzar sobre arena | P-01 (V0 falló); V1 sin probar en arena | Pendiente |
+| R02 | Levantar una lata | P-04 | Cumplido en mesa |
+| R03 | Almacenar dos latas | Capacidad de la tolva | Cumplido |
+| R04 | Detectar objetos al frente | Hardware y firmware listos; E-06 | Pendiente |
+| R05 | Clasificar por color | Hardware y firmware listos; E-07 | Pendiente de calibrar |
+| R06 | Operar por BLE con paro | P-03 | Parcial |
+| R07 | Autonomía ≥ 5 min | Estimación ≈ 1.3 h | Pendiente de medir |
+| R08 | Caber en 50 cm | CAD 28 × 23 × 19 cm | Cumplido |
 
-En nuestras conclusiones finales explicaremos los problemas que observemos, sus causas cuando las conozcamos, los cambios que realicemos y la comparación antes/después. Separaremos lo medido de lo estimado y no generalizaremos un ensayo de laboratorio a cualquier playa.
+## Conclusiones
 
-## Cierre de entrega — B31
+1. **Movilidad.** La prueba de la V0 mostró que el par era el factor limitante en arena (0.2 N·m frente a ≈ 1 N·m). La V1 usa un chasis de orugas con motores de 12 V, que reparte la carga y aumenta la tracción; su desempeño en arena aún debe medirse.
+2. **Recolección.** La combinación de rampa de barras y escobilla levanta una lata con un solo actuador encendido/apagado. El agarre depende de la densidad de cerdas: con pocas cerdas la captura falló y con más haces funcionó. La separación de 25 mm entre barras deja pasar arena y cerdas sin que la lata (≈ 66 mm) se caiga.
+3. **Electrónica.** Repartir el control en dos ESP32-S3 separa la tracción (con BLE) de los sensores y la escobilla, y deja pines libres para añadir autonomía. Los adaptadores de nivel protegen las entradas de 3.3 V frente a sensores de 5 V.
+4. **Documentación.** El cambio de ESP32-C3 a ESP32-S3 obligó a reasignar pines; centralizarlos en un CSV del que se generan los diagramas evita incoherencias entre el robot, el código y el reporte.
 
-Debemos verificar que nuestras fotos, videos, planos, CAD, tarjeta y código correspondan a la misma versión física; comprobar los enlaces y las descargas; registrar la revisión final; actualizar la BOM y los resultados; y revisar nuestra autoevaluación. También debemos asegurar que quien nos evalúe pueda acceder a la página publicada.
+## Limitaciones y trabajo futuro
+
+- El robot no es autónomo; para competir en el TMR falta la lógica de navegación, la detección del borde arena/lona y un mecanismo de descarga hacia los depósitos.
+- La clasificación por color mira la lata desde arriba, mientras la franja amarilla está en el 25 % inferior; según la orientación de la lata puede no ser visible.
+- Si el motorreductor amarillo fuera la versión común de 3–6 V, alimentado con VBAT trabajaría sobrevoltado; en ese caso conviene conectar PWMA de TB2 a un GPIO y limitar el ciclo útil al 50 %.
+- Faltan fusible en VBAT y monitoreo de voltaje de la batería.
+- Las PCB diseñadas deben adaptarse a la ESP32-S3 antes de fabricarse.
+
+## Índice de evidencias
+
+| Evidencia | Archivo | Criterios |
+|---|---|---|
+| Bocetos | [bocetos-originales.jpg](assets/bocetos-originales.jpg) | B02 |
+| CAD de piezas (STEP/STL) | [Diseño mecánico](mecanica.html#piezas-disenadas) | B05, B07 |
+| Ensamble CAD | [Robot_recolector_ensamble_v1.step](assets/Robot_recolector_ensamble_v1.step) | B05, B07 |
+| BOM mecánica y electrónica | [bom_mecanica.csv](assets/bom_mecanica.csv) · [bom_electronica.csv](assets/bom_electronica.csv) | B06, B14 |
+| Fotografías de armado | [Fabricación](fabricacion.html#evidencia-del-ensamble) | B10, B11 |
+| Diagramas eléctricos | [Electrónica](electronica.html) · [conexiones.csv](assets/conexiones.csv) | B13, B15 |
+| Proyectos KiCad | [Tracción](assets/electronica/Traccion_C3_V8.zip) · [Recolección](assets/electronica/Recoleccion_C3_V8.zip) | B16 |
+| Firmware | [firmware-limpia-playas.zip](assets/firmware/firmware-limpia-playas.zip) | B19–B24 |
+| Reporte de integración | [PDF](assets/evidencias/Integracion_y_Pruebas_Robot_Limpiaplayas.pdf) | B12, B25–B29 |
+| Resultados de pruebas | [resultados_pruebas.csv](assets/resultados_pruebas.csv) | B12, B26–B28 |
+
+## Pendientes para la entrega final
+
+- [ ] Cargar y probar el firmware en el robot (E-01 a E-08).
+- [ ] Prueba de movilidad en arena y prueba funcional completa en video.
+- [ ] Capturas de la app configurada.
+- [ ] Planos acotados en PDF y parámetros de impresión.
+- [ ] Foto final de la integración con batería y elementos señalados.
+- [ ] Enlazar los videos (`v01_orugas_app_control.mp4`, `v02_prueba_arena_fallida.mov`).

@@ -6,9 +6,9 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection,Line3DCollection
-ROOT=Path(__file__).resolve().parents[1];folder=ROOT/'docs/assets/piezas'
+ROOT=Path(__file__).resolve().parents[1];folder=ROOT/'cad/vistas'
 for item in json.loads((folder/'inspeccion-piezas.json').read_text()):
- shape=cq.importers.importStep(str(ROOT/'docs'/item['step_web']))
+ shape=cq.importers.importStep(str(ROOT/'cad/piezas'/Path(item['step_web']).name))
  fig=plt.figure(figsize=(9,5),dpi=110,facecolor='#f3f7f7');ax=fig.add_subplot(111,projection='3d',computed_zorder=False);ax.set_facecolor('#f3f7f7')
  triangles=[]
  for solid in shape.solids().vals():
